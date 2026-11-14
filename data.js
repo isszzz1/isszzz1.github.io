@@ -108,4 +108,161 @@ window.PORTFOLIO_DATA = {
     }
   },
 
+  skills: {
+    intro: "A snapshot of what I'm comfortable with today — and what I'm actively levelling up next.",
+    core: [
+      { name: "Python", level: 80, note: "Confident" },
+      { name: "JavaScript", level: 74, note: "Comfortable" },
+      { name: "Java", level: 66, note: "Comfortable" },
+      { name: "C", level: 60, note: "Getting stronger" },
+      { name: "SQL", level: 52, note: "Learning" }
+    ],
+    toolbox: [
+      { title: "Languages & data", items: ["Python", "Java", "C", "JavaScript", "SQL"] },
+      { title: "Web", items: ["HTML5", "CSS3", "Tailwind CSS", "React basics"] },
+      { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Linux basics", "Figma"] },
+      { title: "Foundations", items: ["OOP", "Data structures", "Algorithms", "Debugging", "Responsive design", "REST APIs"] }
+    ],
+    coursework: [
+      "Programming Fundamentals",
+      "Object-Oriented Programming",
+      "Discrete Mathematics",
+      "Data Structures & Algorithms"
+    ],
+    learningNow: [
+      { title: "Data structures & algorithms", status: "In progress", level: 68 },
+      { title: "Full-stack fundamentals", status: "Exploring", level: 45 },
+      { title: "Open-source collaboration", status: "First PR soon", level: 30 }
+    ]
+  },
+
+  projects: [
+    {
+      id: "studyflow",
+      title: "StudyFlow",
+      category: "Web",
+      year: "2026",
+      cover: "planner",
+      featured: true,
+      tagline: "A calm study planner that turns a messy syllabus into daily wins.",
+      short: "A distraction-free study planner that breaks syllabi into bite-sized daily sessions and tracks progress.",
+      overview: "StudyFlow is a browser-based planner I built to fix my own revision chaos. You add topics, estimate how long each needs, and it lays out a realistic daily plan with a satisfying progress ring. Everything is saved locally, so it opens instantly and works offline.",
+      problem: "As a first-year student juggling four courses, I kept making long to-do lists and finishing none of them. I wanted a tool that made studying feel less overwhelming and more like a series of small, completable wins.",
+      built: [
+        "A weekly planner with drag-free, keyboard-friendly task controls",
+        "Automatic splitting of large topics into 25–45 minute sessions",
+        "A live progress ring and streak counter saved with localStorage",
+        "A responsive, distraction-free interface built without any framework"
+      ],
+      learned: [
+        "How to structure a vanilla JavaScript app with clean state and rendering",
+        "Designing calm interfaces by removing options instead of adding them",
+        "Shipping a small MVP, then improving it from real feedback"
+      ],
+      tags: ["JavaScript", "HTML", "CSS", "LocalStorage"],
+      github: "",
+      demo: ""
+    },
+    {
+      id: "expense-orbit",
+      title: "Expense Orbit",
+      category: "Python",
+      year: "2026",
+      cover: "orbit",
+      tagline: "A tiny finance tracker that shows where your money really orbits.",
+      short: "A Python command-line tool that logs expenses, sorts them into categories and prints monthly spending insights.",
+      overview: "Expense Orbit is a Python CLI that makes student budgeting painless. It reads and writes CSV files, categorises spending automatically from simple keyword rules, and prints a clean monthly summary with your biggest categories and week-by-week trend.",
+      problem: "I wanted to know where my monthly allowance was actually going without handing my data to another app. A spreadsheet felt clunky; a small script felt just right.",
+      built: [
+        "An add / list / summarise command set with friendly prompts",
+        "CSV storage so the data stays readable and portable",
+        "Keyword-based category detection for common student expenses",
+        "Monthly brief with totals, category split and simple ASCII bars"
+      ],
+      learned: [
+        "Working with files, dictionaries and dates in Python",
+        "Turning messy real-world input into clean, testable functions",
+        "Why clear prompts and error messages are part of the UX"
+      ],
+      tags: ["Python", "CSV", "CLI", "Data"],
+      github: "",
+      demo: ""
+    },
+    {
+      id: "sort-lab",
+      title: "Sort Lab",
+      category: "Web",
+      year: "2026",
+      cover: "algo",
+      tagline: "Sorting algorithms, made visible — one comparison at a time.",
+      short: "An interactive visualiser for classic sorting algorithms with adjustable speed, step-by-step playback and live stats.",
+      overview: "Sort Lab turns abstract algorithms into something you can watch and feel. Pick an array size, choose bubble, insertion, selection or merge sort, and see every comparison and swap animate in real time. A live counter shows why O(n²) starts to hurt while O(n log n) stays smooth.",
+      problem: "Sorting clicked for me only after I could see it happening. I built the tool I wished I'd had during my first algorithms lectures.",
+      built: [
+        "Animated visualisations for four classic sorting algorithms",
+        "Play, pause, shuffle and speed controls with adjustable array sizes",
+        "Live comparison and swap counters for each algorithm",
+        "Colour-coded bars that highlight the active partition and sorted region"
+      ],
+      learned: [
+        "Translating recursive algorithms into visible, step-by-step state",
+        "Using requestAnimationFrame for smooth, cancellable animations",
+        "Explaining complexity through experience, not just notation"
+      ],
+      tags: ["JavaScript", "Algorithms", "CSS", "UI"],
+      github: "",
+      demo: ""
+    },
+    {
+      id: "shelfwise",
+      title: "Shelfwise",
+      category: "Java",
+      year: "2026",
+      cover: "library",
+      tagline: "A library manager built to learn object-oriented thinking hands-on.",
+      short: "A Java library management system for books, members and loans — built with classes, collections and file I/O.",
+      overview: "Shelfwise is a console-based library manager written in Java. It models books, members and loans as separate classes, enforces simple borrowing rules, and saves everything to disk between runs. Building it was my first proper exercise in thinking in objects.",
+      problem: "Our campus society was tracking borrowed books in a shared spreadsheet. I used it as an excuse to practise Java and replace spreadsheet chaos with clear rules.",
+      built: [
+        "A class model for Book, Member, Loan and Library with clear responsibilities",
+        "Borrow, return and search flows with validation and helpful messages",
+        "File-based persistence so the library survives a restart",
+        "A summary view of overdue loans and popular titles"
+      ],
+      learned: [
+        "Designing classes around responsibilities instead of just data holders",
+        "Using ArrayList, HashMap and streams appropriately",
+        "Handling exceptions and invalid input gracefully"
+      ],
+      tags: ["Java", "OOP", "File I/O", "Collections"],
+      github: "",
+      demo: ""
+    },
+    {
+      id: "campus-compass",
+      title: "Campus Compass",
+      category: "C / C++",
+      year: "2026",
+      cover: "campus",
+      tagline: "Finding the shortest path across campus — one BFS at a time.",
+      short: "A C++ console app that maps campus landmarks and walkways, then finds the shortest route between any two points.",
+      overview: "Campus Compass is my first graph project. I mapped my campus as a graph — landmarks are nodes, walkways are edges — and implemented breadth-first search to find the route with the fewest stops. It was also my first real brush with manual memory management and Makefiles.",
+      problem: "During my first week I walked in circles looking for the right lecture hall. Once I learned graphs, I knew exactly what to build with them.",
+      built: [
+        "An adjacency-list graph loaded from a simple text map file",
+        "Breadth-first search that prints the shortest route step by step",
+        "Case-insensitive landmark search with typo-tolerant suggestions",
+        "A clean terminal UI with numbered turns and estimated walking time"
+      ],
+      learned: [
+        "How BFS guarantees the shortest path in an unweighted graph",
+        "Managing pointers, references and memory in C++",
+        "Compiling and debugging across multiple source files"
+      ],
+      tags: ["C++", "Graphs", "BFS", "CLI"],
+      github: "",
+      demo: ""
+    }
+  ],
+
 };
