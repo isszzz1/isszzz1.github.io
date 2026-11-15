@@ -265,4 +265,119 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
+  journey: {
+    asideTitle: "First year,",
+    asideAccent: "still unfolding.",
+    asideText: "Every project here started with not knowing how. I'm keeping this timeline honest — the wins, the bugs and everything in between.",
+    onDesk: ["DSA practice", "Improving StudyFlow", "Building in public"],
+    milestones: [
+      {
+        period: "Aug 2026",
+        tag: "The beginning",
+        title: "Hello, world.",
+        text: "Started my B.Sc. in Computer Science and wrote my first Python program. I remember being weirdly obsessed with making the computer print my name — and I haven't stopped asking “what if?” since.",
+        icon: "spark"
+      },
+      {
+        period: "Sep 2026",
+        tag: "First builds",
+        title: "From syntax to side projects.",
+        text: "Built a number-guessing game, a CLI to-do list and a tip calculator. Learned the most important lesson so far: the fastest way to understand something is to build a tiny version of it.",
+        icon: "code"
+      },
+      {
+        period: "Oct 2026",
+        tag: "Hackathon #1",
+        title: "24 hours, one idea.",
+        text: "Joined my first campus hackathon. Our team pitched a student-focused web app, split up the work, and broke Git in ways I didn't know were possible. We didn't win — but we shipped a working demo before the clock ran out.",
+        icon: "branch"
+      },
+      {
+        period: "Nov 2026",
+        tag: "OOP + the web",
+        title: "Thinking in objects.",
+        text: "Dove into Java and object-oriented design by building Shelfwise, then brought interfaces to life with HTML, CSS and JavaScript. This was the month the pieces started connecting.",
+        icon: "layers"
+      },
+      {
+        period: "Dec 2026",
+        tag: "Now",
+        title: "Sharper fundamentals.",
+        text: "Currently practising data structures and algorithms, rebuilding old projects better, and sharing my progress in public. Next stop: a first open-source contribution and an internship where I can learn from people smarter than me.",
+        icon: "target",
+        current: true
+      }
+    ]
+  },
+
+  process: {
+    kicker: "How I build",
+    title: "From a spark to",
+    accent: "shipped.",
+    intro: "Keep scrolling — the track slides sideways. Five small steps turn every “what if?” into something real.",
+    hint: "Keep scrolling to move the track",
+    steps: [
+      {
+        no: "01",
+        title: "Wonder",
+        kicker: "The spark",
+        tone: "violet",
+        visual: "wonder",
+        text: "It always starts with a question I can't leave alone: “How does that work?” or “Could I build that?”",
+        tag: "Stay curious"
+      },
+      {
+        no: "02",
+        title: "Sketch",
+        kicker: "Paper first",
+        tone: "lime",
+        visual: "sketch",
+        text: "Messy boxes, arrows and notes. I sketch the flow before writing a line of code so the idea has a shape.",
+        tag: "Think on paper"
+      },
+      {
+        no: "03",
+        title: "Build",
+        kicker: "Make it real",
+        tone: "sky",
+        visual: "build",
+        text: "Small steps, constant commits. I build the simplest version that works, then make it a little better.",
+        tag: "Code in small loops"
+      },
+      {
+        no: "04",
+        title: "Break",
+        kicker: "Find the edges",
+        tone: "coral",
+        visual: "break",
+        text: "I poke at it, feed it weird input and follow the bugs. Every crash teaches me something the docs couldn't.",
+        tag: "Debug fearlessly"
+      },
+      {
+        no: "05",
+        title: "Ship",
+        kicker: "Let it fly",
+        tone: "amber",
+        visual: "ship",
+        text: "Polish the details, write down what I learned, then share it. A project isn't finished until someone can use it.",
+        tag: "Share the work"
+      }
+    ]
+  },
+
+  manifesto: {
+    label: "A short manifesto",
+    // Wrap words in *asterisks* to style them as the italic accent phrase.
+    text: "I'm isz — a first-year CS student turning *curiosity into code,* one small, stubborn, slightly ambitious project at a time.",
+    signoff: "Muhammad Iskandar Zulkarnain",
+    handle: "isz",
+    hint: "Scroll to read"
+  },
+
+  contact: {
+    title: "Have an idea?",
+    accent: "Let's build it.",
+    text: "I'm always up for a good conversation about code, project ideas, internships or which algorithm finally made things click for you. Drop me a line — I reply fast.",
+    formNote: "This opens your email app with the message ready to send."
+  }
 };
