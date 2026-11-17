@@ -92,6 +92,37 @@
   };
 
   /* ==========================================================================
+     SCROLL BUS — a single scroll/resize listener feeds every scroll effect.
+     ========================================================================== */
+  const scrollBus = { subs: [], ticking: false, lastY: 0, velocity: 0, started: false };
+
+  function onScrollFrame(fn) {
+    if (typeof fn === 'function') scrollBus.subs.push(fn);
+  }
+
+  function requestScrollTick() {
+    if (scrollBus.ticking) return;
+    scrollBus.ticking = true;
+    window.requestAnimationFrame(() => {
+      scrollBus.ticking = false;
+      const y = window.scrollY || window.pageYOffset || 0;
+      scrollBus.velocity = y - scrollBus.lastY;
+      scrollBus.lastY = y;
+      const vh = window.innerHeight || 1;
+      scrollBus.subs.forEach((fn) => fn(y, vh));
+    });
+  }
+
+  function startScrollBus() {
+    if (scrollBus.started) return;
+    scrollBus.started = true;
+    scrollBus.lastY = window.scrollY || window.pageYOffset || 0;
+    window.addEventListener('scroll', requestScrollTick, { passive: true });
+    window.addEventListener('resize', requestScrollTick);
+    window.addEventListener('load', requestScrollTick, { once: true });
+  }
+
+  /* ==========================================================================
      BOOT
      ========================================================================== */
   function init() {
