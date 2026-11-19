@@ -123,9 +123,138 @@
   }
 
   /* ==========================================================================
+     GENERIC UI: TOASTS, THEME, DIALOG HELPERS
+     ========================================================================== */
+  function toast(message, type = 'success') {
+    const region = $('#toast-region');
+    if (!region) return;
+    while (region.children.length >= 3) region.firstElementChild.remove();
+    const el = document.createElement('div');
+    el.className = `toast${type === 'error' ? ' toast--error' : ''}`;
+    el.setAttribute('role', 'status');
+    el.innerHTML = `<span class="toast-icon">${icon(type === 'error' ? 'close' : 'check')}</span><span class="toast-text"></span>`;
+    $('.toast-text', el).textContent = String(message);
+    region.appendChild(el);
+    const lifetime = type === 'error' ? 4600 : 3200;
+    window.setTimeout(() => {
+      el.classList.add('is-leaving');
+      window.setTimeout(() => el.remove(), 280);
+    }, lifetime);
+  }
+
+  function applyTheme(theme, persist = false) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'light' ? '#f3f0e8' : '#07090d');
+    const toggle = $('#theme-toggle');
+    if (toggle) {
+      const label = next === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+      toggle.setAttribute('aria-label', label);
+      toggle.setAttribute('title', label);
+      toggle.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
+    }
+    if (persist && !storage.set(STORAGE.theme, next)) {
+      toast('Theme changed, but the preference could not be saved in this browser.', 'error');
+    }
+    if (canvasState.ctx) readCanvasColors();
+  }
+
+  function initTheme() {
+    applyTheme(document.documentElement.getAttribute('data-theme') || 'dark', false);
+    const toggle = $('#theme-toggle');
+    if (!toggle) return;
+    toggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      applyTheme(current === 'light' ? 'dark' : 'light', true);
+    });
+  }
+
+  function syncModalState() {
+    const anyOpen = $$('dialog.modal[open]').length > 0;
+    document.documentElement.classList.toggle('modal-open', anyOpen);
+  }
+
+  const modalTimers = new WeakMap();
+
+  function finishCloseDialog(dialog) {
+    if (!dialog) return;
+    const timer = modalTimers.get(dialog);
+    if (timer) {
+      window.clearTimeout(timer);
+      modalTimers.delete(dialog);
+    }
+    dialog.classList.remove('is-closing');
+    if (dialog.open) dialog.close();
+    syncModalState();
+  }
+
+  function closeDialog(dialog) {
+    if (!dialog || !dialog.open) return;
+    if (prefersReduced()) {
+      finishCloseDialog(dialog);
+      return;
+    }
+    if (dialog.classList.contains('is-closing')) return;
+    dialog.classList.add('is-closing');
+    const timer = window.setTimeout(() => finishCloseDialog(dialog), 185);
+    modalTimers.set(dialog, timer);
+  }
+
+  function openDialog(dialog, focusTarget) {
+    if (!dialog) return;
+    $$('dialog.modal[open]').forEach((openDialogEl) => {
+      if (openDialogEl !== dialog) finishCloseDialog(openDialogEl);
+    });
+    if (dialog.open) {
+      dialog.classList.remove('is-closing');
+    } else {
+      dialog.classList.remove('is-closing');
+      dialog.showModal();
+    }
+    syncModalState();
+    window.requestAnimationFrame(() => {
+      const target = focusTarget || $('.modal-close', dialog);
+      if (target && typeof target.focus === 'function') target.focus({ preventScroll: true });
+    });
+  }
+
+  function initDialogs() {
+    $$('dialog.modal').forEach((dialog) => {
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) closeDialog(dialog);
+      });
+      dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeDialog(dialog);
+      });
+      dialog.addEventListener('close', () => {
+        dialog.classList.remove('is-closing');
+        const timer = modalTimers.get(dialog);
+        if (timer) {
+          window.clearTimeout(timer);
+          modalTimers.delete(dialog);
+        }
+        syncModalState();
+        if (dialog.id === 'confirm-modal') pendingDeleteId = null;
+        if (dialog.id === 'project-form-modal') editingProjectId = null;
+      });
+    });
+
+    $$('[data-close-modal]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const dialog = button.closest('dialog.modal');
+        closeDialog(dialog);
+      });
+    });
+  }
+
+  /* ==========================================================================
      BOOT
      ========================================================================== */
   function init() {
+    initTheme();
+    initDialogs();
     requestScrollTick();
   }
 
