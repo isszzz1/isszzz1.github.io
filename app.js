@@ -250,11 +250,58 @@
   }
 
   /* ==========================================================================
+     MOBILE MENU
+     ========================================================================== */
+  function setMobileMenu(open, restoreFocus = false) {
+    const toggle = $('#menu-toggle');
+    const menu = $('#mobile-menu');
+    if (!toggle || !menu) return;
+    document.body.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.setAttribute('aria-hidden', String(!open));
+    if (open) {
+      const firstLink = $('.mobile-nav a', menu);
+      if (firstLink) window.setTimeout(() => firstLink.focus({ preventScroll: true }), 90);
+    } else if (restoreFocus) {
+      toggle.focus({ preventScroll: true });
+    }
+  }
+
+  function initMobileMenu() {
+    const toggle = $('#menu-toggle');
+    const menu = $('#mobile-menu');
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener('click', () => {
+      const isOpen = document.body.classList.contains('menu-open');
+      setMobileMenu(!isOpen);
+    });
+
+    $$('.mobile-nav a, .mobile-menu-foot a', menu).forEach((link) => {
+      link.addEventListener('click', () => setMobileMenu(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      if (!document.body.classList.contains('menu-open')) return;
+      if ($('dialog.modal[open]')) return;
+      event.preventDefault();
+      setMobileMenu(false, true);
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 980 && document.body.classList.contains('menu-open')) setMobileMenu(false);
+    });
+  }
+
+  /* ==========================================================================
      BOOT
      ========================================================================== */
   function init() {
     initTheme();
     initDialogs();
+    initMobileMenu();
     requestScrollTick();
   }
 
