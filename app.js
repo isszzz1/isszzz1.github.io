@@ -296,12 +296,167 @@
   }
 
   /* ==========================================================================
+     CUSTOM CURSOR
+     ========================================================================== */
+  function initCursor() {
+    if (!hoverQuery.matches || prefersReduced()) return;
+    const dot = $('#cursor-dot');
+    const ring = $('#cursor-ring');
+    if (!dot || !ring) return;
+
+    const interactiveSelector = 'a, button, [role="button"], .project-card, .swatch-label, .filter-pill, .bento-card, .tool-chip, .social-link, .bio-photo, .process-card';
+    let mouseX = -200;
+    let mouseY = -200;
+    let ringX = -200;
+    let ringY = -200;
+    let rafId = 0;
+    let active = false;
+
+    const animateRing = () => {
+      ringX += (mouseX - ringX) * 0.2;
+      ringY += (mouseY - ringY) * 0.2;
+      ring.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0)`;
+      if (Math.abs(mouseX - ringX) > 0.15 || Math.abs(mouseY - ringY) > 0.15) {
+        rafId = window.requestAnimationFrame(animateRing);
+      } else {
+        rafId = 0;
+        ring.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+      }
+    };
+
+    window.addEventListener('pointermove', (event) => {
+      if (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+      if (!active) {
+        active = true;
+        ringX = event.clientX;
+        ringY = event.clientY;
+        document.body.classList.add('has-cursor');
+      }
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+      dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+      if (!rafId) rafId = window.requestAnimationFrame(animateRing);
+    }, { passive: true });
+
+    document.addEventListener('pointerover', (event) => {
+      if (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+      const target = event.target instanceof Element ? event.target.closest(interactiveSelector) : null;
+      document.body.classList.toggle('cursor-hover', Boolean(target));
+    });
+    document.addEventListener('pointerout', (event) => {
+      if (!event.relatedTarget) document.body.classList.remove('cursor-hover');
+    });
+    document.addEventListener('pointerdown', () => document.body.classList.add('cursor-down'));
+    document.addEventListener('pointerup', () => document.body.classList.remove('cursor-down'));
+    document.documentElement.addEventListener('mouseleave', () => {
+      active = false;
+      document.body.classList.remove('has-cursor', 'cursor-hover', 'cursor-down');
+    });
+  }
+
+  /* ==========================================================================
+     SCROLL EFFECTS: HEADER, PROGRESS, ACTIVE NAV, CHAPTER RAIL, TIMELINE
+     ========================================================================== */
+  function initScrollFx() {
+    const header = $('#site-header');
+    const progressBar = $('#scroll-progress-bar');
+    const toTop = $('#to-top');
+    const timeline = $('#timeline');
+    const timelineBar = $('#timeline-progress');
+    const navLinks = $$('.nav-link');
+    const timelineItems = $$('#timeline-items .timeline-item');
+    const sectionIds = ['home', 'about', 'skills', 'projects', 'journey', 'contact'];
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+    const rail = $('#chapter-rail');
+    const railPct = $('#rail-pct');
+    const railDots = $$('.rail-dot', rail || document);
+    const railTargets = railDots.map((dot) => document.getElementById(dot.dataset.target || ''));
+    const doc = document.documentElement;
+    let lastPct = -1;
+    let lastRailId = '';
+
+    startScrollBus();
+
+    onScrollFrame((scrollY, viewport) => {
+      const maxScroll = Math.max(1, doc.scrollHeight - viewport);
+
+      if (header) header.classList.toggle('is-scrolled', scrollY > 12);
+      if (progressBar) progressBar.style.transform = `scaleX(${clamp(scrollY / maxScroll, 0, 1).toFixed(4)})`;
+      if (toTop) toTop.classList.toggle('is-visible', scrollY > Math.max(520, viewport * 0.72));
+
+      // Active navigation link
+      const probe = scrollY + viewport * 0.34;
+      let activeId = '';
+      sections.forEach((section) => {
+        const top = section.getBoundingClientRect().top + scrollY;
+        if (probe >= top) activeId = section.id;
+      });
+      if (scrollY + viewport >= doc.scrollHeight - 4) activeId = 'contact';
+      navLinks.forEach((link) => {
+        const isActive = Boolean(activeId) && link.dataset.nav === activeId;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+
+      // Fixed chapter rail
+      if (rail) {
+        rail.classList.toggle('is-visible', scrollY > viewport * 0.55);
+        const pct = Math.round(clamp(scrollY / maxScroll, 0, 1) * 100);
+        if (pct !== lastPct) {
+          lastPct = pct;
+          if (railPct) railPct.textContent = `${pad(pct)}%`;
+        }
+        const railProbe = scrollY + viewport * 0.42;
+        let railActive = 'home';
+        railDots.forEach((dot, index) => {
+          const target = railTargets[index];
+          if (!target) return;
+          const top = target.getBoundingClientRect().top + scrollY;
+          if (railProbe >= top) railActive = dot.dataset.target || '';
+        });
+        if (scrollY + viewport >= doc.scrollHeight - 4) railActive = 'contact';
+        if (railActive !== lastRailId) {
+          lastRailId = railActive;
+          railDots.forEach((dot) => {
+            const on = (dot.dataset.target || '') === railActive;
+            dot.classList.toggle('is-active', on);
+            if (on) dot.setAttribute('aria-current', 'location');
+            else dot.removeAttribute('aria-current');
+          });
+        }
+      }
+
+      // Timeline progress
+      if (timeline && timelineBar) {
+        const rect = timeline.getBoundingClientRect();
+        const anchor = viewport * 0.58;
+        const progress = clamp((anchor - rect.top) / Math.max(1, rect.height), 0, 1);
+        timelineBar.style.transform = `scaleY(${progress.toFixed(4)})`;
+        timelineItems.forEach((item) => {
+          const itemRect = item.getBoundingClientRect();
+          const passed = itemRect.top + Math.min(itemRect.height * 0.3, 30) <= anchor;
+          item.classList.toggle('is-passed', passed);
+        });
+      }
+    });
+
+    if (toTop) {
+      toTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: prefersReduced() ? 'auto' : 'smooth' });
+      });
+    }
+  }
+
+  /* ==========================================================================
      BOOT
      ========================================================================== */
   function init() {
     initTheme();
     initDialogs();
     initMobileMenu();
+    initCursor();
+    initScrollFx();
     requestScrollTick();
   }
 

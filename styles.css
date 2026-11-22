@@ -219,6 +219,67 @@ button { background: none; border: 0; cursor: pointer; }
 }
 
 /* ==========================================================================
+   SCROLL PROGRESS + CURSOR
+   ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  z-index: 1600;
+  pointer-events: none;
+  background: transparent;
+}
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--lime), var(--violet) 55%, var(--coral));
+}
+
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 3500;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px; height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-line);
+  transition: width 0.3s var(--ease), height 0.3s var(--ease), margin 0.3s var(--ease), background-color 0.3s, border-color 0.3s, opacity 0.3s;
+}
+body.has-cursor .cursor-dot,
+body.has-cursor .cursor-ring { opacity: 1; }
+body.cursor-hover .cursor-ring {
+  width: 62px; height: 62px;
+  margin: -31px 0 0 -31px;
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+body.cursor-down .cursor-ring { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor,
+  body.has-cursor a,
+  body.has-cursor button,
+  body.has-cursor [role="button"] { cursor: none; }
+  body.has-cursor input,
+  body.has-cursor textarea,
+  body.has-cursor select { cursor: auto; }
+}
+
+/* ==========================================================================
    HEADER + NAV
    ========================================================================== */
 .site-header {
