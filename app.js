@@ -123,6 +123,179 @@
   }
 
   /* ==========================================================================
+     STATIC CONTENT BINDING
+     ========================================================================== */
+  const TEXT_BINDINGS = {
+    brand: () => PROFILE.brand,
+    name: () => PROFILE.name,
+    availability: () => PROFILE.availability,
+    heroTitle1: () => HERO.titleLine1,
+    heroTitle2: () => HERO.titleLine2,
+    heroTitle3: () => HERO.titleLine3,
+    heroAccent: () => HERO.titleAccent,
+    heroLead: () => {
+      if (typeof HERO.lead !== 'string') return undefined;
+      return HERO.lead.replace(/\{shortName\}/g, PROFILE.shortName || '');
+    },
+    aboutLead: () => ABOUT.lead,
+    aboutBody: () => ABOUT.body,
+    aboutQuote: () => ABOUT.quote,
+    bioKicker: () => ABOUT.background && ABOUT.background.kicker,
+    bioTitle: () => ABOUT.background && ABOUT.background.title,
+    bioAccent: () => ABOUT.background && ABOUT.background.accent,
+    bioLead: () => ABOUT.background && ABOUT.background.lead,
+    bioBody: () => ABOUT.background && ABOUT.background.body,
+    bioPhotoCaption: () => ABOUT.background && ABOUT.background.photoCaption,
+    nowLabel: () => ABOUT.now && ABOUT.now.label,
+    nowTitle: () => ABOUT.now && ABOUT.now.title,
+    nowText: () => ABOUT.now && ABOUT.now.text,
+    nowBadge: () => ABOUT.now && ABOUT.now.badge,
+    beyondTitle: () => ABOUT.beyond && ABOUT.beyond.title,
+    beyondText: () => ABOUT.beyond && ABOUT.beyond.text,
+    skillsIntro: () => SKILLS.intro,
+    processKicker: () => PROCESS.kicker,
+    processTitle: () => PROCESS.title,
+    processAccent: () => PROCESS.accent,
+    processIntro: () => PROCESS.intro,
+    processHint: () => PROCESS.hint,
+    manifestoLabel: () => MANIFESTO.label,
+    manifestoHint: () => MANIFESTO.hint,
+    manifestoSignoff: () => MANIFESTO.signoff,
+    manifestoHandle: () => MANIFESTO.handle,
+    asideTitle: () => JOURNEY.asideTitle,
+    asideAccent: () => JOURNEY.asideAccent,
+    asideText: () => JOURNEY.asideText,
+    contactTitle: () => CONTACT.title,
+    contactAccent: () => CONTACT.accent,
+    contactText: () => CONTACT.text,
+    formNote: () => CONTACT.formNote
+  };
+
+  function applyBindings() {
+    $$('[data-bind]').forEach((el) => {
+      const resolver = TEXT_BINDINGS[el.dataset.bind];
+      if (typeof resolver !== 'function') return;
+      const value = resolver();
+      if (value !== undefined && value !== null) el.textContent = String(value);
+    });
+
+    const email = String(PROFILE.email || '').trim();
+    $$('[data-bind-email]').forEach((el) => {
+      if (!email) return;
+      el.textContent = email;
+      el.setAttribute('href', `mailto:${email}`);
+    });
+
+    const displayName = PROFILE.shortName ? `${PROFILE.name} (${PROFILE.shortName})` : PROFILE.name;
+    const titleParts = [displayName, PROFILE.role ? `${PROFILE.role} & Builder` : null].filter(Boolean);
+    if (titleParts.length) {
+      const nextTitle = titleParts.join(' - ');
+      document.title = nextTitle;
+      const ogTitle = $('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute('content', nextTitle);
+    }
+  }
+
+  function renderSocials() {
+    const socials = arr(PROFILE.socials).map((item) => ({
+      label: String(item && item.label || '').trim(),
+      iconName: String(item && item.icon || 'external').trim().replace(/[^a-z0-9-]/gi, ''),
+      url: safeUrl(item && item.url)
+    })).filter((item) => item.label && item.url);
+
+    $$('[data-socials]').forEach((container) => {
+      container.innerHTML = socials.map((item) =>
+        `<a class="social-link" href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(item.label)} (opens in a new tab)">` +
+        `${icon(item.iconName)}<span class="social-label">${escapeHTML(item.label)}</span></a>`
+      ).join('');
+    });
+  }
+
+  function renderHeroCode() {
+    const container = $('#hero-code');
+    if (!container) return;
+    const lines = arr(HERO.code);
+    container.innerHTML = lines.map((line, index) =>
+      `<div class="code-line" style="--i:${index}"><span class="ln">${pad(index + 1)}</span><span class="lc">${line && line.html ? line.html : ' '}</span></div>`
+    ).join('');
+  }
+
+  function formatNumber(value, padLength = 0) {
+    const rounded = Math.max(0, Math.round(Number(value) || 0));
+    return padLength > 0 ? pad(rounded, padLength) : String(rounded);
+  }
+
+  function totalProjectCount() {
+    return builtInProjects.length + customProjects.length;
+  }
+
+  function renderStats() {
+    const container = $('.hero-stats');
+    if (!container) return;
+    const stats = arr(PROFILE.stats);
+    if (!stats.length) return;
+    container.innerHTML = stats.map((stat) => {
+      const key = stat && stat.key ? String(stat.key) : '';
+      const isProjects = key === 'projects';
+      const value = isProjects ? totalProjectCount() : Math.max(0, Number(stat && stat.value) || 0);
+      const padLength = Math.max(0, Number(stat && stat.pad) || 0);
+      const suffix = stat && stat.suffix ? String(stat.suffix) : '';
+      const label = stat && stat.label ? String(stat.label) : '';
+      return `<div class="stat">` +
+        `<div class="stat-value"><span data-count="${value}" data-pad="${padLength}"${key ? ` data-stat="${escapeHTML(key)}"` : ''} data-current="${value}">${formatNumber(value, padLength)}</span><span class="stat-suffix">${escapeHTML(suffix)}</span></div>` +
+        `<div class="stat-label">${escapeHTML(label)}</div></div>`;
+    }).join('');
+  }
+
+  function renderAbout() {
+    const proof = $('#about-proof');
+    if (proof) {
+      const items = arr(ABOUT.proof);
+      if (items.length) {
+        proof.innerHTML = items.map((item) =>
+          `<div><dt>${escapeHTML(item && item.label || '')}</dt><dd>${escapeHTML(item && item.value || '')}</dd></div>`
+        ).join('');
+      }
+    }
+
+    const focus = $('#focus-list');
+    if (focus) {
+      const items = arr(ABOUT.focus);
+      const count = $('.bento-focus .bento-count');
+      if (count) count.textContent = pad(items.length || 4, 2);
+      if (items.length) {
+        focus.innerHTML = items.map((item, index) =>
+          `<li><span class="focus-no">${escapeHTML(item && item.no || pad(index + 1))}</span>` +
+          `<div><strong>${escapeHTML(item && item.title || '')}</strong><small>${escapeHTML(item && item.note || '')}</small></div></li>`
+        ).join('');
+      }
+    }
+
+    const approach = $('#approach-steps');
+    if (approach) {
+      const items = arr(ABOUT.approach);
+      if (items.length) {
+        approach.innerHTML = items.map((item, index) =>
+          `<div class="approach-step${index === 0 ? ' is-active' : ''}">` +
+          `<span class="approach-step-no">${pad(index + 1)}</span>` +
+          `<strong>${escapeHTML(item && item.step || '')}</strong>` +
+          `<small>${escapeHTML(item && item.detail || '')}</small></div>`
+        ).join('');
+      }
+    }
+
+    const chips = $('#beyond-chips');
+    if (chips) {
+      const interests = arr(ABOUT.beyond && ABOUT.beyond.interests);
+      if (interests.length) {
+        chips.innerHTML = interests.map((item) =>
+          `<span class="beyond-chip">${icon(String(item && item.icon || 'spark').replace(/[^a-z0-9-]/gi, ''))}${escapeHTML(item && item.label || '')}</span>`
+        ).join('');
+      }
+    }
+  }
+
+  /* ==========================================================================
      GENERIC UI: TOASTS, THEME, DIALOG HELPERS
      ========================================================================== */
   function toast(message, type = 'success') {
@@ -452,6 +625,12 @@
      BOOT
      ========================================================================== */
   function init() {
+    applyBindings();
+    renderSocials();
+    renderHeroCode();
+    renderStats();
+    renderAbout();
+
     initTheme();
     initDialogs();
     initMobileMenu();

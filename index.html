@@ -91,6 +91,130 @@
 
   <main id="main">
 
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="home" aria-label="Introduction">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid-lines"></div>
+        <span class="aurora aurora-1"></span>
+        <span class="aurora aurora-2"></span>
+        <span class="aurora aurora-3"></span>
+      </div>
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="hero-eyebrow hero-anim" style="--d:.05s">
+            <span class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-bind="availability">Open to internships &amp; collaborations</span>
+            </span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line hero-anim" style="--d:.13s"><span data-bind="heroTitle1">First-year</span></span>
+            <span class="line hero-anim" style="--d:.21s"><span data-bind="heroTitle2">student.</span></span>
+            <span class="line hero-anim" style="--d:.29s"><span><span data-bind="heroTitle3">Full-time</span> <em data-bind="heroAccent">builder.</em></span></span>
+          </h1>
+
+          <div class="hero-typing hero-anim" style="--d:.37s" aria-label="First-year CS student. Builder of useful things. Curious about everything. Future software engineer.">
+            <span class="typing-prompt" aria-hidden="true">&gt;_</span>
+            <span id="type-role" aria-hidden="true">First-year CS student.</span><span class="typing-caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-lead hero-anim" style="--d:.45s" data-bind="heroLead">
+            Hi, I'm isz — a computer science freshman who learns best by building. Welcome to my corner of the internet, where I keep the projects, experiments and lessons from year one.
+          </p>
+
+          <div class="hero-actions hero-anim" style="--d:.53s">
+            <a href="#projects" class="btn btn-primary btn-lg magnetic">
+              <span>Explore my projects</span>
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"></use></svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost btn-lg magnetic">
+              <span>Let's connect</span>
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+            </a>
+          </div>
+
+          <div class="hero-stats hero-anim" style="--d:.61s" aria-label="Quick facts">
+            <div class="stat">
+              <div class="stat-value"><span data-count="5" data-pad="2" data-stat="projects">05</span><span class="stat-suffix"></span></div>
+              <div class="stat-label">Projects built</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value"><span data-count="5" data-pad="2">05</span><span class="stat-suffix"></span></div>
+              <div class="stat-label">Languages explored</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value"><span data-count="250" data-pad="0">250</span><span class="stat-suffix">+</span></div>
+              <div class="stat-label">Hours of coding</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value"><span data-count="2" data-pad="2">02</span><span class="stat-suffix"></span></div>
+              <div class="stat-label">Hackathons joined</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual hero-anim" style="--d:.34s">
+          <div class="hero-visual-glow" aria-hidden="true"></div>
+          <div class="orbit-ring ring-a" aria-hidden="true"></div>
+          <div class="orbit-ring ring-b" aria-hidden="true"></div>
+
+          <div class="hero-stage" id="hero-stage">
+            <div class="code-card">
+              <div class="code-head">
+                <div class="code-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="code-tab"><span class="tab-dot"></span> isz.js</div>
+                <span class="code-lang">JS</span>
+              </div>
+              <div class="code-body" id="hero-code" aria-hidden="true"></div>
+              <div class="code-foot">
+                <span class="code-status-dot" aria-hidden="true"></span>
+                <span>compiled successfully</span>
+                <span class="code-foot-time">0.42s</span>
+              </div>
+            </div>
+
+            <div class="sticker" aria-hidden="true">
+              <svg viewBox="0 0 140 140" class="sticker-text">
+                <defs>
+                  <path id="sticker-circle" d="M70,70 m-53,0 a53,53 0 1,1 106,0 a53,53 0 1,1 -106,0"></path>
+                </defs>
+                <text><textPath href="#sticker-circle" startOffset="0">OPEN TO INTERNSHIPS ✦ OPEN TO COLLABORATIONS ✦ </textPath></text>
+              </svg>
+              <span class="sticker-center"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"></use></svg></span>
+            </div>
+
+            <div class="float-card float-learning">
+              <div class="ring-meter" style="--p:68" aria-hidden="true"><span>68%</span></div>
+              <div class="float-learning-text">
+                <span class="float-label">Currently learning</span>
+                <strong>Data structures &amp; algorithms</strong>
+              </div>
+            </div>
+
+            <div class="float-card float-stack">
+              <div class="stack-badges" aria-hidden="true">
+                <span class="stack-badge b-py">Py</span>
+                <span class="stack-badge b-java">Jv</span>
+                <span class="stack-badge b-c">C</span>
+              </div>
+              <div class="float-learning-text">
+                <span class="float-label">My toolbox</span>
+                <strong>5 languages &amp; counting</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to the about section">
+        <span class="scroll-mouse" aria-hidden="true"><span></span></span>
+        <span>Scroll to explore</span>
+      </a>
+    </section>
+
   </main>
 
   <!-- ============================== SVG SPRITE ============================== -->
