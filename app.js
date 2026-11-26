@@ -423,6 +423,62 @@
   }
 
   /* ==========================================================================
+     TYPEWRITER (HERO ROLES)
+     ========================================================================== */
+  let typewriterStarted = false;
+
+  function startTypewriter() {
+    if (typewriterStarted) return;
+    typewriterStarted = true;
+    const el = $('#type-role');
+    if (!el) return;
+    const roles = arr(PROFILE.roles).map((role) => String(role || '').trim()).filter(Boolean);
+    if (!roles.length) return;
+    const wrapper = el.closest('.hero-typing');
+    if (wrapper) wrapper.setAttribute('aria-label', roles.join(' '));
+    if (prefersReduced() || roles.length === 1) {
+      el.textContent = roles[0];
+      return;
+    }
+
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    const chars = (text) => Array.from(text);
+
+    const tick = () => {
+      if (prefersReduced()) {
+        el.textContent = roles[0];
+        return;
+      }
+      const current = chars(roles[roleIndex]);
+      if (!deleting) {
+        charIndex += 1;
+        el.textContent = current.slice(0, charIndex).join('');
+        if (charIndex >= current.length) {
+          deleting = true;
+          window.setTimeout(tick, 1750);
+          return;
+        }
+        window.setTimeout(tick, 48 + Math.random() * 38);
+      } else {
+        charIndex -= 1;
+        el.textContent = current.slice(0, Math.max(0, charIndex)).join('');
+        if (charIndex <= 0) {
+          deleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          window.setTimeout(tick, 340);
+          return;
+        }
+        window.setTimeout(tick, 26);
+      }
+    };
+
+    el.textContent = '';
+    window.setTimeout(tick, 340);
+  }
+
+  /* ==========================================================================
      MOBILE MENU
      ========================================================================== */
   function setMobileMenu(open, restoreFocus = false) {
