@@ -584,6 +584,57 @@
   }
 
   /* ==========================================================================
+     MAGNETIC BUTTONS + SPOTLIGHT CARDS
+     ========================================================================== */
+  function initPointerEffects() {
+    if (!hoverQuery.matches) return;
+
+    $$('.magnetic').forEach((el) => {
+      el.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse' || prefersReduced()) return;
+        const rect = el.getBoundingClientRect();
+        const nx = (event.clientX - rect.left - rect.width / 2) / Math.max(1, rect.width / 2);
+        const ny = (event.clientY - rect.top - rect.height / 2) / Math.max(1, rect.height / 2);
+        el.style.setProperty('--mx', `${(nx * 5).toFixed(2)}px`);
+        el.style.setProperty('--my', `${(ny * 4).toFixed(2)}px`);
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.setProperty('--mx', '0px');
+        el.style.setProperty('--my', '0px');
+      });
+    });
+
+    $$('[data-spotlight]').forEach((el) => {
+      el.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const rect = el.getBoundingClientRect();
+        const px = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+        const py = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+        el.style.setProperty('--mx', `${px.toFixed(1)}%`);
+        el.style.setProperty('--my', `${py.toFixed(1)}%`);
+      });
+    });
+  }
+
+  function initTilt() {
+    const visual = $('.hero-visual');
+    const stage = $('#hero-stage');
+    if (!visual || !stage || !hoverQuery.matches) return;
+
+    visual.addEventListener('pointermove', (event) => {
+      if (event.pointerType && event.pointerType !== 'mouse') return;
+      if (prefersReduced()) return;
+      const rect = stage.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, (event.clientX - (rect.left + rect.width / 2)) / Math.max(1, rect.width / 2)));
+      const ny = Math.max(-1, Math.min(1, (event.clientY - (rect.top + rect.height / 2)) / Math.max(1, rect.height / 2)));
+      stage.style.transform = `perspective(1100px) rotateX(${(-ny * 6).toFixed(2)}deg) rotateY(${(nx * 8).toFixed(2)}deg)`;
+    });
+    visual.addEventListener('pointerleave', () => {
+      stage.style.transform = '';
+    });
+  }
+
+  /* ==========================================================================
      SCROLL EFFECTS: HEADER, PROGRESS, ACTIVE NAV, CHAPTER RAIL, TIMELINE
      ========================================================================== */
   function initScrollFx() {
@@ -691,6 +742,8 @@
     initDialogs();
     initMobileMenu();
     initCursor();
+    initPointerEffects();
+    initTilt();
     initScrollFx();
     requestScrollTick();
   }
