@@ -479,6 +479,29 @@
   }
 
   /* ==========================================================================
+     HERO CODE LINE CYCLE
+     ========================================================================== */
+  let codeCycleTimer = 0;
+
+  function startCodeCycle() {
+    const code = $('#hero-code');
+    if (!code || prefersReduced()) return;
+    const lines = $$('.code-line', code).filter((line) => {
+      const content = $('.lc', line);
+      return content && content.textContent.trim().length > 0;
+    });
+    if (!lines.length) return;
+    let activeIndex = -1;
+    if (codeCycleTimer) window.clearInterval(codeCycleTimer);
+    codeCycleTimer = window.setInterval(() => {
+      if (document.hidden || prefersReduced() || !canvasState.heroVisible) return;
+      lines.forEach((line) => line.classList.remove('is-active'));
+      activeIndex = (activeIndex + 1) % lines.length;
+      lines[activeIndex].classList.add('is-active');
+    }, 1550);
+  }
+
+  /* ==========================================================================
      MOBILE MENU
      ========================================================================== */
   function setMobileMenu(open, restoreFocus = false) {
