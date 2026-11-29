@@ -502,6 +502,183 @@
   }
 
   /* ==========================================================================
+     HERO CANVAS — PARTICLE NETWORK
+     ========================================================================== */
+  const canvasState = {
+    ctx: null,
+    started: false,
+    visible: true,
+    heroVisible: true,
+    colors: { a: '201, 247, 91', b: '167, 139, 250' }
+  };
+
+  function readCanvasColors() {
+    const styles = getComputedStyle(document.documentElement);
+    canvasState.colors.a = (styles.getPropertyValue('--particle-a') || '').trim() || '201, 247, 91';
+    canvasState.colors.b = (styles.getPropertyValue('--particle-b') || '').trim() || '167, 139, 250';
+  }
+
+  function initCanvas() {
+    const canvas = $('#hero-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    canvasState.ctx = ctx;
+    const hero = canvas.closest('.hero') || canvas.parentElement;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let particles = [];
+    let started = false;
+    let rafId = 0;
+    let resizeRaf = 0;
+    let lastTime = 0;
+    const mouse = { x: 0, y: 0, active: false };
+
+    const seedParticles = () => {
+      const count = Math.min(76, Math.max(22, Math.round((width * height) / 19000)));
+      particles = Array.from({ length: count }, (_, index) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.44,
+        vy: (Math.random() - 0.5) * 0.44,
+        r: 0.9 + Math.random() * 1.5,
+        accent: index % 4 === 0
+      }));
+    };
+
+    const resizeCanvas = () => {
+      const rect = canvas.getBoundingClientRect();
+      const nextW = Math.round(rect.width);
+      const nextH = Math.round(rect.height);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (nextW < 10 || nextH < 10) return;
+      if (nextW === width && nextH === height && nextDpr === dpr) return;
+      width = nextW;
+      height = nextH;
+      dpr = nextDpr;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seedParticles();
+    };
+
+    const draw = (now) => {
+      const dt = Math.min(2.4, Math.max(0.2, (now - lastTime) / 16.667));
+      lastTime = now;
+      ctx.clearRect(0, 0, width, height);
+
+      const linkDistance = Math.min(138, Math.max(96, width * 0.1));
+      const linkSq = linkDistance * linkDistance;
+
+      for (const p of particles) {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (mouse.active) {
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq > 0.01 && distSq < 115 * 115) {
+            const dist = Math.sqrt(distSq);
+            const push = (1 - dist / 115) * 0.9 * dt;
+            p.x += (dx / dist) * push;
+            p.y += (dy / dist) * push;
+          }
+        }
+        if (p.x <= 0) { p.x = 0; p.vx = Math.abs(p.vx); }
+        else if (p.x >= width) { p.x = width; p.vx = -Math.abs(p.vx); }
+        if (p.y <= 0) { p.y = 0; p.vy = Math.abs(p.vy); }
+        else if (p.y >= height) { p.y = height; p.vy = -Math.abs(p.vy); }
+      }
+
+      ctx.lineWidth = 1;
+      for (let i = 0; i < particles.length; i += 1) {
+        const a = particles[i];
+        for (let j = i + 1; j < particles.length; j += 1) {
+          const b = particles[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq >= linkSq) continue;
+          const alpha = (1 - Math.sqrt(distSq) / linkDistance) * 0.3;
+          const rgb = b.accent ? canvasState.colors.b : canvasState.colors.a;
+          ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      for (const p of particles) {
+        const rgb = p.accent ? canvasState.colors.b : canvasState.colors.a;
+        ctx.fillStyle = `rgba(${rgb}, ${p.accent ? 0.72 : 0.8})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const frame = (now) => {
+      if (!started) return;
+      if (!document.hidden && canvasState.visible && !prefersReduced()) draw(now);
+      if (started) rafId = window.requestAnimationFrame(frame);
+    };
+
+    const start = () => {
+      if (started || prefersReduced()) return;
+      readCanvasColors();
+      resizeCanvas();
+      if (!width || !height) return;
+      started = true;
+      canvasState.started = true;
+      lastTime = performance.now();
+      rafId = window.requestAnimationFrame(frame);
+    };
+    canvasState.start = start;
+
+    if (hero) {
+      hero.addEventListener('pointermove', (event) => {
+        if (event.pointerType && event.pointerType !== 'mouse') return;
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = event.clientX - rect.left;
+        mouse.y = event.clientY - rect.top;
+        mouse.active = true;
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => { mouse.active = false; });
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            canvasState.visible = entry.isIntersecting;
+            canvasState.heroVisible = entry.isIntersecting;
+          });
+        }, { threshold: 0.02 });
+        observer.observe(hero);
+      }
+    }
+
+    const scheduleResize = () => {
+      if (!started) return;
+      if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
+      resizeRaf = window.requestAnimationFrame(() => {
+        resizeRaf = 0;
+        resizeCanvas();
+      });
+    };
+    if ('ResizeObserver' in window) {
+      const resizeObserver = new ResizeObserver(scheduleResize);
+      resizeObserver.observe(canvas);
+    } else {
+      window.addEventListener('resize', scheduleResize);
+    }
+  }
+
+  function startCanvas() {
+    if (prefersReduced()) return;
+    if (typeof canvasState.start === 'function') canvasState.start();
+  }
+
+  /* ==========================================================================
      MOBILE MENU
      ========================================================================== */
   function setMobileMenu(open, restoreFocus = false) {
@@ -768,6 +945,7 @@
     initPointerEffects();
     initTilt();
     initScrollFx();
+    initCanvas();
     requestScrollTick();
   }
 
