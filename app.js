@@ -423,6 +423,144 @@
   }
 
   /* ==========================================================================
+     NUMBER COUNTERS
+     ========================================================================== */
+  const numberAnimations = new WeakMap();
+
+  function animateNumber(el, from, to, duration = 1100, delay = 0, padLength = 0) {
+    if (!el) return;
+    const existing = numberAnimations.get(el);
+    if (existing) {
+      window.clearTimeout(existing.timer);
+      window.cancelAnimationFrame(existing.raf);
+    }
+    const anim = { timer: 0, raf: 0 };
+    numberAnimations.set(el, anim);
+
+    const finish = () => {
+      el.textContent = formatNumber(to, padLength);
+      el.dataset.current = String(to);
+      numberAnimations.delete(el);
+    };
+
+    const run = () => {
+      const startTime = performance.now();
+      const frame = (now) => {
+        const progress = Math.min(1, Math.max(0, (now - startTime) / duration));
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = from + (to - from) * eased;
+        el.textContent = formatNumber(value, padLength);
+        el.dataset.current = String(progress >= 1 ? to : Math.round(value));
+        if (progress < 1) anim.raf = window.requestAnimationFrame(frame);
+        else finish();
+      };
+      anim.raf = window.requestAnimationFrame(frame);
+    };
+
+    if (prefersReduced() || duration <= 0) finish();
+    else if (delay > 0) anim.timer = window.setTimeout(run, delay);
+    else run();
+  }
+
+  function runCounters() {
+    $$('.hero-stats [data-count]').forEach((el, index) => {
+      const target = Math.max(0, Number(el.dataset.count) || 0);
+      const padLength = Math.max(0, Number(el.dataset.pad) || 0);
+      el.dataset.counted = '1';
+      if (prefersReduced()) {
+        el.textContent = formatNumber(target, padLength);
+        el.dataset.current = String(target);
+      } else {
+        animateNumber(el, 0, target, 1250, 180 + index * 100, padLength);
+      }
+    });
+  }
+
+  /* ==========================================================================
+     REVEAL OBSERVERS
+     ========================================================================== */
+  function revealAll() {
+    $$('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
+    $$('.skill-row').forEach((el) => el.classList.add('is-active'));
+    $$('.learning-item').forEach((el) => el.classList.add('is-active'));
+  }
+
+  function initReveals() {
+    const items = $$('[data-reveal]');
+    if (!items.length) return;
+    if (prefersReduced() || !('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+    items.forEach((el) => observer.observe(el));
+  }
+
+  function initSkillAnimations() {
+    const skillList = $('#skill-list');
+    const learningList = $('#learning-list');
+    const skillRows = $$('.skill-row');
+    const learningItems = $$('.learning-item');
+
+    const activateSkills = () => {
+      skillRows.forEach((row) => row.classList.add('is-active'));
+      $$('.skill-pct', skillList || document).forEach((el) => {
+        const target = Math.max(0, Number(el.dataset.skillPct) || 0);
+        if (prefersReduced()) {
+          el.textContent = `${target}%`;
+          return;
+        }
+        const started = performance.now();
+        const step = (now) => {
+          const progress = Math.min(1, (now - started) / 1100);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = `${Math.round(target * eased)}%`;
+          if (progress < 1) window.requestAnimationFrame(step);
+          else el.textContent = `${target}%`;
+        };
+        window.setTimeout(() => window.requestAnimationFrame(step), 120);
+      });
+    };
+    const activateLearning = () => learningItems.forEach((item) => item.classList.add('is-active'));
+
+    if (prefersReduced() || !('IntersectionObserver' in window)) {
+      activateSkills();
+      activateLearning();
+      return;
+    }
+
+    if (skillList) {
+      const skillObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          activateSkills();
+          skillObserver.disconnect();
+        }
+      }, { threshold: 0.2 });
+      skillObserver.observe(skillList);
+    } else {
+      activateSkills();
+    }
+
+    if (learningList) {
+      const learningObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          activateLearning();
+          learningObserver.disconnect();
+        }
+      }, { threshold: 0.25 });
+      learningObserver.observe(learningList);
+    } else {
+      activateLearning();
+    }
+  }
+
+  /* ==========================================================================
      TYPEWRITER (HERO ROLES)
      ========================================================================== */
   let typewriterStarted = false;
@@ -941,12 +1079,16 @@
     initTheme();
     initDialogs();
     initMobileMenu();
+    initReveals();
+    initSkillAnimations();
     initCursor();
     initPointerEffects();
     initTilt();
     initScrollFx();
     initCanvas();
     requestScrollTick();
+
+    window.addEventListener('beforeprint', revealAll);
   }
 
   if (document.readyState === 'loading') {
