@@ -561,6 +561,47 @@
   }
 
   /* ==========================================================================
+     APPROACH STEP AUTO-CYCLE
+     ========================================================================== */
+  function initApproachCycle() {
+    const wrap = $('#approach-steps');
+    if (!wrap) return;
+    const steps = $$('.approach-step', wrap);
+    if (steps.length < 2 || prefersReduced()) return;
+    let activeIndex = Math.max(0, steps.findIndex((step) => step.classList.contains('is-active')));
+    let visible = true;
+    let timer = 0;
+
+    const tick = () => {
+      if (prefersReduced() || document.hidden || !visible) return;
+      activeIndex = (activeIndex + 1) % steps.length;
+      steps.forEach((step, index) => step.classList.toggle('is-active', index === activeIndex));
+    };
+    const start = () => {
+      if (timer) return;
+      timer = window.setInterval(tick, 2500);
+    };
+    const stop = () => {
+      if (!timer) return;
+      window.clearInterval(timer);
+      timer = 0;
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          visible = entry.isIntersecting;
+          if (visible) start();
+          else stop();
+        });
+      }, { threshold: 0.25 });
+      observer.observe(wrap);
+    } else {
+      start();
+    }
+  }
+
+  /* ==========================================================================
      TYPEWRITER (HERO ROLES)
      ========================================================================== */
   let typewriterStarted = false;
@@ -1085,6 +1126,7 @@
     initPointerEffects();
     initTilt();
     initScrollFx();
+    initApproachCycle();
     initCanvas();
     requestScrollTick();
 
