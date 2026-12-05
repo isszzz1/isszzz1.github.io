@@ -858,6 +858,77 @@
   }
 
   /* ==========================================================================
+     PRELOADER
+     ========================================================================== */
+  let preloaderFinished = false;
+
+  function setPreloaderProgress(percent) {
+    const clamped = Math.min(100, Math.max(0, Math.round(percent)));
+    const fill = $('#preloader-fill');
+    const label = $('#preloader-pct');
+    if (fill) fill.style.width = `${clamped}%`;
+    if (label) label.textContent = `${clamped}%`;
+  }
+
+  function finishPreloader() {
+    if (preloaderFinished) return;
+    preloaderFinished = true;
+    const preloader = $('#preloader');
+    if (preloader) preloader.classList.add('is-done');
+    document.body.classList.add('is-ready');
+    try {
+      sessionStorage.setItem(STORAGE.preloader, '1');
+    } catch (error) { /* sessionStorage unavailable — loader will simply replay */ }
+    runCounters();
+    startTypewriter();
+    startCodeCycle();
+    startCanvas();
+  }
+
+  function initPreloader() {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(STORAGE.preloader) === '1';
+    } catch (error) {
+      seen = false;
+    }
+    if (prefersReduced() || seen) {
+      setPreloaderProgress(100);
+      finishPreloader();
+      return;
+    }
+
+    const startedAt = performance.now();
+    const duration = 820;
+    let pageLoaded = document.readyState === 'complete';
+    if (!pageLoaded) {
+      window.addEventListener('load', () => { pageLoaded = true; }, { once: true });
+    }
+    const step = (now) => {
+      if (preloaderFinished) return;
+      const elapsed = now - startedAt;
+      let progress = Math.min(1, elapsed / duration);
+      if (progress > 0.9 && !pageLoaded && elapsed < 1550) {
+        progress = Math.min(0.97, 0.9 + (progress - 0.9) * 0.35);
+      }
+      setPreloaderProgress(progress * 100);
+      if (progress >= 1) {
+        setPreloaderProgress(100);
+        finishPreloader();
+      } else {
+        window.requestAnimationFrame(step);
+      }
+    };
+    window.requestAnimationFrame(step);
+    window.setTimeout(() => {
+      if (!preloaderFinished) {
+        setPreloaderProgress(100);
+        finishPreloader();
+      }
+    }, 2800);
+  }
+
+  /* ==========================================================================
      MOBILE MENU
      ========================================================================== */
   function setMobileMenu(open, restoreFocus = false) {
@@ -1128,6 +1199,7 @@
     initScrollFx();
     initApproachCycle();
     initCanvas();
+    initPreloader();
     requestScrollTick();
 
     window.addEventListener('beforeprint', revealAll);

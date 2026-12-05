@@ -219,6 +219,77 @@ button { background: none; border: 0; cursor: pointer; }
 }
 
 /* ==========================================================================
+   PRELOADER
+   ========================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: grid;
+  place-items: center;
+  background: #07090d;
+  color: #f4f1e9;
+  transition: opacity 0.55s var(--ease), visibility 0.55s;
+  animation: preloaderFailsafe 0.3s 5s forwards;
+}
+.preloader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(280px, 70vw);
+  transition: transform 0.5s var(--ease), opacity 0.4s;
+}
+.preloader.is-done .preloader-inner { transform: translateY(-14px) scale(0.97); opacity: 0; }
+.preloader-mark {
+  width: 62px; height: 62px;
+  display: grid; place-items: center;
+  border-radius: 18px;
+  background: var(--lime);
+  color: #0c1204;
+  animation: loaderPulse 1.4s ease-in-out infinite;
+}
+.preloader-mark .icon { width: 32px; height: 32px; animation: spinSlow 4s linear infinite; }
+.preloader-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+.preloader-bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(244, 241, 233, 0.12);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.preloader-bar span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--lime), var(--violet));
+}
+.preloader-meta {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 233, 0.52);
+}
+@keyframes preloaderFailsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@keyframes loaderPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(201, 247, 91, 0.35); }
+  50% { transform: scale(1.06); box-shadow: 0 0 0 12px rgba(201, 247, 91, 0); }
+}
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+
+/* ==========================================================================
    SCROLL PROGRESS + CURSOR
    ========================================================================== */
 .scroll-progress {
