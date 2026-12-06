@@ -1214,3 +1214,31 @@ html[data-theme="light"] .ring-meter::before { background: var(--surface); }
   100% { transform: translateY(11px); opacity: 0; }
 }
 
+/* ==========================================================================
+   TICKER
+   ========================================================================== */
+.ticker {
+  position: relative;
+  z-index: 5;
+  background: var(--lime);
+  color: #0c1204;
+  border-block: 1px solid rgba(12, 18, 4, 0.14);
+  transform: rotate(-1.1deg) scale(1.02);
+  margin-block: -10px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16);
+}
+.ticker-track { display: flex; width: max-content; animation: marquee 34s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-group { display: flex; align-items: center; flex: none; }
+.ticker-group span {
+  padding: 15px 24px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.92rem, 1.5vw, 1.12rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticker-group .icon { width: 17px; height: 17px; opacity: 0.75; }
+
