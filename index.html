@@ -255,6 +255,142 @@
       </div>
     </div>
 
+    <!-- ============================== ABOUT ============================== -->
+    <section class="section about" id="about">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div class="kicker"><span class="kicker-no">01</span><span class="kicker-line" aria-hidden="true"></span><span>About me</span></div>
+          <div class="section-head-row">
+            <h2 class="section-title">Big curiosity. <em>Early chapters.</em></h2>
+            <p class="section-desc">A first-year computer science student who would rather build the idea than just talk about it.</p>
+          </div>
+        </div>
+
+        <!-- Personal background + portrait -->
+        <article class="bio-card" id="background" data-reveal="scale">
+          <div class="bio-decor" aria-hidden="true">
+            <div class="bio-grid"></div>
+            <span class="bio-glow bio-glow-1"></span>
+            <span class="bio-glow bio-glow-2"></span>
+            <span class="bio-arc bio-arc-1"></span>
+            <span class="bio-arc bio-arc-2"></span>
+          </div>
+
+          <div class="bio-photo-col">
+            <figure class="bio-photo" id="bio-photo">
+              <div class="bio-photo-frame">
+                <div class="bio-photo-inner">
+                  <div class="bio-photo-media" id="bio-photo-media">
+                    <img src="assets/images/isz-portrait.svg" alt="Portrait of Muhammad Iskandar Zulkarnain (isz)" width="720" height="840" loading="lazy" decoding="async">
+                  </div>
+                  <span class="bio-photo-glare" aria-hidden="true"></span>
+                </div>
+              </div>
+              <figcaption class="bio-photo-caption">
+                <span class="bio-photo-dot" aria-hidden="true"></span>
+                <span data-bind="bioPhotoCaption">Hello, I'm isz.</span>
+              </figcaption>
+            </figure>
+            <span class="bio-sticker bio-sticker-code" aria-hidden="true">&lt;isz /&gt;</span>
+            <span class="bio-sticker bio-sticker-year" aria-hidden="true">Y1 · CS</span>
+            <span class="bio-sticker bio-sticker-spark" aria-hidden="true"><svg class="icon"><use href="#icon-spark"></use></svg></span>
+          </div>
+
+          <div class="bio-copy">
+            <div class="bio-copy-head">
+              <span class="mono-label bio-kicker"><span class="bio-kicker-mark" aria-hidden="true"></span><span data-bind="bioKicker">A little background</span></span>
+              <span class="bio-id" aria-hidden="true">ID · ISZ-01</span>
+            </div>
+            <h3 class="bio-title"><span data-bind="bioTitle">Curious by default.</span> <em data-bind="bioAccent">Building by habit.</em></h3>
+            <p class="bio-lead" data-bind="bioLead">I'm Muhammad Iskandar Zulkarnain — most people call me isz. My path into tech started with one simple question: “how does this actually work?”</p>
+            <p class="bio-body" data-bind="bioBody">That curiosity turned into late-night tutorials, small prototypes and a growing list of projects I'm proud to keep here. I'm still at the very beginning of the story — sharpening my fundamentals in Python, Java, C and the web, one build at a time, and always up for a challenge that teaches me something new.</p>
+            <dl class="bio-facts" id="bio-facts">
+              <div><dt>Currently</dt><dd>B.Sc. Computer Science · Year 1</dd></div>
+              <div><dt>Focus</dt><dd>Web, Python &amp; DSA</dd></div>
+              <div><dt>Fuel</dt><dd>Curiosity &amp; coffee</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <div class="about-layout">
+          <div class="about-copy" data-reveal="left">
+            <p class="about-lead" data-bind="aboutLead">I didn't start university knowing how to build software. I started with curiosity — and a habit of turning every “how does this work?” into a small project.</p>
+            <p data-bind="aboutBody">Today I'm in my first year of computer science, learning the fundamentals properly while shipping things on the side. Whether it's a study planner, a sorting visualiser or a console app, I care about writing code that is clear, useful and a little bit delightful.</p>
+
+            <blockquote class="about-quote">
+              <svg class="icon quote-icon" aria-hidden="true"><use href="#icon-spark"></use></svg>
+              <p data-bind="aboutQuote">I learn best when the thing I'm making is real — with real users, real bugs and real lessons.</p>
+            </blockquote>
+
+            <dl class="about-proof" id="about-proof">
+              <div><dt>Currently</dt><dd>B.Sc. Computer Science · Year 1</dd></div>
+              <div><dt>Graduating class</dt><dd>2030</dd></div>
+              <div><dt>Currently exploring</dt><dd>DSA, full-stack &amp; open source</dd></div>
+            </dl>
+          </div>
+
+          <div class="about-bento" data-reveal-group>
+            <article class="bento-card bento-now" data-reveal data-spotlight>
+              <div class="bento-now-copy">
+                <span class="mono-label ink-label" data-bind="nowLabel">Currently</span>
+                <h3 data-bind="nowTitle">First-year CS student</h3>
+                <p data-bind="nowText">Building strong fundamentals in Python, Java, C and the web — one project at a time.</p>
+                <span class="now-badge"><span class="status-dot dark-dot" aria-hidden="true"></span><span data-bind="nowBadge">Learning in public</span></span>
+              </div>
+              <div class="bento-now-art" aria-hidden="true">
+                <span class="now-ring now-ring-1"></span>
+                <span class="now-ring now-ring-2"></span>
+                <span class="now-ring now-ring-3"></span>
+                <svg class="icon now-spark"><use href="#icon-spark"></use></svg>
+                <span class="now-tag now-tag-1">&lt;cs /&gt;</span>
+                <span class="now-tag now-tag-2">Y1</span>
+              </div>
+            </article>
+
+            <article class="bento-card bento-focus" data-reveal data-spotlight style="--delay:80ms">
+              <div class="bento-card-head">
+                <span class="mono-label">Focus areas</span>
+                <span class="bento-count">04</span>
+              </div>
+              <ul class="focus-list" id="focus-list">
+                <li><span class="focus-no">01</span><div><strong>Web development</strong><small>interfaces that feel alive</small></div></li>
+                <li><span class="focus-no">02</span><div><strong>Data structures &amp; algorithms</strong><small>thinking in trade-offs</small></div></li>
+                <li><span class="focus-no">03</span><div><strong>Object-oriented programming</strong><small>designing clean systems</small></div></li>
+                <li><span class="focus-no">04</span><div><strong>Databases &amp; SQL</strong><small>making data make sense</small></div></li>
+              </ul>
+            </article>
+
+            <article class="bento-card bento-approach" data-reveal data-spotlight style="--delay:160ms">
+              <div class="bento-card-head">
+                <span class="mono-label">My approach</span>
+                <svg class="icon spin-slow" aria-hidden="true"><use href="#icon-spark"></use></svg>
+              </div>
+              <div class="approach-steps" id="approach-steps" aria-label="Build, break, learn, repeat">
+                <div class="approach-step is-active"><span class="approach-step-no">01</span><strong>Build</strong><small>Start before you feel ready.</small></div>
+                <div class="approach-step"><span class="approach-step-no">02</span><strong>Break</strong><small>Find the edges. Learn from the bugs.</small></div>
+                <div class="approach-step"><span class="approach-step-no">03</span><strong>Learn</strong><small>Fill the gap the project exposed.</small></div>
+                <div class="approach-step"><span class="approach-step-no">04</span><strong>Repeat</strong><small>Ship a better version.</small></div>
+              </div>
+            </article>
+
+            <article class="bento-card bento-beyond" data-reveal data-spotlight style="--delay:120ms">
+              <div class="bento-beyond-copy">
+                <span class="mono-label">Off the clock</span>
+                <h3 data-bind="beyondTitle">Beyond the keyboard</h3>
+                <p data-bind="beyondText">When I'm not in a lecture or debugging something, you'll probably find me sketching interface ideas, playing chess or explaining recursion to whoever is nearby.</p>
+              </div>
+              <div class="beyond-chips" id="beyond-chips">
+                <span class="beyond-chip"><svg class="icon" aria-hidden="true"><use href="#icon-crown"></use></svg>Chess</span>
+                <span class="beyond-chip"><svg class="icon" aria-hidden="true"><use href="#icon-pen"></use></svg>UI sketching</span>
+                <span class="beyond-chip"><svg class="icon" aria-hidden="true"><use href="#icon-coffee"></use></svg>Coffee</span>
+                <span class="beyond-chip"><svg class="icon" aria-hidden="true"><use href="#icon-branch"></use></svg>Open source</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ============================== SVG SPRITE ============================== -->
