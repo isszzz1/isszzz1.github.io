@@ -296,6 +296,69 @@
   }
 
   /* ==========================================================================
+     PERSONAL BACKGROUND + PORTRAIT
+     ========================================================================== */
+  const PORTRAIT_FALLBACK = 'assets/images/isz-portrait.svg';
+
+  function renderBackground() {
+    const bg = ABOUT.background || {};
+    const media = $('#bio-photo-media');
+    if (media) {
+      const source = String(bg.photo || '').trim() || PORTRAIT_FALLBACK;
+      const alt = String(bg.photoAlt || `Portrait of ${PROFILE.name || 'the site owner'}`).trim();
+      const image = document.createElement('img');
+      image.alt = alt;
+      image.width = 720;
+      image.height = 840;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.src = source;
+      // If a custom photo path is broken, fall back to the built-in poster.
+      image.addEventListener('error', () => {
+        if (image.getAttribute('src') !== PORTRAIT_FALLBACK) image.src = PORTRAIT_FALLBACK;
+      });
+      media.replaceChildren(image);
+    }
+
+    const facts = $('#bio-facts');
+    if (facts) {
+      const items = arr(bg.facts).filter((item) => item && (item.label || item.value));
+      if (items.length) {
+        facts.innerHTML = items.map((item) =>
+          `<div><dt>${escapeHTML(item.label || '')}</dt><dd>${escapeHTML(item.value || '')}</dd></div>`
+        ).join('');
+      }
+    }
+  }
+
+  function initPhotoTilt() {
+    const photo = $('#bio-photo');
+    if (!photo || !hoverQuery.matches) return;
+    const reset = () => {
+      photo.classList.remove('is-tilting');
+      photo.style.setProperty('--rx', '0deg');
+      photo.style.setProperty('--ry', '0deg');
+      photo.style.setProperty('--gx', '50%');
+      photo.style.setProperty('--gy', '50%');
+      photo.style.setProperty('--glare', '0');
+    };
+    reset();
+    photo.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse' || prefersReduced()) return;
+      const rect = photo.getBoundingClientRect();
+      const nx = clamp(((event.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1, -1, 1);
+      const ny = clamp(((event.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1, -1, 1);
+      photo.classList.add('is-tilting');
+      photo.style.setProperty('--ry', `${(nx * 9).toFixed(2)}deg`);
+      photo.style.setProperty('--rx', `${(-ny * 8).toFixed(2)}deg`);
+      photo.style.setProperty('--gx', `${((nx * 0.5 + 0.5) * 100).toFixed(1)}%`);
+      photo.style.setProperty('--gy', `${((ny * 0.5 + 0.5) * 100).toFixed(1)}%`);
+      photo.style.setProperty('--glare', '1');
+    });
+    photo.addEventListener('pointerleave', reset);
+  }
+
+  /* ==========================================================================
      GENERIC UI: TOASTS, THEME, DIALOG HELPERS
      ========================================================================== */
   function toast(message, type = 'success') {
@@ -1187,6 +1250,7 @@
     renderHeroCode();
     renderStats();
     renderAbout();
+    renderBackground();
 
     initTheme();
     initDialogs();
@@ -1196,6 +1260,7 @@
     initCursor();
     initPointerEffects();
     initTilt();
+    initPhotoTilt();
     initScrollFx();
     initApproachCycle();
     initCanvas();
