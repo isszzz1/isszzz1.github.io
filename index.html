@@ -391,6 +391,56 @@
       </div>
     </section>
 
+    <!-- ============================== SKILLS ============================== -->
+    <section class="section section--tint skills" id="skills">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div class="kicker"><span class="kicker-no">02</span><span class="kicker-line" aria-hidden="true"></span><span>My toolbox</span></div>
+          <div class="section-head-row">
+            <h2 class="section-title">Tools I'm using to <em>build with.</em></h2>
+            <p class="section-desc" data-bind="skillsIntro">A snapshot of what I'm comfortable with today — and what I'm actively levelling up next.</p>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <article class="panel skill-panel" data-reveal="left">
+            <div class="panel-head">
+              <span class="mono-label">Core languages</span>
+              <span class="panel-chip">Self-assessed · always growing</span>
+            </div>
+            <div class="skill-list" id="skill-list">
+              <div class="skill-row" style="--level:80">
+                <div class="skill-meta"><span class="skill-name">Python</span><span class="skill-note">Confident</span><span class="skill-pct" data-skill-pct>80%</span></div>
+                <div class="skill-bar" role="progressbar" aria-label="Python" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><span style="--level:80%"></span></div>
+              </div>
+            </div>
+            <div class="coursework">
+              <span class="mono-label">Relevant coursework</span>
+              <div class="chip-row" id="coursework-chips"></div>
+            </div>
+          </article>
+
+          <div class="skills-side">
+            <article class="panel toolbox-panel" data-reveal="right" style="--delay:80ms">
+              <div class="panel-head">
+                <span class="mono-label">Everyday toolbox</span>
+                <span class="panel-icon" aria-hidden="true"><svg class="icon"><use href="#icon-code"></use></svg></span>
+              </div>
+              <div class="toolbox-groups" id="toolbox-groups"></div>
+            </article>
+
+            <article class="panel learning-panel" data-reveal="right" style="--delay:160ms" data-spotlight>
+              <div class="panel-head">
+                <span class="mono-label">On the desk right now</span>
+                <span class="live-badge"><span class="pulse-dot" aria-hidden="true"></span>Live</span>
+              </div>
+              <div class="learning-list" id="learning-list"></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ============================== SVG SPRITE ============================== -->

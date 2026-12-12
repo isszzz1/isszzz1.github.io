@@ -358,6 +358,85 @@
     photo.addEventListener('pointerleave', reset);
   }
 
+  function renderSkills() {
+    const core = arr(SKILLS.core);
+    const coreList = $('#skill-list');
+    if (coreList && core.length) {
+      coreList.innerHTML = core.map((skill, index) => {
+        const level = Math.min(100, Math.max(0, Math.round(Number(skill && skill.level) || 0)));
+        const name = String(skill && skill.name || '');
+        return `<div class="skill-row" style="--level:${level};--bar-delay:${index * 90}ms">` +
+          `<div class="skill-meta"><span class="skill-name">${escapeHTML(name)}</span>` +
+          `<span class="skill-note">${escapeHTML(skill && skill.note || '')}</span>` +
+          `<span class="skill-pct" data-skill-pct="${level}">${level}%</span></div>` +
+          `<div class="skill-bar" role="progressbar" aria-label="${escapeHTML(name)} proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${level}">` +
+          `<span style="--level:${level}%"></span></div></div>`;
+      }).join('');
+    }
+
+    const toolbox = $('#toolbox-groups');
+    if (toolbox) {
+      const groups = arr(SKILLS.toolbox);
+      if (groups.length) {
+        toolbox.innerHTML = groups.map((group) =>
+          `<div class="toolbox-group"><h3 class="toolbox-group-title">${escapeHTML(group && group.title || '')}</h3>` +
+          `<div class="tools-chips">${arr(group && group.items).map((item) => `<span class="tool-chip">${escapeHTML(item)}</span>`).join('')}</div></div>`
+        ).join('');
+      }
+    }
+
+    const chips = $('#coursework-chips');
+    if (chips) {
+      const items = arr(SKILLS.coursework);
+      if (items.length) {
+        chips.innerHTML = items.map((item) => `<span class="chip">${escapeHTML(item)}</span>`).join('');
+      }
+    }
+
+    const learning = $('#learning-list');
+    if (learning) {
+      const items = arr(SKILLS.learningNow);
+      if (items.length) {
+        learning.innerHTML = items.map((item, index) => {
+          const level = Math.min(100, Math.max(0, Math.round(Number(item && item.level) || 0)));
+          return `<div class="learning-item" style="--level:${(level / 100).toFixed(2)};--bar-delay:${index * 130}ms">` +
+            `<div class="learning-item-head"><strong>${escapeHTML(item && item.title || '')}</strong>` +
+            `<span class="learning-status">${escapeHTML(item && item.status || '')}</span></div>` +
+            `<div class="learning-bar" aria-hidden="true"><span></span></div></div>`;
+        }).join('');
+      }
+    }
+  }
+
+  function renderJourney() {
+    const onDesk = $('#on-desk-list');
+    if (onDesk) {
+      const items = arr(JOURNEY.onDesk);
+      if (items.length) onDesk.innerHTML = items.map((item) => `<li>${escapeHTML(item)}</li>`).join('');
+    }
+
+    const timeline = $('#timeline-items');
+    if (timeline) {
+      const milestones = arr(JOURNEY.milestones);
+      if (milestones.length) {
+        timeline.innerHTML = milestones.map((item) => {
+          const isCurrent = Boolean(item && item.current);
+          const iconName = String(item && item.icon || 'spark').replace(/[^a-z0-9-]/gi, '');
+          return `<article class="timeline-item${isCurrent ? ' is-current' : ''}">` +
+            `<div class="timeline-dot" aria-hidden="true"></div>` +
+            `<div class="timeline-card">` +
+            `<div class="timeline-meta"><span class="timeline-period">${escapeHTML(item && item.period || '')}</span>` +
+            `<span class="timeline-tag">${escapeHTML(item && item.tag || '')}</span></div>` +
+            `<h3>${icon(iconName)}${escapeHTML(item && item.title || '')}</h3>` +
+            `<p>${escapeHTML(item && item.text || '')}</p></div></article>`;
+        }).join('');
+      }
+    }
+
+    const year = $('#year');
+    if (year) year.textContent = String(CURRENT_YEAR);
+  }
+
   /* ==========================================================================
      GENERIC UI: TOASTS, THEME, DIALOG HELPERS
      ========================================================================== */
@@ -1251,6 +1330,8 @@
     renderStats();
     renderAbout();
     renderBackground();
+    renderSkills();
+    renderJourney();
 
     initTheme();
     initDialogs();

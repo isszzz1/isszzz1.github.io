@@ -1674,3 +1674,158 @@ html[data-theme="light"] .bio-photo-frame {
 .bio-facts dt { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
 .bio-facts dd { font-size: 0.87rem; font-weight: 600; line-height: 1.4; color: var(--text-soft); }
 
+/* ==========================================================================
+   SKILLS
+   ========================================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 22px;
+  align-items: stretch;
+}
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(22px, 2.6vw, 32px);
+  transition: border-color 0.35s, box-shadow 0.35s;
+}
+.panel:hover { border-color: var(--line-strong); }
+.skill-panel { display: flex; flex-direction: column; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; position: relative; z-index: 1; }
+.panel-chip {
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  color: var(--muted);
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  white-space: nowrap;
+}
+.panel-icon {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+}
+.panel-icon .icon { width: 17px; height: 17px; }
+.skill-list { display: flex; flex-direction: column; gap: 19px; position: relative; z-index: 1; }
+.skill-meta { display: flex; align-items: baseline; gap: 10px; margin-bottom: 9px; }
+.skill-name { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; letter-spacing: -0.02em; }
+.skill-note { font-size: 0.76rem; color: var(--muted); margin-left: auto; }
+.skill-pct { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); min-width: 38px; text-align: right; }
+.skill-bar { height: 8px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.skill-bar span {
+  display: block;
+  height: 100%;
+  width: var(--level);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--violet-deep), var(--violet) 46%, var(--accent));
+  position: relative;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 1.25s var(--ease);
+  transition-delay: var(--bar-delay, 0ms);
+}
+html[data-theme="light"] .skill-bar span { background: linear-gradient(90deg, #6d4df2, #8d7bf5 46%, #5d8a00); }
+.skill-row.is-active .skill-bar span { transform: scaleX(1); }
+.skill-bar span::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 14px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.45);
+  filter: blur(4px);
+}
+.coursework { margin-top: auto; padding-top: 24px; }
+.coursework > .mono-label { display: block; margin-bottom: 11px; padding-top: 22px; border-top: 1px solid var(--line); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 0.77rem;
+  color: var(--text-soft);
+  transition: border-color 0.25s, color 0.25s, transform 0.25s;
+}
+.chip:hover { border-color: var(--accent-line); color: var(--text); transform: translateY(-2px); }
+
+.skills-side { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.toolbox-groups { display: grid; gap: 17px; position: relative; z-index: 1; }
+.toolbox-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.toolbox-group-title::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+.tools-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+  transition: transform 0.28s var(--ease-spring), border-color 0.25s, background-color 0.25s, color 0.25s;
+}
+.tool-chip:hover { transform: translateY(-3px) rotate(-1.5deg); border-color: var(--accent-line); background: var(--accent-soft); color: var(--text); }
+
+.learning-panel {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--accent) 8%, var(--surface)), var(--surface) 58%);
+  flex: 1;
+}
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pulse-dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #7bf07b;
+  color: rgba(123, 240, 123, 0.55);
+  animation: pulseDot 2.2s ease-out infinite;
+  flex: none;
+}
+.learning-list { display: flex; flex-direction: column; gap: 15px; position: relative; z-index: 1; }
+.learning-item-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.learning-item-head strong { font-size: 0.88rem; font-weight: 600; }
+.learning-status { font-family: var(--font-mono); font-size: 0.61rem; color: var(--muted); white-space: nowrap; }
+.learning-bar { height: 5px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.learning-bar span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--violet), var(--accent));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 1.15s var(--ease);
+  transition-delay: var(--bar-delay, 0ms);
+}
+.learning-item.is-active .learning-bar span { transform: scaleX(var(--level, 0.5)); }
+
