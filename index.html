@@ -441,6 +441,45 @@
       </div>
     </section>
 
+    <!-- ============================== PROJECTS ============================== -->
+    <section class="section projects" id="projects">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div class="kicker"><span class="kicker-no">03</span><span class="kicker-line" aria-hidden="true"></span><span>Project vault</span></div>
+          <div class="section-head-row">
+            <h2 class="section-title">Things I've built &amp; <em>learned from.</em></h2>
+            <p class="section-desc">A growing collection of coursework and side projects. Add your own with the <strong>Add project</strong> button — they stay saved right in this browser.</p>
+          </div>
+        </div>
+
+        <div class="vault-toolbar" data-reveal>
+          <div class="filter-pills" id="project-filters" role="group" aria-label="Filter projects by category"></div>
+          <div class="vault-tools">
+            <label class="search-field" for="project-search">
+              <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+              <input type="search" id="project-search" placeholder="Search projects…" autocomplete="off" spellcheck="false" aria-label="Search projects">
+              <kbd>/</kbd>
+            </label>
+            <button class="btn btn-ghost btn-sm magnetic surprise-btn" id="surprise-btn" type="button" title="Open a random project" aria-label="Surprise me — open a random project">
+              <svg class="icon" aria-hidden="true"><use href="#icon-shuffle"></use></svg>
+              <span class="surprise-label">Surprise me</span>
+            </button>
+            <button class="btn btn-primary btn-sm magnetic" id="add-project-btn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              <span>Add project</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="vault-meta" data-reveal>
+          <span id="project-count" aria-live="polite">Showing 5 of 5 projects</span>
+          <span class="vault-note"><svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>Your added projects are stored locally in this browser</span>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ============================== SVG SPRITE ============================== -->
