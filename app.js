@@ -565,6 +565,431 @@
   }
 
   /* ==========================================================================
+     PROJECT VAULT — DATA
+     ========================================================================== */
+  let customProjects = [];
+  let activeFilter = 'All';
+  let searchQuery = '';
+  let editingProjectId = null;
+  let pendingDeleteId = null;
+
+  function normalizeBuiltInProject(raw, index) {
+    if (!raw || typeof raw !== 'object') return null;
+    const title = String(raw.title || 'Untitled project').trim();
+    const id = String(raw.id || `project-${index + 1}`).trim();
+    const short = String(raw.short || raw.tagline || '').trim();
+    const category = String(raw.category || 'Other').trim() || 'Other';
+    const rawYear = Number(raw.year);
+    const year = Number.isInteger(rawYear) && rawYear > 0 ? String(rawYear) : String(CURRENT_YEAR);
+    return {
+      id,
+      title,
+      category,
+      year,
+      cover: BUILT_IN_COVERS.includes(raw.cover) ? raw.cover : (BUILT_IN_COVERS[index] || 'planner'),
+      theme: '',
+      featured: Boolean(raw.featured),
+      custom: false,
+      tagline: String(raw.tagline || '').trim(),
+      short: short || 'A project from my first year.',
+      overview: String(raw.overview || short || '').trim(),
+      problem: String(raw.problem || '').trim(),
+      built: splitLines(raw.built).slice(0, 10),
+      learned: splitLines(raw.learned).slice(0, 10),
+      tags: splitTags(raw.tags).slice(0, 8),
+      github: safeUrl(raw.github),
+      demo: safeUrl(raw.demo)
+    };
+  }
+
+  function normalizeCustomProject(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const title = String(raw.title || '').trim().slice(0, 48);
+    if (!title) return null;
+    const rawYear = Number(raw.year);
+    const year = Number.isInteger(rawYear) && rawYear >= 2000 && rawYear <= 2100 ? String(rawYear) : String(CURRENT_YEAR);
+    const short = String(raw.short || '').trim().slice(0, 160) || 'A project added from my vault.';
+    const overview = String(raw.overview || '').trim().slice(0, 1600);
+    const rawId = typeof raw.id === 'string' ? raw.id.trim().slice(0, 80) : '';
+    return {
+      id: rawId,
+      title,
+      category: CATEGORY_ORDER.includes(raw.category) ? raw.category : 'Other',
+      year,
+      cover: 'custom',
+      theme: PROJECT_THEMES.includes(raw.theme) ? raw.theme : 'lime',
+      featured: false,
+      custom: true,
+      tagline: String(raw.tagline || '').trim(),
+      short,
+      overview,
+      problem: '',
+      built: splitLines(raw.built).slice(0, 10),
+      learned: splitLines(raw.learned).slice(0, 10),
+      tags: splitTags(raw.tags).slice(0, 8),
+      github: safeUrl(raw.github),
+      demo: safeUrl(raw.demo)
+    };
+  }
+
+  const builtInProjects = arr(DATA.projects).map(normalizeBuiltInProject).filter(Boolean);
+
+  function makeProjectId() {
+    const taken = new Set([...builtInProjects.map((item) => item.id), ...customProjects.map((item) => item.id)]);
+    let id = '';
+    do {
+      id = `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    } while (taken.has(id));
+    return id;
+  }
+
+  function loadCustomProjects() {
+    const stored = storage.get(STORAGE.customProjects, null);
+    if (!stored) return [];
+    let parsed;
+    try {
+      parsed = JSON.parse(stored);
+    } catch (error) {
+      return [];
+    }
+    if (!Array.isArray(parsed)) return [];
+    const seen = new Set(builtInProjects.map((item) => item.id));
+    const result = [];
+    parsed.forEach((item) => {
+      const project = normalizeCustomProject(item);
+      if (!project) return;
+      let id = project.id;
+      if (!id || seen.has(id)) {
+        do {
+          id = makeProjectId();
+        } while (seen.has(id));
+      }
+      project.id = id;
+      seen.add(id);
+      result.push(project);
+    });
+    return result;
+  }
+
+  customProjects = loadCustomProjects();
+
+  function allProjects() {
+    return [...builtInProjects, ...customProjects];
+  }
+
+  function findProject(id) {
+    return allProjects().find((project) => project.id === id) || null;
+  }
+
+  function persistCustomProjects() {
+    return storage.set(STORAGE.customProjects, JSON.stringify(customProjects));
+  }
+
+  /* ==========================================================================
+     PROJECT VAULT — COVER ART
+     ========================================================================== */
+  const coverKey = (project) => (project.custom ? 'custom' : (BUILT_IN_COVERS.includes(project.cover) ? project.cover : 'planner'));
+
+  function coverThemeClass(project) {
+    if (!project.custom) return `cover-${coverKey(project)}`;
+    return `cover-custom theme-${PROJECT_THEMES.includes(project.theme) ? project.theme : 'lime'}`;
+  }
+
+  function coverArtClass(project) {
+    return project.custom ? 'art-custom' : `art-${coverKey(project)}`;
+  }
+
+  function getInitials(title) {
+    const words = String(title || '').trim().split(/\s+/).filter(Boolean);
+    const firstLetters = words.slice(0, 2).map((word) => {
+      const chars = Array.from(word);
+      return chars.find((char) => (char.toUpperCase() !== char.toLowerCase()) || /[0-9]/.test(char)) || '';
+    }).join('');
+    if (firstLetters) return Array.from(firstLetters.toUpperCase()).slice(0, 2).join('');
+    const compact = Array.from(String(title || 'P').replace(/[^A-Za-z0-9]/g, ''));
+    return (compact.slice(0, 2).join('') || 'P').toUpperCase();
+  }
+
+  function coverArtPlanner() {
+    return `<div class="cover-art art-planner">
+      <div class="mini-window">
+        <div class="mini-bar"><span class="mini-dots"><i></i><i></i><i></i></span><span class="mini-title">studyflow / today</span></div>
+        <div class="mini-body">
+          <div class="mini-heading"><span>Today's plan</span><span class="mini-pill">3 of 4 done</span></div>
+          <div class="mini-task done"><span class="mini-check">✓</span><span>Review pointers</span><em>25m</em></div>
+          <div class="mini-task done"><span class="mini-check">✓</span><span>DSA problem set 4</span><em>40m</em></div>
+          <div class="mini-task active"><span class="mini-check"></span><span>Discrete maths revision</span><em>now</em></div>
+        </div>
+      </div>
+      <div class="mini-ring" aria-hidden="true"><span>78%</span></div>
+    </div>`;
+  }
+
+  function coverArtOrbit() {
+    return `<div class="cover-art art-orbit">
+      <div class="orbit-wrap" aria-hidden="true">
+        <span class="o-ring o-r1"></span><span class="o-ring o-r2"></span><span class="o-ring o-r3"></span>
+        <div class="o-core"><small>SPENT</small><strong>$420</strong></div>
+        <span class="o-planet o-p1">$</span><span class="o-planet o-p2">%</span><span class="o-planet o-p3">€</span>
+      </div>
+      <div class="orbit-stats" aria-hidden="true">
+        <div class="orbit-stat"><small>Food</small><i style="--w:84%"></i></div>
+        <div class="orbit-stat"><small>Transport</small><i style="--w:56%"></i></div>
+        <div class="orbit-stat"><small>Books</small><i style="--w:38%"></i></div>
+      </div>
+    </div>`;
+  }
+
+  function coverArtAlgo() {
+    const heights = [38, 56, 44, 72, 62, 88, 52, 78, 94, 64];
+    const highlighted = new Set([4, 5]);
+    const sorted = new Set([7, 8, 9]);
+    const bars = heights.map((height, index) => {
+      const cls = sorted.has(index) ? 'sorted' : (highlighted.has(index) ? 'hl' : '');
+      return `<i${cls ? ` class="${cls}"` : ''} style="--h:${height}%"></i>`;
+    }).join('');
+    return `<div class="cover-art art-algo">
+      <div class="algo-window">
+        <div class="algo-head"><span><i class="algo-dot"></i>sort-lab</span><code>merge sort</code></div>
+        <div class="algo-bars" aria-hidden="true">${bars}</div>
+        <div class="algo-foot" aria-hidden="true"><span><b></b>compare</span><span><b></b>sorted</span><span class="algo-count">18 swaps</span></div>
+      </div>
+    </div>`;
+  }
+
+  function coverArtLibrary() {
+    return `<div class="cover-art art-library">
+      <div class="book-stack" aria-hidden="true">
+        <span class="book b1"></span><span class="book b2"></span><span class="book b3"></span>
+        <span class="book b4"></span><span class="book b5"></span>
+        <span class="book-label">12 titles · 3 out</span>
+      </div>
+      <div class="art-terminal" aria-hidden="true">
+        <span class="term-line"><b>&gt;</b>shelf list</span>
+        <span class="term-line dim">Clean Code · on loan</span>
+        <span class="term-line dim">Dune · shelf A3</span>
+        <span class="term-line ok">✓ 3 loans active</span>
+      </div>
+    </div>`;
+  }
+
+  function coverArtCampus() {
+    return `<div class="cover-art art-campus">
+      <svg class="campus-map" viewBox="0 0 320 172" aria-hidden="true">
+        <g class="map-grid">
+          <line x1="40" y1="0" x2="40" y2="172"/><line x1="100" y1="0" x2="100" y2="172"/><line x1="160" y1="0" x2="160" y2="172"/><line x1="220" y1="0" x2="220" y2="172"/><line x1="280" y1="0" x2="280" y2="172"/>
+          <line x1="0" y1="36" x2="320" y2="36"/><line x1="0" y1="86" x2="320" y2="86"/><line x1="0" y1="136" x2="320" y2="136"/>
+        </g>
+        <path class="map-street" d="M8 118 C 70 100, 96 58, 170 72 S 262 122, 312 96"/>
+        <path class="map-street" d="M42 14 C 64 60, 110 86, 128 168"/>
+        <path class="map-street" d="M190 8 C 180 64, 220 110, 228 168"/>
+        <path class="map-route" d="M46 134 C 78 112, 82 76, 122 86 S 186 116, 214 84 S 248 40, 274 38"/>
+        <circle class="map-node" cx="46" cy="134" r="5"/>
+        <circle class="map-node-end" cx="274" cy="38" r="6"/>
+        <circle class="map-pulse" cx="274" cy="38" r="7"/>
+        <text class="map-label" x="18" y="160">Student union</text>
+        <text class="map-label" x="238" y="68">Hall C</text>
+      </svg>
+      <span class="campus-chip"><b></b>6 min · 420 m</span>
+    </div>`;
+  }
+
+  function coverArtCustom(project) {
+    const initials = escapeHTML(getInitials(project.title));
+    const note = `${project.year ? `${escapeHTML(String(project.year))} · ` : ''}added by you`;
+    return `<div class="cover-art art-custom">
+      <span class="custom-ring cr1"></span><span class="custom-ring cr2"></span>
+      <span class="custom-code">&lt;/built&gt;</span>
+      <span class="custom-initials">${initials}</span>
+      <span class="custom-note">${note}</span>
+    </div>`;
+  }
+
+  function coverArtMarkup(project) {
+    switch (coverKey(project)) {
+      case 'orbit': return coverArtOrbit();
+      case 'algo': return coverArtAlgo();
+      case 'library': return coverArtLibrary();
+      case 'campus': return coverArtCampus();
+      case 'custom': return coverArtCustom(project);
+      default: return coverArtPlanner();
+    }
+  }
+
+  /* ==========================================================================
+     PROJECT VAULT — RENDERING + FILTERS
+     ========================================================================== */
+  function renderTags(tags, limit = 8) {
+    return arr(tags).slice(0, limit).map((tag) => `<span class="project-tag">${escapeHTML(tag)}</span>`).join('');
+  }
+
+  function projectCardHTML(project, index, wide) {
+    const title = escapeHTML(project.title);
+    const cover = coverThemeClass(project);
+    const artClass = coverArtClass(project);
+    const safeId = escapeHTML(project.id);
+    const github = safeUrl(project.github);
+    const demo = safeUrl(project.demo);
+    const badge = project.featured ? 'Featured' : project.category;
+    const tags = renderTags(project.tags, 4);
+    const externalLinks = [
+      github ? `<a class="icon-btn" href="${escapeHTML(github)}" target="_blank" rel="noopener noreferrer" aria-label="${title} on GitHub (opens in a new tab)" title="View on GitHub">${icon('github')}</a>` : '',
+      demo ? `<a class="icon-btn" href="${escapeHTML(demo)}" target="_blank" rel="noopener noreferrer" aria-label="Open live demo of ${title} (opens in a new tab)" title="Open live demo">${icon('external')}</a>` : ''
+    ].join('');
+    const ownerActions = project.custom
+      ? `<button class="icon-btn" type="button" data-action="edit" data-id="${safeId}" aria-label="Edit ${title}" title="Edit project">${icon('edit')}</button>` +
+        `<button class="icon-btn icon-btn--danger" type="button" data-action="delete" data-id="${safeId}" aria-label="Delete ${title}" title="Delete project">${icon('trash')}</button>`
+      : '';
+    const metaRight = project.custom
+      ? '<span class="project-owned">Yours</span>'
+      : `<span>${escapeHTML(project.year)}</span>`;
+
+    return `<article class="project-card${wide ? ' project-card--wide' : ''}" style="--i:${index}" data-project-id="${safeId}">
+      <button class="project-cover ${cover}" type="button" data-action="open" data-id="${safeId}" aria-label="View the ${title} case study">
+        <span class="cover-badge">${escapeHTML(badge)}</span>
+        <span class="cover-year">${escapeHTML(project.year)}</span>
+        ${coverArtMarkup(project)}
+        <span class="cover-arrow" aria-hidden="true">${icon('arrow-up-right')}</span>
+      </button>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-meta-left"><span class="project-cat-dot" aria-hidden="true"></span>${escapeHTML(project.category)}${project.featured ? ' · Featured' : ''}</span>
+          ${metaRight}
+        </div>
+        <button class="project-title-btn" type="button" data-action="open" data-id="${safeId}">
+          <span>${title}</span>${icon('arrow-up-right')}
+        </button>
+        <p class="project-desc">${escapeHTML(project.short)}</p>
+        <div class="project-tags">${tags}</div>
+        <div class="project-footer">
+          <button class="project-link" type="button" data-action="open" data-id="${safeId}">
+            <span>View case study</span>${icon('arrow-right')}
+          </button>
+          <div class="project-actions">${externalLinks}${ownerActions}</div>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function emptyStateHTML() {
+    const query = searchQuery.trim();
+    const filterText = activeFilter !== 'All' ? activeFilter : '';
+    let detail = 'Nothing matches your current filters. Try another keyword or clear the filters to see the whole vault.';
+    if (query && filterText) detail = `No projects in ${filterText} match “${query}”. Try another keyword or clear the filters.`;
+    else if (query) detail = `No projects match “${query}”. Try a different keyword or clear the search.`;
+    else if (filterText) detail = `There are no projects in ${filterText} yet. Clear the filter to see the rest of the vault.`;
+    return `<div class="projects-empty">
+      <div class="empty-art" aria-hidden="true">${icon('search')}</div>
+      <h3>No projects found</h3>
+      <p>${escapeHTML(detail)}</p>
+      <button class="btn btn-primary btn-sm" type="button" data-action="clear-filters">
+        ${icon('close')}<span>Clear filters</span>
+      </button>
+    </div>`;
+  }
+
+  function getVisibleProjects() {
+    const query = searchQuery.trim().toLowerCase();
+    const terms = query ? query.split(/\s+/).filter(Boolean) : [];
+    return allProjects().filter((project) => {
+      if (activeFilter !== 'All' && project.category !== activeFilter) return false;
+      if (!terms.length) return true;
+      const haystack = [project.title, project.short, project.overview, project.tagline, project.category, ...arr(project.tags)]
+        .join(' ').toLowerCase();
+      return terms.every((term) => haystack.includes(term));
+    });
+  }
+
+  function rebuildFilters() {
+    const container = $('#project-filters');
+    if (!container) return;
+    const all = allProjects();
+    const counts = new Map();
+    all.forEach((project) => counts.set(project.category, (counts.get(project.category) || 0) + 1));
+
+    const categories = CATEGORY_ORDER.filter((category) => counts.has(category));
+    counts.forEach((count, category) => {
+      if (!CATEGORY_ORDER.includes(category)) categories.push(category);
+    });
+    if (activeFilter !== 'All' && !counts.has(activeFilter)) activeFilter = 'All';
+
+    const pills = [{ name: 'All', count: all.length }, ...categories.map((category) => ({ name: category, count: counts.get(category) || 0 }))];
+    container.innerHTML = pills.map((pill) => {
+      const isActive = pill.name === activeFilter;
+      return `<button class="filter-pill${isActive ? ' is-active' : ''}" type="button" data-filter="${escapeHTML(pill.name)}" aria-pressed="${isActive ? 'true' : 'false'}">` +
+        `${escapeHTML(pill.name)}<span class="pill-count">${pill.count}</span></button>`;
+    }).join('');
+  }
+
+  function updateFilterStates() {
+    $$('#project-filters .filter-pill').forEach((button) => {
+      const isActive = button.dataset.filter === activeFilter;
+      button.classList.toggle('is-active', isActive);
+      button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+  }
+
+  function updateProjectCountLabels(shown) {
+    const total = totalProjectCount();
+    const label = $('#project-count');
+    if (label) label.textContent = `Showing ${shown} of ${total} project${total === 1 ? '' : 's'}`;
+  }
+
+  function renderProjects() {
+    const grid = $('#projects-grid');
+    if (!grid) return;
+    const isFiltered = activeFilter !== 'All' || searchQuery.trim() !== '';
+    const visible = getVisibleProjects();
+    grid.classList.toggle('is-filtered', isFiltered);
+    if (!visible.length) {
+      grid.innerHTML = emptyStateHTML();
+    } else {
+      grid.innerHTML = visible.map((project, index) => projectCardHTML(project, index, Boolean(project.featured) && !isFiltered)).join('');
+    }
+    updateProjectCountLabels(visible.length);
+  }
+
+  function animateProjectStat() {
+    const target = totalProjectCount();
+    $$('[data-stat="projects"]').forEach((el) => {
+      const padLength = Number(el.dataset.pad) || 0;
+      const previous = Number(el.dataset.current !== undefined ? el.dataset.current : el.dataset.count) || 0;
+      el.dataset.count = String(target);
+      if (el.dataset.counted === '1' && !prefersReduced()) {
+        animateNumber(el, previous, target, 520, 0, padLength);
+        const wrapper = el.closest('.stat-value');
+        if (wrapper) {
+          wrapper.classList.remove('is-bumping');
+          void wrapper.offsetWidth;
+          wrapper.classList.add('is-bumping');
+        }
+      } else {
+        el.textContent = formatNumber(target, padLength);
+        el.dataset.current = String(target);
+      }
+    });
+  }
+
+  function refreshVault() {
+    rebuildFilters();
+    renderProjects();
+    animateProjectStat();
+  }
+
+  function clearFilters(moveFocus = false) {
+    activeFilter = 'All';
+    searchQuery = '';
+    const search = $('#project-search');
+    if (search) search.value = '';
+    updateFilterStates();
+    renderProjects();
+    if (moveFocus) {
+      const activePill = $('#project-filters .filter-pill.is-active');
+      if (activePill) activePill.focus({ preventScroll: true });
+    }
+  }
+
+  /* ==========================================================================
      NUMBER COUNTERS
      ========================================================================== */
   const numberAnimations = new WeakMap();
