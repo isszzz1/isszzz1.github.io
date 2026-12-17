@@ -990,6 +990,82 @@
   }
 
   /* ==========================================================================
+     PROJECT DETAIL MODAL
+     ========================================================================== */
+  function projectModalHTML(project) {
+    const title = escapeHTML(project.title);
+    const cover = coverThemeClass(project);
+    const safeId = escapeHTML(project.id);
+    const github = safeUrl(project.github);
+    const demo = safeUrl(project.demo);
+    const built = arr(project.built);
+    const learned = arr(project.learned);
+    const tags = arr(project.tags);
+
+    const problemSection = project.problem
+      ? `<div class="pm-section pm-section--wide"><h3>The problem</h3><p>${escapeHTML(project.problem)}</p></div>`
+      : '';
+    const builtSection = built.length
+      ? `<div class="pm-section"><h3>What I built</h3><ul class="pm-list">${built.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}</ul></div>`
+      : '';
+    const learnedSection = learned.length
+      ? `<div class="pm-section"><h3>What I learned</h3><ul class="pm-list">${learned.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}</ul></div>`
+      : '';
+    const tagsSection = tags.length
+      ? `<div class="pm-section pm-section--wide"><h3>Tech &amp; tags</h3><div class="project-tags">${renderTags(tags, 12)}</div></div>`
+      : '';
+
+    const links = [
+      github ? `<a class="btn btn-primary btn-sm" href="${escapeHTML(github)}" target="_blank" rel="noopener noreferrer">${icon('github')}<span>View on GitHub</span>${icon('arrow-up-right')}</a>` : '',
+      demo ? `<a class="btn btn-ghost btn-sm" href="${escapeHTML(demo)}" target="_blank" rel="noopener noreferrer">${icon('external')}<span>Open live demo</span>${icon('arrow-up-right')}</a>` : ''
+    ].join('');
+    const fallbackNote = project.custom
+      ? '<span class="pm-note">No links yet — edit this project anytime to add a repo or live demo.</span>'
+      : '<span class="pm-note">Coursework &amp; side project — source and live link coming soon.</span>';
+    const ownerButtons = project.custom
+      ? `<div class="pm-footer-right">
+          <button class="btn btn-ghost btn-sm" type="button" data-action="edit-project" data-id="${safeId}">${icon('edit')}<span>Edit</span></button>
+          <button class="btn btn-ghost btn-sm" type="button" data-action="delete-project" data-id="${safeId}">${icon('trash')}<span>Delete</span></button>
+        </div>`
+      : '';
+
+    return `<div class="pm-cover ${cover}">
+        <span class="cover-badge">${project.custom ? 'Your project' : (project.featured ? 'Featured project' : escapeHTML(project.category))}</span>
+        <span class="cover-year">${escapeHTML(project.year)}</span>
+        ${coverArtMarkup(project)}
+      </div>
+      <div class="pm-body">
+        <div class="pm-meta">
+          <span>${escapeHTML(project.category)}</span><span class="dot"></span>
+          <span>${escapeHTML(project.year)}</span><span class="dot"></span>
+          <span>${project.custom ? 'Added by you' : 'First-year project'}</span>
+          ${project.custom ? '<span class="owned">In your vault</span>' : ''}
+        </div>
+        <h2 class="pm-title" id="project-modal-title">${title}</h2>
+        ${project.tagline ? `<p class="pm-tagline">${escapeHTML(project.tagline)}</p>` : ''}
+        <p class="pm-overview">${escapeHTML(project.overview || project.short)}</p>
+        <div class="pm-grid">${problemSection}${builtSection}${learnedSection}${tagsSection}</div>
+        <div class="pm-footer">
+          <div class="pm-footer-left">${links || fallbackNote}</div>
+          ${ownerButtons}
+        </div>
+      </div>`;
+  }
+
+  function openProjectModal(id) {
+    const project = findProject(id);
+    if (!project) {
+      toast('That project could not be found. It may have been deleted.', 'error');
+      return;
+    }
+    const dialog = $('#project-modal');
+    const content = $('#project-modal-content');
+    if (!dialog || !content) return;
+    content.innerHTML = projectModalHTML(project);
+    openDialog(dialog, $('.modal-close', dialog));
+  }
+
+  /* ==========================================================================
      NUMBER COUNTERS
      ========================================================================== */
   const numberAnimations = new WeakMap();
