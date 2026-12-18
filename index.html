@@ -492,6 +492,95 @@
     </div>
   </dialog>
 
+  <dialog class="modal" id="project-form-modal" aria-labelledby="project-form-title">
+    <div class="modal-card modal-card--form">
+      <div class="form-modal-head">
+        <div>
+          <span class="mono-label" id="project-form-eyebrow">Project vault</span>
+          <h2 id="project-form-title">Add a project</h2>
+        </div>
+        <button class="modal-close modal-close--static" type="button" data-close-modal aria-label="Close project form">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <form id="project-form" novalidate>
+        <input type="hidden" id="pf-id" name="id">
+        <div class="form-grid">
+          <div class="field field--wide">
+            <label for="pf-title">Project title <span class="req" aria-hidden="true">*</span></label>
+            <input id="pf-title" name="title" type="text" maxlength="48" placeholder="e.g. Recipe Radar" autocomplete="off" aria-describedby="err-pf-title">
+            <p class="field-error" id="err-pf-title"></p>
+          </div>
+          <div class="field">
+            <label for="pf-category">Category <span class="req" aria-hidden="true">*</span></label>
+            <select id="pf-category" name="category">
+              <option value="Web">Web</option>
+              <option value="Python">Python</option>
+              <option value="Java">Java</option>
+              <option value="C / C++">C / C++</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pf-year">Year</label>
+            <input id="pf-year" name="year" type="number" min="2000" max="2100" value="2026" inputmode="numeric" aria-describedby="err-pf-year">
+            <p class="field-error" id="err-pf-year"></p>
+          </div>
+          <div class="field field--wide">
+            <label for="pf-short">Short description <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="pf-short" name="short" rows="2" maxlength="160" placeholder="One or two lines that explain what it is and why it's useful." aria-describedby="err-pf-short"></textarea>
+            <p class="field-error" id="err-pf-short"></p>
+          </div>
+          <div class="field field--wide">
+            <label for="pf-overview">Overview <span class="opt">optional</span></label>
+            <textarea id="pf-overview" name="overview" rows="3" placeholder="A little more detail for the case study view."></textarea>
+          </div>
+          <div class="field">
+            <label for="pf-built">What I built <span class="opt">one per line</span></label>
+            <textarea id="pf-built" name="built" rows="3" placeholder="Key feature one&#10;Key feature two"></textarea>
+          </div>
+          <div class="field">
+            <label for="pf-learned">What I learned <span class="opt">one per line</span></label>
+            <textarea id="pf-learned" name="learned" rows="3" placeholder="A lesson or skill&#10;Another takeaway"></textarea>
+          </div>
+          <div class="field field--wide">
+            <label for="pf-tags">Tech &amp; tags <span class="req" aria-hidden="true">*</span> <span class="opt">comma separated</span></label>
+            <input id="pf-tags" name="tags" type="text" placeholder="Python, Flask, SQLite" autocomplete="off" aria-describedby="err-pf-tags">
+            <p class="field-error" id="err-pf-tags"></p>
+          </div>
+          <div class="field">
+            <label for="pf-github">GitHub URL <span class="opt">optional</span></label>
+            <input id="pf-github" name="github" type="url" placeholder="https://github.com/..." autocomplete="off" aria-describedby="err-pf-github">
+            <p class="field-error" id="err-pf-github"></p>
+          </div>
+          <div class="field">
+            <label for="pf-demo">Live demo URL <span class="opt">optional</span></label>
+            <input id="pf-demo" name="demo" type="url" placeholder="https://..." autocomplete="off" aria-describedby="err-pf-demo">
+            <p class="field-error" id="err-pf-demo"></p>
+          </div>
+          <fieldset class="field field--wide cover-picker">
+            <legend>Cover colour</legend>
+            <div class="swatch-row" id="cover-swatches">
+              <label class="swatch-label"><input type="radio" name="theme" value="lime" checked><span class="swatch swatch-lime" title="Lime"></span><span class="sr-only">Lime</span></label>
+              <label class="swatch-label"><input type="radio" name="theme" value="violet"><span class="swatch swatch-violet" title="Violet"></span><span class="sr-only">Violet</span></label>
+              <label class="swatch-label"><input type="radio" name="theme" value="coral"><span class="swatch swatch-coral" title="Coral"></span><span class="sr-only">Coral</span></label>
+              <label class="swatch-label"><input type="radio" name="theme" value="sky"><span class="swatch swatch-sky" title="Sky"></span><span class="sr-only">Sky</span></label>
+              <label class="swatch-label"><input type="radio" name="theme" value="amber"><span class="swatch swatch-amber" title="Amber"></span><span class="sr-only">Amber</span></label>
+              <label class="swatch-label"><input type="radio" name="theme" value="rose"><span class="swatch swatch-rose" title="Rose"></span><span class="sr-only">Rose</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="form-modal-foot">
+          <button class="btn btn-ghost" type="button" data-close-modal>Cancel</button>
+          <button class="btn btn-primary" type="submit" id="project-submit">
+            <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+            <span>Add to vault</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
   <!-- ============================== SVG SPRITE ============================== -->
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 2c.6 5.5 4.5 9.4 10 10-5.5.6-9.4 4.5-10 10-.6-5.5-4.5-9.4-10-10 5.5-.6 9.4-4.5 10-10Z" fill="currentColor"/></symbol>

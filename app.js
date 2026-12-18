@@ -1066,6 +1066,236 @@
   }
 
   /* ==========================================================================
+     FORM VALIDATION HELPERS
+     ========================================================================== */
+  function setFieldError(input, errorEl, message) {
+    if (!input) return;
+    const field = input.closest('.field');
+    if (!field) return;
+    const error = errorEl || field.querySelector('.field-error');
+    if (message) {
+      field.classList.add('has-error');
+      if (error) error.textContent = message;
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      field.classList.remove('has-error');
+      if (error) error.textContent = '';
+      input.removeAttribute('aria-invalid');
+    }
+  }
+
+  function clearFormErrors(form) {
+    if (!form) return;
+    $$('.field.has-error', form).forEach((field) => {
+      field.classList.remove('has-error');
+      const error = field.querySelector('.field-error');
+      if (error) error.textContent = '';
+      $$('input, textarea, select', field).forEach((input) => input.removeAttribute('aria-invalid'));
+    });
+  }
+
+  function clearEditedFieldError(event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const field = target.closest('.field.has-error');
+    if (field) setFieldError(target, field.querySelector('.field-error'), '');
+  }
+
+  /* ==========================================================================
+     PROJECT FORM (ADD / EDIT)
+     ========================================================================== */
+  function setSubmitButton(button, iconName, label) {
+    if (!button) return;
+    button.innerHTML = `${icon(iconName)}<span>${escapeHTML(label)}</span>`;
+  }
+
+  function openProjectForm(project = null) {
+    const dialog = $('#project-form-modal');
+    const form = $('#project-form');
+    if (!dialog || !form) return;
+    const editing = Boolean(project && project.custom);
+    editingProjectId = editing ? project.id : null;
+
+    form.reset();
+    clearFormErrors(form);
+
+    const heading = $('#project-form-title');
+    const eyebrow = $('#project-form-eyebrow');
+    const submit = $('#project-submit');
+    const setValue = (selector, value) => {
+      const field = $(selector);
+      if (field) field.value = value;
+    };
+
+    if (editing) {
+      if (eyebrow) eyebrow.textContent = 'Project vault · editing';
+      if (heading) heading.textContent = 'Edit project';
+      setSubmitButton(submit, 'check', 'Save changes');
+      setValue('#pf-id', project.id);
+      setValue('#pf-title', project.title);
+      const category = $('#pf-category');
+      if (category) category.value = CATEGORY_ORDER.includes(project.category) ? project.category : 'Other';
+      setValue('#pf-year', project.year);
+      setValue('#pf-short', project.short);
+      setValue('#pf-overview', project.overview);
+      setValue('#pf-built', arr(project.built).join('\n'));
+      setValue('#pf-learned', arr(project.learned).join('\n'));
+      setValue('#pf-tags', arr(project.tags).join(', '));
+      setValue('#pf-github', project.github || '');
+      setValue('#pf-demo', project.demo || '');
+      const radios = $$('input[name="theme"]', form);
+      const chosen = radios.find((radio) => radio.value === project.theme) || radios[0];
+      if (chosen) chosen.checked = true;
+    } else {
+      if (eyebrow) eyebrow.textContent = 'Project vault';
+      if (heading) heading.textContent = 'Add a project';
+      setSubmitButton(submit, 'plus', 'Add to vault');
+      setValue('#pf-id', '');
+      setValue('#pf-year', String(CURRENT_YEAR));
+      const category = $('#pf-category');
+      if (category) category.value = 'Web';
+      const radios = $$('input[name="theme"]', form);
+      radios.forEach((radio) => { radio.checked = radio.value === 'lime'; });
+    }
+
+    openDialog(dialog, $('#pf-title'));
+  }
+
+  function validateProjectForm() {
+    const form = $('#project-form');
+    if (!form) return null;
+    clearFormErrors(form);
+
+    const titleInput = $('#pf-title');
+    const categoryInput = $('#pf-category');
+    const yearInput = $('#pf-year');
+    const shortInput = $('#pf-short');
+    const overviewInput = $('#pf-overview');
+    const builtInput = $('#pf-built');
+    const learnedInput = $('#pf-learned');
+    const tagsInput = $('#pf-tags');
+    const githubInput = $('#pf-github');
+    const demoInput = $('#pf-demo');
+    const invalid = [];
+
+    const fail = (input, message) => {
+      setFieldError(input, null, message);
+      invalid.push(input);
+    };
+
+    const title = titleInput ? titleInput.value.trim() : '';
+    if (!title) fail(titleInput, 'Add a project title.');
+    else if (title.length < 2) fail(titleInput, 'The title needs at least 2 characters.');
+
+    const categoryValue = categoryInput ? categoryInput.value : 'Other';
+    const category = CATEGORY_ORDER.includes(categoryValue) ? categoryValue : 'Other';
+
+    let year = String(CURRENT_YEAR);
+    const yearRaw = yearInput ? yearInput.value.trim() : '';
+    if (yearRaw) {
+      const yearNumber = Number(yearRaw);
+      if (!/^\d{4}$/.test(yearRaw) || !Number.isInteger(yearNumber) || yearNumber < 2000 || yearNumber > 2100) {
+        fail(yearInput, 'Enter a year between 2000 and 2100.');
+      } else {
+        year = String(yearNumber);
+      }
+    }
+
+    const short = shortInput ? shortInput.value.trim().slice(0, 160) : '';
+    if (!short) fail(shortInput, 'Add a short description.');
+    else if (short.length < 10) fail(shortInput, 'Write at least 10 characters so it is clear what the project does.');
+
+    const tags = splitTags(tagsInput ? tagsInput.value : '').slice(0, 8);
+    if (!tags.length) fail(tagsInput, 'Add at least one tag, separated by commas (e.g. Python, CSS).');
+
+    const githubRaw = githubInput ? githubInput.value.trim() : '';
+    let github = '';
+    if (githubRaw) {
+      github = safeUrl(githubRaw);
+      if (!github) fail(githubInput, 'Use a full URL starting with http:// or https://.');
+    }
+
+    const demoRaw = demoInput ? demoInput.value.trim() : '';
+    let demo = '';
+    if (demoRaw) {
+      demo = safeUrl(demoRaw);
+      if (!demo) fail(demoInput, 'Use a full URL starting with http:// or https://.');
+    }
+
+    if (invalid.length) {
+      invalid[0].focus({ preventScroll: false });
+      return null;
+    }
+
+    const checkedTheme = $$('input[name="theme"]', form).find((radio) => radio.checked);
+    const theme = checkedTheme && PROJECT_THEMES.includes(checkedTheme.value) ? checkedTheme.value : 'lime';
+
+    return {
+      title: title.slice(0, 48),
+      category,
+      year,
+      short,
+      overview: overviewInput ? overviewInput.value.trim().slice(0, 1600) : '',
+      built: splitLines(builtInput ? builtInput.value : '').slice(0, 10).map((line) => line.slice(0, 240)),
+      learned: splitLines(learnedInput ? learnedInput.value : '').slice(0, 10).map((line) => line.slice(0, 240)),
+      tags,
+      github,
+      demo,
+      theme
+    };
+  }
+
+  function handleProjectSubmit(event) {
+    event.preventDefault();
+    const data = validateProjectForm();
+    if (!data) return;
+
+    const existing = editingProjectId ? customProjects.find((project) => project.id === editingProjectId) : null;
+    const project = {
+      id: existing ? existing.id : makeProjectId(),
+      title: data.title,
+      category: data.category,
+      year: data.year,
+      cover: 'custom',
+      theme: data.theme,
+      featured: false,
+      custom: true,
+      tagline: existing ? existing.tagline || '' : '',
+      short: data.short,
+      overview: data.overview,
+      problem: existing ? existing.problem || '' : '',
+      built: data.built,
+      learned: data.learned,
+      tags: data.tags,
+      github: data.github,
+      demo: data.demo
+    };
+
+    if (existing) {
+      customProjects = customProjects.map((item) => (item.id === existing.id ? project : item));
+    } else {
+      customProjects.unshift(project);
+    }
+    const saved = persistCustomProjects();
+
+    editingProjectId = null;
+    activeFilter = 'All';
+    searchQuery = '';
+    const search = $('#project-search');
+    if (search) search.value = '';
+    finishCloseDialog($('#project-form-modal'));
+    refreshVault();
+
+    if (saved) {
+      toast(existing ? `Changes saved to “${project.title}”.` : `Added “${project.title}” to your vault.`);
+    } else {
+      toast(existing
+        ? `Changes kept for this session, but browser storage is unavailable.`
+        : `“${project.title}” is in your vault for this session only — browser storage is unavailable.`, 'error');
+    }
+  }
+
+  /* ==========================================================================
      NUMBER COUNTERS
      ========================================================================== */
   const numberAnimations = new WeakMap();
