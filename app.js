@@ -1296,6 +1296,40 @@
   }
 
   /* ==========================================================================
+     DELETE CONFIRMATION
+     ========================================================================== */
+  function openDeleteConfirm(id) {
+    const project = findProject(id);
+    if (!project || !project.custom) {
+      toast('Only projects you added can be removed from this browser.', 'error');
+      return;
+    }
+    pendingDeleteId = project.id;
+    const text = $('#confirm-text');
+    if (text) text.textContent = `“${project.title}” will be removed from your local vault. This can't be undone.`;
+    openDialog($('#confirm-modal'), $('#confirm-cancel'));
+  }
+
+  function handleConfirmDelete() {
+    const project = customProjects.find((item) => item.id === pendingDeleteId);
+    if (!project) {
+      finishCloseDialog($('#confirm-modal'));
+      pendingDeleteId = null;
+      return;
+    }
+    customProjects = customProjects.filter((item) => item.id !== project.id);
+    const saved = persistCustomProjects();
+    finishCloseDialog($('#confirm-modal'));
+    pendingDeleteId = null;
+    refreshVault();
+    toast(saved
+      ? `Deleted “${project.title}” from your vault.`
+      : `“${project.title}” was removed for this session, but browser storage could not be updated.`, saved ? 'success' : 'error');
+    const addButton = $('#add-project-btn');
+    if (addButton) addButton.focus({ preventScroll: true });
+  }
+
+  /* ==========================================================================
      NUMBER COUNTERS
      ========================================================================== */
   const numberAnimations = new WeakMap();
