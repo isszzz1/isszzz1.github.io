@@ -1330,6 +1330,42 @@
   }
 
   /* ==========================================================================
+     SURPRISE ME — open a random project from the vault
+     ========================================================================== */
+  let surpriseBusy = false;
+  let lastSurpriseId = '';
+
+  function initSurprise() {
+    const button = $('#surprise-btn');
+    if (!button) return;
+    button.addEventListener('click', () => {
+      if (surpriseBusy) return;
+      const visible = getVisibleProjects();
+      if (!visible.length) {
+        toast('No projects match your filters — clear them, then try Surprise me.', 'error');
+        return;
+      }
+      let pool = visible;
+      if (pool.length > 1) {
+        const withoutLast = pool.filter((project) => project.id !== lastSurpriseId);
+        if (withoutLast.length) pool = withoutLast;
+      }
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      if (!pick) return;
+      lastSurpriseId = pick.id;
+      surpriseBusy = true;
+      button.classList.add('is-shuffling');
+      button.setAttribute('aria-busy', 'true');
+      window.setTimeout(() => {
+        button.classList.remove('is-shuffling');
+        button.removeAttribute('aria-busy');
+        surpriseBusy = false;
+        openProjectModal(pick.id);
+      }, prefersReduced() ? 0 : 380);
+    });
+  }
+
+  /* ==========================================================================
      NUMBER COUNTERS
      ========================================================================== */
   const numberAnimations = new WeakMap();
