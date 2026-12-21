@@ -1330,6 +1330,95 @@
   }
 
   /* ==========================================================================
+     VAULT EVENT WIRING
+     ========================================================================== */
+  function initVault() {
+    rebuildFilters();
+    renderProjects();
+
+    const filters = $('#project-filters');
+    if (filters) {
+      filters.addEventListener('click', (event) => {
+        const pill = event.target instanceof Element ? event.target.closest('.filter-pill') : null;
+        if (!pill) return;
+        const next = pill.dataset.filter || 'All';
+        if (next === activeFilter) return;
+        activeFilter = next;
+        updateFilterStates();
+        renderProjects();
+      });
+    }
+
+    const search = $('#project-search');
+    if (search) {
+      search.addEventListener('input', () => {
+        searchQuery = search.value;
+        renderProjects();
+      });
+    }
+
+    const addButton = $('#add-project-btn');
+    if (addButton) addButton.addEventListener('click', () => openProjectForm(null));
+
+    const grid = $('#projects-grid');
+    if (grid) {
+      grid.addEventListener('click', (event) => {
+        const trigger = event.target instanceof Element ? event.target.closest('[data-action]') : null;
+        if (!trigger || !grid.contains(trigger)) return;
+        const action = trigger.dataset.action;
+        const id = trigger.dataset.id;
+        if (action === 'open') openProjectModal(id);
+        else if (action === 'edit') {
+          const project = findProject(id);
+          if (project && project.custom) openProjectForm(project);
+        } else if (action === 'delete') openDeleteConfirm(id);
+        else if (action === 'clear-filters') clearFilters(true);
+      });
+    }
+
+    const modalContent = $('#project-modal-content');
+    if (modalContent) {
+      modalContent.addEventListener('click', (event) => {
+        const trigger = event.target instanceof Element ? event.target.closest('[data-action]') : null;
+        if (!trigger) return;
+        const action = trigger.dataset.action;
+        const id = trigger.dataset.id;
+        if (action === 'edit-project') {
+          const project = findProject(id);
+          finishCloseDialog($('#project-modal'));
+          if (project && project.custom) openProjectForm(project);
+        } else if (action === 'delete-project') {
+          finishCloseDialog($('#project-modal'));
+          openDeleteConfirm(id);
+        }
+      });
+    }
+
+    const form = $('#project-form');
+    if (form) {
+      form.addEventListener('submit', handleProjectSubmit);
+      form.addEventListener('input', clearEditedFieldError);
+      form.addEventListener('change', clearEditedFieldError);
+    }
+    // Handle the submit button directly as well: some sandboxed previews block
+    // native form submission, which would otherwise swallow the submit event.
+    const projectSubmit = $('#project-submit');
+    if (projectSubmit) {
+      projectSubmit.addEventListener('click', (event) => {
+        event.preventDefault();
+        handleProjectSubmit(event);
+      });
+    }
+
+    const confirmDelete = $('#confirm-delete');
+    if (confirmDelete) confirmDelete.addEventListener('click', handleConfirmDelete);
+    const confirmCancel = $('#confirm-cancel');
+    if (confirmCancel) confirmCancel.addEventListener('click', () => closeDialog($('#confirm-modal')));
+
+    initSurprise();
+  }
+
+  /* ==========================================================================
      SURPRISE ME — open a random project from the vault
      ========================================================================== */
   let surpriseBusy = false;
@@ -2134,6 +2223,7 @@
     renderSkills();
     renderJourney();
 
+    initVault();
     initTheme();
     initDialogs();
     initMobileMenu();
