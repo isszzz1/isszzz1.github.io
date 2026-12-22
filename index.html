@@ -480,6 +480,45 @@
       </div>
     </section>
 
+    <!-- ============================== PROCESS (PINNED HORIZONTAL) ============================== -->
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="process-pin">
+        <div class="process-bg" aria-hidden="true">
+          <div class="process-grid"></div>
+          <span class="process-orb process-orb-1"></span>
+          <span class="process-orb process-orb-2"></span>
+          <span class="process-bigword">build</span>
+        </div>
+
+        <div class="process-shell">
+          <header class="process-head">
+            <div class="process-topline">
+              <div class="kicker kicker--light"><span class="kicker-no">✦</span><span class="kicker-line" aria-hidden="true"></span><span data-bind="processKicker">How I build</span></div>
+              <div class="process-hud">
+                <span class="process-hud-count" aria-hidden="true"><b id="process-step">01</b><span>/ <span id="process-total">05</span></span></span>
+                <span class="process-hud-hint"><span id="process-hint" data-bind="processHint">Keep scrolling to move the track</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+              </div>
+            </div>
+            <div class="process-title-row">
+              <h2 class="process-title" id="process-title"><span data-bind="processTitle">From a spark to</span> <em data-bind="processAccent">shipped.</em></h2>
+              <p class="process-intro" data-bind="processIntro">Keep scrolling — the track slides sideways. Five small steps turn every “what if?” into something real.</p>
+            </div>
+          </header>
+
+          <div class="process-track-wrap" id="process-track-wrap">
+            <div class="process-track" id="process-track"></div>
+          </div>
+
+          <footer class="process-foot">
+            <div class="process-progress" id="process-progress" role="progressbar" aria-label="How I build — progress through the steps" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="process-progress-fill" id="process-progress-fill"></span>
+            </div>
+            <div class="process-dots" id="process-dots" role="group" aria-label="Jump to a step"></div>
+          </footer>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ============================== DIALOGS ============================== -->

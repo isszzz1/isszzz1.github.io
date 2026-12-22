@@ -438,6 +438,144 @@
   }
 
   /* ==========================================================================
+     PROCESS — RENDERING (pinned horizontal track)
+     ========================================================================== */
+  const PROCESS_TONES = ['violet', 'lime', 'sky', 'coral', 'amber'];
+
+  const PROCESS_VISUALS = {
+    wonder: () => `<div class="pv pv-wonder">
+        <span class="pv-orbit o1"></span>
+        <span class="pv-orbit o2"></span>
+        <span class="pv-orbit o3"></span>
+        <span class="pv-node n1"></span>
+        <span class="pv-node n2"></span>
+        <span class="pv-qmark">?</span>
+        <div class="pv-core">${icon('spark')}</div>
+        <span class="pv-q q1">how?</span>
+        <span class="pv-q q2">what if?</span>
+        <span class="pv-q q3">why not?</span>
+      </div>`,
+    sketch: () => `<div class="pv pv-sketch">
+        <div class="pv-paper">
+          <span class="pv-paper-tag">idea_v1.sketch</span>
+          <svg class="pv-sketch-svg" viewBox="0 0 300 150" aria-hidden="true">
+            <rect x="16" y="30" width="92" height="58" rx="9" class="sk-box"/>
+            <rect x="128" y="30" width="72" height="26" rx="7" class="sk-box"/>
+            <rect x="128" y="62" width="72" height="26" rx="7" class="sk-box sk-dash"/>
+            <rect x="220" y="30" width="64" height="58" rx="9" class="sk-box sk-accent"/>
+            <path d="M108 59h20" class="sk-arrow"/>
+            <path d="M200 44c8 0 12-1 20-1M200 74c8 0 12 1 20 11" class="sk-arrow"/>
+            <path d="M22 108h58M22 122h96M22 136h44" class="sk-line"/>
+            <path d="M244 104l16 16m0-16-16 16" class="sk-x"/>
+          </svg>
+        </div>
+        <span class="pv-pencil"><i></i></span>
+      </div>`,
+    build: () => `<div class="pv pv-build">
+        <div class="pv-editor">
+          <div class="pv-editor-bar"><span class="pv-dots"><i></i><i></i><i></i></span><span class="pv-editor-file">app.js</span></div>
+          <div class="pv-editor-body">
+            <span class="pv-line" style="--w:46%;--c:#67d8f7"></span>
+            <span class="pv-line" style="--w:72%;--c:#c9f75b;--indent:14px"></span>
+            <span class="pv-line" style="--w:54%;--c:#a78bfa;--indent:14px"></span>
+            <span class="pv-line" style="--w:64%;--c:#f4f1e9;--indent:28px"></span>
+            <span class="pv-line" style="--w:36%;--c:#ff8a65;--indent:14px"></span>
+            <span class="pv-line pv-caret" style="--w:24%;--c:#67d8f7"></span>
+          </div>
+        </div>
+        <div class="pv-blocks">
+          <span class="pv-block is-done">idea</span>
+          <span class="pv-block is-done">code</span>
+          <span class="pv-block is-on">fix</span>
+          <span class="pv-block">ship</span>
+        </div>
+      </div>`,
+    break: () => `<div class="pv pv-break">
+        <span class="pv-glitch g1"></span>
+        <span class="pv-glitch g2"></span>
+        <div class="pv-error">
+          <div class="pv-error-bar"><span class="pv-dots pv-dots-coral"><i></i><i></i><i></i></span><span>error.log</span></div>
+          <div class="pv-error-body">
+            <span class="pv-err-line is-err"><b>✕</b> TypeError: undefined is not a function</span>
+            <span class="pv-err-line is-dim">at build (app.js:42)</span>
+            <span class="pv-err-line is-dim">at tryAgain (habit.js:01)</span>
+            <span class="pv-err-line is-ok"><b>✓</b> found it. fixed it. learned it.</span>
+          </div>
+        </div>
+        <span class="pv-warn">!</span>
+      </div>`,
+    ship: () => `<div class="pv pv-ship">
+        <span class="pv-launch l1"></span>
+        <span class="pv-launch l2"></span>
+        <span class="pv-launch l3"></span>
+        <span class="pv-trail"><i></i><i></i><i></i></span>
+        <span class="pv-plane">${icon('send')}</span>
+        <span class="pv-ship-pill"><b></b>v1.0 shipped</span>
+        <span class="pv-conf c1"></span><span class="pv-conf c2"></span>
+        <span class="pv-conf c3"></span><span class="pv-conf c4"></span>
+      </div>`
+  };
+
+  function processCardHTML(step, index) {
+    const tone = PROCESS_TONES.includes(step && step.tone) ? step.tone : PROCESS_TONES[index % PROCESS_TONES.length];
+    const key = step && typeof step.visual === 'string' && Object.prototype.hasOwnProperty.call(PROCESS_VISUALS, step.visual)
+      ? step.visual
+      : 'wonder';
+    return `<article class="process-card" data-tone="${tone}" data-step="${index}">
+        <span class="process-card-no" aria-hidden="true">${escapeHTML(step && step.no || pad(index + 1))}</span>
+        <div class="process-card-top">
+          <span class="process-card-kicker">${escapeHTML(step && step.kicker || '')}</span>
+          <span class="process-card-dot" aria-hidden="true"></span>
+        </div>
+        <div class="process-visual" aria-hidden="true">${PROCESS_VISUALS[key]()}</div>
+        <h3 class="process-card-title">${escapeHTML(step && step.title || '')}</h3>
+        <p class="process-card-text">${escapeHTML(step && step.text || '')}</p>
+        <span class="process-card-tag">${icon('spark')}${escapeHTML(step && step.tag || '')}</span>
+      </article>`;
+  }
+
+  function processCtaHTML() {
+    return `<article class="process-card process-card--cta" data-tone="lime">
+        <span class="process-card-no" aria-hidden="true">✦</span>
+        <div class="process-card-top">
+          <span class="process-card-kicker">Your turn</span>
+          <span class="process-card-dot" aria-hidden="true"></span>
+        </div>
+        <div class="process-cta-art" aria-hidden="true">
+          <span class="process-cta-ring r1"></span>
+          <span class="process-cta-ring r2"></span>
+          <span class="process-cta-ring r3"></span>
+          ${icon('spark')}
+        </div>
+        <h3 class="process-card-title">Got an idea?</h3>
+        <p class="process-card-text">I'm always up for a challenge that teaches me something new. Bring the spark — let's see what we can ship.</p>
+        <a href="#contact" class="btn btn-primary btn-sm process-cta-btn"><span>Start a project</span>${icon('arrow-up-right')}</a>
+      </article>`;
+  }
+
+  function renderProcess() {
+    const track = $('#process-track');
+    const section = $('#process');
+    if (!track || !section) return;
+    const steps = arr(PROCESS.steps).filter((step) => step && typeof step === 'object');
+    if (!steps.length) {
+      section.hidden = true;
+      return;
+    }
+    track.innerHTML = steps.map(processCardHTML).join('') + processCtaHTML();
+    const dots = $('#process-dots');
+    if (dots) {
+      dots.innerHTML = steps.map((step, index) =>
+        `<button class="process-dot" type="button" data-step="${index}" aria-label="Go to step ${pad(index + 1)}: ${escapeHTML(step.title || '')}">` +
+        `<span class="process-dot-no">${escapeHTML(step.no || pad(index + 1))}</span>` +
+        `<span class="process-dot-label">${escapeHTML(step.title || '')}</span></button>`
+      ).join('');
+    }
+    const total = $('#process-total');
+    if (total) total.textContent = pad(steps.length);
+  }
+
+  /* ==========================================================================
      GENERIC UI: TOASTS, THEME, DIALOG HELPERS
      ========================================================================== */
   function toast(message, type = 'success') {
@@ -2222,6 +2360,7 @@
     renderBackground();
     renderSkills();
     renderJourney();
+    renderProcess();
 
     initVault();
     initTheme();
