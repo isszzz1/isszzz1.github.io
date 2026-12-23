@@ -2349,6 +2349,265 @@
   }
 
   /* ==========================================================================
+     PROCESS — PINNED HORIZONTAL SCROLL + NATIVE SWIPE FALLBACK
+     ========================================================================== */
+  const processState = {
+    pinned: false,
+    distance: 0,
+    cards: [],
+    stepCards: [],
+    centers: [],
+    active: -1,
+    activeCard: -1
+  };
+
+  function setProcessStep(index) {
+    const label = $('#process-step');
+    if (label) label.textContent = pad(index + 1);
+    $$('#process-dots .process-dot').forEach((dot, i) => {
+      const on = i === index;
+      dot.classList.toggle('is-active', on);
+      if (on) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
+    });
+    processState.active = index;
+  }
+
+  // Card centres in the horizontal coordinate space of #process-track-wrap.
+  // In pinned mode scrollLeft is 0, so this equals track coordinates.
+  function measureProcessCenters(cards) {
+    const wrap = $('#process-track-wrap');
+    if (!wrap || !cards.length) return [];
+    const wrapRect = wrap.getBoundingClientRect();
+    const scrollLeft = wrap.scrollLeft || 0;
+    return cards.map((card) => {
+      const rect = card.getBoundingClientRect();
+      return rect.left - wrapRect.left + scrollLeft + rect.width / 2;
+    });
+  }
+
+  function updateProcessProgressUi(progress) {
+    const fill = $('#process-progress-fill');
+    if (fill) fill.style.transform = `scaleX(${progress.toFixed(4)})`;
+    const progressEl = $('#process-progress');
+    if (progressEl) progressEl.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+  }
+
+  function highlightProcessCard(index) {
+    if (index === processState.activeCard) return;
+    processState.activeCard = index;
+    processState.cards.forEach((card, i) => card.classList.toggle('is-active', i === index));
+  }
+
+  function nearestProcessStep(reading) {
+    let active = 0;
+    let best = Infinity;
+    processState.stepCards.forEach((card, index) => {
+      const center = processState.centers[index] || 0;
+      const delta = Math.abs(center - reading);
+      if (delta < best) {
+        best = delta;
+        active = index;
+      }
+    });
+    return active;
+  }
+
+  function updateProcessOnScroll(y, vh) {
+    if (!processState.pinned) return;
+    const section = $('#process');
+    const track = $('#process-track');
+    const wrap = $('#process-track-wrap');
+    if (!section || !track || !wrap) return;
+    const cards = processState.cards;
+    if (!cards.length) return;
+
+    const rect = section.getBoundingClientRect();
+    const range = Math.max(1, section.offsetHeight - vh);
+    const progress = clamp(-rect.top / range, 0, 1);
+    const offset = processState.distance * progress;
+    track.style.transform = `translate3d(${(-offset).toFixed(2)}px, 0px, 0px)`;
+
+    const wrapWidth = Math.max(1, wrap.clientWidth || window.innerWidth || 1);
+    const halfWidth = wrapWidth / 2;
+    const reading = offset + wrapWidth * 0.42;
+
+    let activeCard = 0;
+    let bestCard = Infinity;
+    cards.forEach((card, index) => {
+      const center = processState.centers[index] || 0;
+      const delta = Math.abs(center - reading);
+      if (delta < bestCard) {
+        bestCard = delta;
+        activeCard = index;
+      }
+      const relative = clamp((center - offset - halfWidth) / halfWidth, -1, 1);
+      card.style.setProperty('--shift', relative.toFixed(3));
+    });
+    highlightProcessCard(activeCard);
+
+    // Active step = the step card nearest the reading line.
+    const active = nearestProcessStep(reading);
+    if (active !== processState.active) setProcessStep(active);
+
+    updateProcessProgressUi(progress);
+  }
+
+  // Horizontal swipe/scroll fallback (tablets, phones, reduced motion).
+  function updateProcessOnWrapScroll() {
+    if (processState.pinned) return;
+    const wrap = $('#process-track-wrap');
+    if (!wrap || !processState.stepCards.length) return;
+    const wrapWidth = Math.max(1, wrap.clientWidth || 1);
+    const reading = wrap.scrollLeft + wrapWidth * 0.42;
+
+    let activeCard = 0;
+    let bestCard = Infinity;
+    processState.cards.forEach((card, index) => {
+      const center = processState.centers[index] || 0;
+      const delta = Math.abs(center - reading);
+      if (delta < bestCard) {
+        bestCard = delta;
+        activeCard = index;
+      }
+    });
+    highlightProcessCard(activeCard);
+
+    const active = nearestProcessStep(reading);
+    if (active !== processState.active) setProcessStep(active);
+
+    const max = Math.max(1, wrap.scrollWidth - wrapWidth);
+    updateProcessProgressUi(clamp(wrap.scrollLeft / max, 0, 1));
+  }
+
+  function setProcessStaticUi(hint) {
+    const label = $('#process-hint');
+    if (label) label.textContent = hint;
+    const section = $('#process');
+    const track = $('#process-track');
+    const wrap = $('#process-track-wrap');
+    if (section) section.style.height = '';
+    if (track) track.style.transform = '';
+    processState.pinned = false;
+    processState.distance = 0;
+    processState.active = -1;
+    processState.activeCard = -1;
+    if (wrap) wrap.scrollLeft = 0;
+    processState.cards.forEach((card) => {
+      card.classList.remove('is-active');
+      card.style.removeProperty('--shift');
+    });
+    processState.centers = measureProcessCenters(processState.cards);
+    setProcessStep(0);
+    processState.stepCards.forEach((card, index) => card.classList.toggle('is-active', index === 0));
+    updateProcessProgressUi(0);
+  }
+
+  function setupProcessPin() {
+    const section = $('#process');
+    const track = $('#process-track');
+    const wrap = $('#process-track-wrap');
+    if (!section || !track || section.hidden) return;
+    const cards = $$('.process-card', track);
+    const stepCards = cards.filter((card) => !card.classList.contains('process-card--cta'));
+    processState.cards = cards;
+    processState.stepCards = stepCards;
+    if (!cards.length) return;
+
+    const canPin = !prefersReduced()
+      && window.innerWidth >= 1024
+      && window.innerHeight >= 640;
+    if (!canPin) {
+      section.classList.remove('is-pinned');
+      setProcessStaticUi('Swipe through the steps');
+      requestScrollTick();
+      return;
+    }
+
+    section.classList.add('is-pinned');
+    track.style.transform = 'translate3d(0px, 0px, 0px)';
+    if (wrap) wrap.scrollLeft = 0;
+
+    const wrapWidth = Math.max(1, (wrap && wrap.clientWidth) || window.innerWidth);
+    const trackWidth = track.scrollWidth;
+    const distance = Math.max(0, trackWidth - wrapWidth);
+    if (distance < 120) {
+      section.classList.remove('is-pinned');
+      setProcessStaticUi('Swipe through the steps');
+      requestScrollTick();
+      return;
+    }
+
+    const vh = window.innerHeight;
+    const factor = 0.92;
+    const height = Math.round(vh + distance * factor);
+    section.style.height = `${height}px`;
+    processState.pinned = true;
+    processState.distance = distance;
+    processState.active = -1;
+    processState.activeCard = -1;
+    processState.centers = measureProcessCenters(cards);
+    const hint = $('#process-hint');
+    if (hint) hint.textContent = String(PROCESS.hint || 'Keep scrolling to move the track');
+    updateProcessOnScroll(window.scrollY || window.pageYOffset || 0, vh);
+    requestScrollTick();
+  }
+
+  function initProcess() {
+    const section = $('#process');
+    const dots = $('#process-dots');
+    if (!section) return;
+
+    onScrollFrame((y, vh) => updateProcessOnScroll(y, vh));
+    const wrap = $('#process-track-wrap');
+    if (wrap) wrap.addEventListener('scroll', updateProcessOnWrapScroll, { passive: true });
+
+    if (dots) {
+      dots.addEventListener('click', (event) => {
+        const button = event.target instanceof Element ? event.target.closest('.process-dot') : null;
+        if (!button) return;
+        const index = Number(button.dataset.step);
+        if (!Number.isFinite(index)) return;
+        const wrapWidth = Math.max(1, (wrap && wrap.clientWidth) || window.innerWidth);
+
+        if (processState.pinned) {
+          if (!processState.centers[index]) return;
+          const scrollY = window.scrollY || window.pageYOffset || 0;
+          const sectionTop = section.getBoundingClientRect().top + scrollY;
+          const targetOffset = clamp(processState.centers[index] - wrapWidth * 0.42, 0, processState.distance);
+          const p = processState.distance > 0 ? targetOffset / processState.distance : 0;
+          const range = Math.max(1, section.offsetHeight - window.innerHeight);
+          window.scrollTo({ top: sectionTop + p * range, behavior: prefersReduced() ? 'auto' : 'smooth' });
+        } else if (wrap) {
+          if (!processState.centers.length) processState.centers = measureProcessCenters(processState.cards);
+          const center = processState.centers[index];
+          if (center == null) return;
+          const left = clamp(center - wrapWidth * 0.42, 0, Math.max(0, wrap.scrollWidth - wrapWidth));
+          wrap.scrollTo({ left, behavior: prefersReduced() ? 'auto' : 'smooth' });
+        }
+      });
+    }
+
+    let resizeRaf = 0;
+    const scheduleSetup = () => {
+      if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
+      resizeRaf = window.requestAnimationFrame(() => {
+        resizeRaf = 0;
+        setupProcessPin();
+      });
+    };
+    window.addEventListener('resize', scheduleSetup);
+    if (window.matchMedia) {
+      const pinQuery = window.matchMedia('(min-width: 1024px)');
+      if (typeof pinQuery.addEventListener === 'function') pinQuery.addEventListener('change', scheduleSetup);
+    }
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+      document.fonts.ready.then(scheduleSetup).catch(() => {});
+    }
+    setupProcessPin();
+  }
+
+  /* ==========================================================================
      BOOT
      ========================================================================== */
   function init() {
@@ -2373,6 +2632,7 @@
     initTilt();
     initPhotoTilt();
     initScrollFx();
+    initProcess();
     initApproachCycle();
     initCanvas();
     initPreloader();
