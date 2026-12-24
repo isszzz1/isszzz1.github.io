@@ -3465,3 +3465,60 @@ html[data-theme="light"] .process .kicker--light { color: var(--muted); }
 html[data-theme="light"] .process .kicker--light .kicker-no { color: var(--accent); }
 html[data-theme="light"] .process .kicker--light .kicker-line { background: var(--line-strong); }
 
+/* ==========================================================================
+   SCROLL-REACTIVE MARQUEE — two tilted rows
+   ========================================================================== */
+.scroll-marquee {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 1vw, 12px);
+  padding: clamp(46px, 6vw, 82px) 0;
+  background: var(--bg);
+  overflow: hidden;
+  isolation: isolate;
+}
+.scroll-marquee::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(60% 85% at 50% 50%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 72%);
+  pointer-events: none;
+}
+.scroll-marquee-row {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.scroll-marquee-row:first-child { transform: rotate(-2.2deg) scale(1.04); }
+.scroll-marquee-row:last-child { transform: rotate(1.7deg) scale(1.04); margin-top: -0.25em; }
+.scroll-marquee-inner { display: flex; width: max-content; will-change: transform; }
+.scroll-marquee-group { display: flex; align-items: center; flex: none; }
+.scroll-marquee-group span {
+  padding-inline: clamp(14px, 1.9vw, 26px);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.05rem, 5.7vw, 4.9rem);
+  line-height: 1.18;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+}
+.scroll-marquee-row:first-child .scroll-marquee-group span:nth-child(4n + 3) { color: var(--accent); }
+.scroll-marquee-group .icon {
+  width: clamp(18px, 2.5vw, 32px);
+  height: clamp(18px, 2.5vw, 32px);
+  color: var(--accent);
+}
+.scroll-marquee-row--outline .scroll-marquee-group span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--text);
+  opacity: 0.42;
+}
+.scroll-marquee-row--outline .scroll-marquee-group .icon { color: var(--violet); opacity: 0.8; }
+@supports not (-webkit-text-stroke: 1px #000) {
+  .scroll-marquee-row--outline .scroll-marquee-group span { color: var(--muted); }
+}
+

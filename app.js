@@ -2608,6 +2608,103 @@
   }
 
   /* ==========================================================================
+     SCROLL-REACTIVE MARQUEE
+     ========================================================================== */
+  let marqueeController = null;
+
+  function initScrollMarquee() {
+    const wrap = $('#scroll-marquee');
+    if (!wrap) return;
+    const rows = $$('.scroll-marquee-row', wrap).map((row, index) => {
+      const inner = $('.scroll-marquee-inner', row);
+      const group = $('.scroll-marquee-group', inner);
+      if (!inner || !group) return null;
+      // Two extra copies keep the loop seamless in both directions.
+      while (inner.children.length < 3) {
+        const clone = group.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        inner.appendChild(clone);
+      }
+      return {
+        inner,
+        group,
+        dir: Number(row.dataset.dir) === 1 ? 1 : -1,
+        speed: Number(row.dataset.speed) || 0.65,
+        width: 1,
+        offset: index * 160
+      };
+    }).filter(Boolean);
+    if (!rows.length) return;
+
+    const measure = () => {
+      rows.forEach((row) => {
+        row.width = Math.max(1, row.group.getBoundingClientRect().width || row.width);
+      });
+    };
+    measure();
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+      document.fonts.ready.then(measure).catch(() => {});
+    }
+    window.addEventListener('resize', measure);
+
+    let visible = false;
+    let rafId = 0;
+    let last = 0;
+    let boost = 0;
+
+    const apply = () => {
+      const skew = clamp(boost * -0.085, -2.4, 2.4).toFixed(2);
+      rows.forEach((row) => {
+        const x = ((row.offset % row.width) + row.width) % row.width;
+        row.inner.style.transform = `translate3d(${(-x).toFixed(2)}px, 0, 0) skewX(${skew}deg)`;
+      });
+    };
+
+    const frame = (now) => {
+      rafId = 0;
+      if (!visible || prefersReduced() || document.hidden) return;
+      const dt = Math.min(50, Math.max(8, now - last)) / 16.667;
+      last = now;
+      const target = clamp(scrollBus.velocity * 0.55, -34, 34);
+      boost += (target - boost) * 0.16;
+      scrollBus.velocity *= 0.72;
+      rows.forEach((row) => {
+        row.offset += (row.dir * row.speed + boost * 0.9) * dt;
+      });
+      apply();
+      rafId = window.requestAnimationFrame(frame);
+    };
+
+    const start = () => {
+      if (rafId || prefersReduced() || !visible) return;
+      last = performance.now();
+      rafId = window.requestAnimationFrame(frame);
+    };
+    const stop = () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    };
+
+    apply();
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          visible = entry.isIntersecting;
+          if (visible) start();
+          else stop();
+        });
+      }, { rootMargin: '12% 0px' });
+      observer.observe(wrap);
+    } else {
+      visible = true;
+      start();
+    }
+
+    marqueeController = { start, stop, measure };
+  }
+
+  /* ==========================================================================
      BOOT
      ========================================================================== */
   function init() {
@@ -2633,6 +2730,7 @@
     initPhotoTilt();
     initScrollFx();
     initProcess();
+    initScrollMarquee();
     initApproachCycle();
     initCanvas();
     initPreloader();
