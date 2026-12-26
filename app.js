@@ -576,6 +576,34 @@
   }
 
   /* ==========================================================================
+     MANIFESTO — RENDERING (word-by-word illumination)
+     ========================================================================== */
+  const manifestoState = { section: null, words: [] };
+
+  function renderManifesto() {
+    const container = $('#manifesto-text');
+    const section = $('#manifesto');
+    if (!container || !section) return;
+    manifestoState.section = section;
+    const raw = String(MANIFESTO.text || '').trim();
+    if (!raw) {
+      manifestoState.words = [];
+      return;
+    }
+    const words = [];
+    // Text between *asterisks* becomes the italic accent phrase.
+    raw.split('*').forEach((segment, index) => {
+      const accent = index % 2 === 1;
+      segment.split(/\s+/).filter(Boolean).forEach((word) => words.push({ word, accent }));
+    });
+    if (!words.length) return;
+    container.innerHTML = words.map((item) =>
+      `<span class="mw${item.accent ? ' mw--accent' : ''}">${escapeHTML(item.word)}</span>`
+    ).join(' ');
+    manifestoState.words = $$('.mw', container);
+  }
+
+  /* ==========================================================================
      GENERIC UI: TOASTS, THEME, DIALOG HELPERS
      ========================================================================== */
   function toast(message, type = 'success') {
@@ -2608,6 +2636,45 @@
   }
 
   /* ==========================================================================
+     MANIFESTO — SCROLL-LINKED WORD ILLUMINATION
+     ========================================================================== */
+  function updateManifestoOnScroll() {
+    const section = manifestoState.section;
+    const words = manifestoState.words;
+    if (!section || !words.length || !section.classList.contains('is-scrolly')) return;
+    const rect = section.getBoundingClientRect();
+    const vh = window.innerHeight || 1;
+    const range = Math.max(1, rect.height - vh);
+    const progress = clamp(-rect.top / range, 0, 1);
+    const total = words.length;
+    const spread = 3.4;
+    const pos = Math.min(1, progress / 0.86) * Math.max(0, total - 1 + spread);
+    for (let i = 0; i < total; i += 1) {
+      const value = clamp((pos - i) / spread, 0, 1);
+      words[i].style.setProperty('--w', value.toFixed(3));
+    }
+    section.classList.toggle('is-started', progress > 0.02);
+    section.classList.toggle('is-complete', progress > 0.9);
+  }
+
+  function setupManifesto() {
+    const section = manifestoState.section;
+    if (!section) return;
+    const words = manifestoState.words;
+    const enabled = !prefersReduced() && words.length > 0;
+    section.classList.toggle('is-scrolly', enabled);
+    section.classList.remove('is-started', 'is-complete');
+    if (!enabled) words.forEach((word) => word.style.setProperty('--w', '1'));
+    requestScrollTick();
+  }
+
+  function initManifesto() {
+    if (!manifestoState.section) return;
+    onScrollFrame(updateManifestoOnScroll);
+    setupManifesto();
+  }
+
+  /* ==========================================================================
      SCROLL-REACTIVE MARQUEE
      ========================================================================== */
   let marqueeController = null;
@@ -2717,6 +2784,7 @@
     renderSkills();
     renderJourney();
     renderProcess();
+    renderManifesto();
 
     initVault();
     initTheme();
@@ -2730,6 +2798,7 @@
     initPhotoTilt();
     initScrollFx();
     initProcess();
+    initManifesto();
     initScrollMarquee();
     initApproachCycle();
     initCanvas();
