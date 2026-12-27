@@ -2687,6 +2687,141 @@ html[data-theme="light"] .field-error { color: #b42318; }
 @keyframes toastOut { to { opacity: 0; transform: translateY(10px) scale(0.96); } }
 
 /* ==========================================================================
+   JOURNEY / TIMELINE
+   ========================================================================== */
+.journey-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.journey-aside { position: sticky; top: 104px; min-width: 0; }
+.orbit-card {
+  position: relative;
+  overflow: hidden;
+  padding: 30px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.orbit-card::before {
+  content: "";
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft), transparent 68%);
+  pointer-events: none;
+}
+.orbit-visual { position: relative; width: 226px; height: 226px; margin: 4px auto 26px; display: grid; place-items: center; }
+.ov-ring { position: absolute; border-radius: 50%; border: 1px solid var(--line-strong); }
+.ov-r1 { width: 120px; height: 120px; border-style: dashed; border-color: var(--accent-line); animation: spin 24s linear infinite; }
+.ov-r2 { width: 174px; height: 174px; }
+.ov-r3 { width: 226px; height: 226px; border-color: var(--line); }
+.ov-dot { position: absolute; border-radius: 50%; }
+.ov-d1 { width: 14px; height: 14px; top: 16px; left: 50%; margin-left: -7px; background: var(--lime); box-shadow: 0 0 20px rgba(201, 247, 91, 0.55); animation: floatY 4.5s ease-in-out infinite; }
+.ov-d2 { width: 10px; height: 10px; right: 13px; bottom: 68px; background: var(--violet); animation: floatY 5.5s ease-in-out -1.5s infinite; }
+.ov-d3 { width: 8px; height: 8px; left: 12px; top: 90px; background: var(--coral); animation: floatY 5s ease-in-out -2.5s infinite; }
+.ov-center {
+  position: relative; z-index: 1;
+  width: 102px; height: 102px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #d9ff82, #a6df3b 72%);
+  color: #0c1204;
+  box-shadow: 0 16px 36px rgba(120, 160, 30, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.ov-year { font-family: var(--font-display); font-weight: 800; font-size: 2.35rem; line-height: 1; letter-spacing: -0.06em; }
+.ov-label { margin-top: 4px; font-family: var(--font-mono); font-size: 0.54rem; letter-spacing: 0.1em; opacity: 0.74; }
+.orbit-card h3 {
+  position: relative;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+}
+.orbit-card h3 em { color: var(--accent); font-size: 1.1em; line-height: 0.85; }
+.orbit-card > p { position: relative; margin-bottom: 22px; color: var(--muted); font-size: 0.93rem; line-height: 1.7; }
+.on-desk { position: relative; padding-top: 18px; border-top: 1px solid var(--line); }
+.on-desk ul { display: flex; flex-direction: column; gap: 8px; margin-top: 11px; }
+.on-desk li { display: flex; align-items: center; gap: 9px; color: var(--text-soft); font-size: 0.86rem; }
+.on-desk li::before { content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--accent); }
+
+.timeline { position: relative; min-width: 0; padding-left: 54px; }
+.timeline-track {
+  position: absolute;
+  left: 16px; top: 10px; bottom: 10px;
+  width: 2px;
+  border-radius: 99px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+.timeline-progress {
+  display: block;
+  width: 100%; height: 100%;
+  background: linear-gradient(180deg, var(--lime), var(--violet) 58%, var(--coral));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.15s linear;
+}
+html[data-theme="light"] .timeline-progress { background: linear-gradient(180deg, #7ba600, #6d4df2 58%, #f07a52); }
+.timeline-item { position: relative; padding-bottom: 22px; }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot {
+  position: absolute;
+  left: -43px; top: 27px;
+  z-index: 2;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  border: 2px solid var(--line-strong);
+  transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.45s var(--ease-spring);
+}
+.timeline-item.is-passed .timeline-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+.timeline-item.is-current .timeline-dot { transform: scale(1.16); box-shadow: 0 0 0 6px var(--accent-soft), 0 0 20px var(--accent); }
+.timeline-card {
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: border-color 0.4s, transform 0.4s var(--ease), box-shadow 0.4s;
+}
+.timeline-item.is-passed .timeline-card { border-color: var(--line-strong); }
+.timeline-card:hover { transform: translateX(4px); box-shadow: var(--shadow-soft); }
+.timeline-item.is-current .timeline-card {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), var(--surface) 62%);
+  border-color: var(--accent-line);
+}
+.timeline-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.timeline-period { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.timeline-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.timeline-item.is-current .timeline-tag { background: var(--lime); color: var(--accent-ink); border-color: transparent; }
+.timeline-card h3 {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.timeline-card h3 .icon { width: 19px; height: 19px; color: var(--accent); flex: none; }
+.timeline-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.7; }
+
+/* ==========================================================================
    QUESTION / SURPRISE BUTTON
    ========================================================================== */
 .surprise-btn:hover .icon { transform: rotate(120deg); }
