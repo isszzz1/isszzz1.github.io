@@ -1621,6 +1621,137 @@
   }
 
   /* ==========================================================================
+     CONTACT FORM + COPY EMAIL
+     ========================================================================== */
+  function validateContactForm() {
+    const form = $('#contact-form');
+    if (!form) return null;
+    clearFormErrors(form);
+
+    const nameInput = $('#contact-name');
+    const emailInput = $('#contact-email');
+    const messageInput = $('#contact-message');
+    const invalid = [];
+    const fail = (input, errorSelector, message) => {
+      setFieldError(input, $(errorSelector), message);
+      invalid.push(input);
+    };
+
+    const name = nameInput ? nameInput.value.trim() : '';
+    if (!name) fail(nameInput, '#err-name', 'Please enter your name.');
+    else if (name.length < 2) fail(nameInput, '#err-name', 'Your name needs at least 2 characters.');
+
+    const email = emailInput ? emailInput.value.trim() : '';
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if (!email) fail(emailInput, '#err-email', 'Please enter your email address.');
+    else if (!emailPattern.test(email)) fail(emailInput, '#err-email', 'That email does not look right — try name@example.com.');
+
+    const message = messageInput ? messageInput.value.trim() : '';
+    if (!message) fail(messageInput, '#err-message', 'Please write a short message.');
+    else if (message.length < 10) fail(messageInput, '#err-message', 'Tell me a little more — at least 10 characters.');
+
+    if (invalid.length) {
+      invalid[0].focus();
+      return null;
+    }
+    return { name, email, message };
+  }
+
+  function handleContactSubmit(event) {
+    event.preventDefault();
+    const feedback = $('#contact-feedback');
+    const data = validateContactForm();
+    if (!data) {
+      if (feedback) {
+        feedback.hidden = true;
+        feedback.textContent = '';
+      }
+      return;
+    }
+
+    const email = String(PROFILE.email || '').trim();
+    const brand = PROFILE.brand || 'portfolio';
+    const subject = `Hello from ${data.name} — via ${brand}`;
+    const body = `${data.message}\n\n— ${data.name}\n${data.email}`;
+    const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    if (feedback) {
+      feedback.hidden = false;
+      feedback.textContent = `Thanks, ${data.name}! Your email app should open with the message ready to send. If nothing happens, email ${email} directly.`;
+    }
+
+    const link = document.createElement('a');
+    link.href = mailto;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    toast('Opening your email app with the message ready to send…');
+  }
+
+  function initContact() {
+    const form = $('#contact-form');
+    if (form) {
+      form.addEventListener('submit', handleContactSubmit);
+      form.addEventListener('input', clearEditedFieldError);
+    }
+    // Direct click handling keeps the form usable in sandboxed previews that
+    // block native form submission before the submit event can fire.
+    const contactSubmit = $('#contact-submit');
+    if (contactSubmit) {
+      contactSubmit.addEventListener('click', (event) => {
+        event.preventDefault();
+        handleContactSubmit(event);
+      });
+    }
+
+    $$('[data-copy-email]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const email = String(PROFILE.email || '').trim();
+        if (!email) return;
+        let copied = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(email);
+            copied = true;
+          }
+        } catch (error) {
+          copied = false;
+        }
+        if (!copied) {
+          try {
+            const helper = document.createElement('textarea');
+            helper.value = email;
+            helper.setAttribute('readonly', '');
+            helper.style.position = 'fixed';
+            helper.style.top = '-1000px';
+            helper.style.opacity = '0';
+            document.body.appendChild(helper);
+            helper.select();
+            copied = document.execCommand('copy');
+            helper.remove();
+          } catch (error) {
+            copied = false;
+          }
+        }
+        if (!copied) {
+          toast(`Could not copy automatically — the email is ${email}`, 'error');
+          return;
+        }
+        button.classList.add('is-copied');
+        button.setAttribute('aria-label', 'Email address copied');
+        button.setAttribute('title', 'Email address copied');
+        window.setTimeout(() => {
+          button.classList.remove('is-copied');
+          button.setAttribute('aria-label', 'Copy email address');
+          button.setAttribute('title', 'Copy email address');
+        }, 1900);
+        toast('Email address copied to your clipboard.');
+      });
+    });
+  }
+
+  /* ==========================================================================
      NUMBER COUNTERS
      ========================================================================== */
   const numberAnimations = new WeakMap();
@@ -2789,6 +2920,7 @@
     initVault();
     initTheme();
     initDialogs();
+    initContact();
     initMobileMenu();
     initReveals();
     initSkillAnimations();

@@ -621,6 +621,70 @@
       </div>
     </section>
 
+    <!-- ============================== CONTACT ============================== -->
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div class="contact-panel" data-reveal="scale">
+          <div class="contact-decor" aria-hidden="true">
+            <div class="contact-grid-lines"></div>
+            <span class="contact-glow contact-glow-1"></span>
+            <span class="contact-glow contact-glow-2"></span>
+            <svg class="contact-asterisk" viewBox="0 0 200 200"><path d="M100 10c5 51 39 85 90 90-51 5-85 39-90 90-5-51-39-85-90-90 51-5 85-39 90-90Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            <span class="contact-ring contact-ring-1"></span>
+            <span class="contact-ring contact-ring-2"></span>
+          </div>
+
+          <div class="contact-info">
+            <div class="kicker kicker--light"><span class="kicker-no">05</span><span class="kicker-line" aria-hidden="true"></span><span>Contact</span></div>
+            <h2 class="contact-title"><span data-bind="contactTitle">Have an idea?</span> <em data-bind="contactAccent">Let's build it.</em></h2>
+            <p class="contact-text" data-bind="contactText">I'm always up for a good conversation about code, project ideas, internships or which algorithm finally made things click for you. Drop me a line — I reply fast.</p>
+
+            <div class="contact-email-wrap">
+              <span class="mono-label light-label">Email me at</span>
+              <div class="contact-email-row">
+                <a href="mailto:hello@isz.dev" class="contact-email" data-bind-email>hello@isz.dev</a>
+                <button class="copy-btn magnetic" type="button" data-copy-email aria-label="Copy email address" title="Copy email address">
+                  <svg class="icon copy-icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                  <svg class="icon check-icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-socials" data-socials="contact"></div>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-head">
+              <span class="mono-label light-label">Send a message</span>
+              <span class="form-head-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="contact-name">Name</label>
+                <input id="contact-name" name="name" type="text" placeholder="Ada Lovelace" autocomplete="name" required minlength="2" aria-describedby="err-name">
+                <p class="field-error" id="err-name"></p>
+              </div>
+              <div class="field">
+                <label for="contact-email">Email</label>
+                <input id="contact-email" name="email" type="email" placeholder="ada@example.com" autocomplete="email" required aria-describedby="err-email">
+                <p class="field-error" id="err-email"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Tell me about your idea, question or opportunity…" required minlength="10" aria-describedby="err-message"></textarea>
+              <p class="field-error" id="err-message"></p>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block magnetic" type="submit" id="contact-submit">
+              <span>Send message</span>
+              <svg class="icon" aria-hidden="true"><use href="#icon-send"></use></svg>
+            </button>
+            <p class="form-note" data-bind="formNote">This opens your email app with the message ready to send.</p>
+            <p class="form-feedback" id="contact-feedback" role="status" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ============================== DIALOGS ============================== -->
