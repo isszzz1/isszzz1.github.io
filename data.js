@@ -21,7 +21,7 @@ window.PORTFOLIO_DATA = {
     // Social links - update with your own profile URLs.
     socials: [
       { label: "GitHub", icon: "github", url: "https://github.com/isszzz1" },
-      { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/" },
+      { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/iskandarzulkarnain1" },
       { label: "X / Twitter", icon: "x", url: "https://x.com/" }
     ],
     stats: [
