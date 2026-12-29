@@ -11,16 +11,16 @@ window.PORTFOLIO_DATA = {
     brand: "isz.dev",
     role: "First-Year Computer Science Student",
     availability: "Open to internships & collaborations",
-    email: "hello@isz.dev", // placeholder — replace with your real email
+    email: "zulkarnain07@graduate.utm.my",
     roles: [
       "First-year CS student.",
       "Builder of useful things.",
       "Curious about everything.",
       "Future software engineer."
     ],
-    // Replace these placeholder URLs with your real profiles (e.g. https://github.com/your-username).
+    // Social links - update with your own profile URLs.
     socials: [
-      { label: "GitHub", icon: "github", url: "https://github.com/" },
+      { label: "GitHub", icon: "github", url: "https://github.com/isszzz1" },
       { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/" },
       { label: "X / Twitter", icon: "x", url: "https://x.com/" }
     ],

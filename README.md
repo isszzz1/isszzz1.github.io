@@ -2,7 +2,7 @@
 
 A polished, responsive, animation-rich personal portfolio for **Muhammad Iskandar Zulkarnain** ("isz") — a first-year computer science student. It is built with plain HTML, CSS and JavaScript: no build step, no frameworks, no external requests. It ships with the original **dark-first lime** look (plus a light theme toggle) and includes a **Project Vault** where you can add, edit and delete your own projects right in the browser.
 
-> **Placeholder notice:** the demo projects, stats, timeline, `hello@isz.dev` email address and social links (currently the platform home pages) are sample content. The background card shows the built-in monogram portrait until you add a real photo. Swap these for your own details in `data.js` before publishing.
+> **Placeholder notice:** the demo projects, stats, timeline, and the LinkedIn / X links (currently the platform home pages) are sample content. The background card shows the built-in monogram portrait until you add a real photo. Swap these for your own details in `data.js` before publishing.
 
 ---
 
@@ -108,6 +108,6 @@ README.md           This guide
 
 ## Notes
 
-- The contact form validates input and then opens the visitor's default mail client; it does not send email by itself. Swap `PROFILE.email` for your real address and update the social URLs (currently the platform home pages) before sharing.
+- The contact form validates input and then opens the visitor's default mail client; it does not send email by itself. The email is set to `zulkarnain07@graduate.utm.my`; update the LinkedIn and X URLs in `PROFILE.socials` (currently the platform home pages) when you're ready.
 - Analytics, comments, blog posts and a real backend are intentionally not included — this is a static site you can host anywhere for free.
 - Tested in current Chromium-based browsers; uses widely supported APIs (`<dialog>`, `IntersectionObserver`, CSS custom properties, `overflow: clip`).
