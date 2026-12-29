@@ -2903,6 +2903,35 @@
   }
 
   /* ==========================================================================
+     KEYBOARD SHORTCUTS
+     ========================================================================== */
+  function initShortcuts() {
+    const search = $('#project-search');
+    document.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target;
+      const typing = target instanceof Element && (target.matches('input, textarea, select') || target.isContentEditable);
+      const dialogOpen = Boolean($('dialog.modal[open]'));
+
+      if (event.key === '/' && !typing && !dialogOpen) {
+        event.preventDefault();
+        if (document.body.classList.contains('menu-open')) setMobileMenu(false);
+        if (search) {
+          if (document.activeElement !== search) {
+            search.scrollIntoView({ block: 'center', behavior: prefersReduced() ? 'auto' : 'smooth' });
+          }
+          search.focus({ preventScroll: true });
+          search.select();
+        }
+      } else if (event.key === 'Escape' && search && document.activeElement === search && search.value) {
+        search.value = '';
+        searchQuery = '';
+        renderProjects();
+      }
+    });
+  }
+
+  /* ==========================================================================
      BOOT
      ========================================================================== */
   function init() {
@@ -2934,6 +2963,7 @@
     initScrollMarquee();
     initApproachCycle();
     initCanvas();
+    initShortcuts();
     initPreloader();
     requestScrollTick();
 
