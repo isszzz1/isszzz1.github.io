@@ -1,8 +1,8 @@
-# isz.dev — Muhammad Iskandar Zulkarnain's Portfolio
+# isz.dev — Professional Development Portfolio
 
-A polished, responsive, animation-rich personal portfolio for **Muhammad Iskandar Zulkarnain** ("isz") — a first-year computer science student. It is built with plain HTML, CSS and JavaScript: no build step, no frameworks, no external requests. It ships with the original **dark-first lime** look (plus a light theme toggle) and includes a **Project Vault** where you can add, edit and delete your own projects right in the browser.
+A polished, responsive, animation-rich **Professional Development Portfolio** for **Muhammad Iskandar Zulkarnain** ("isz") — a first-year Bachelor of Computer Science (Computer Networks and Security) with Honours student at Universiti Teknologi Malaysia. It is built for **SECP1513 Technology and Information System** with plain HTML, CSS and JavaScript: no build step, no frameworks, no external requests. It ships with the original **dark-first lime** look (plus a light theme toggle) and includes a **Project Vault** where you can add, edit and delete your own projects right in the browser.
 
-> **Placeholder notice:** the demo projects, stats and timeline are sample content. The background card shows the built-in monogram portrait until you add a real photo. Swap these for your own details in `data.js` before publishing.
+> **Editable sample content:** the first built-in project is this live portfolio itself; the other four built-in projects (CampusNet Blueprint, SubnetLab, PhishGuard and CipherShelf), the skill percentages, the practice-hours and topic stats, the timeline milestones and the "Beyond the classroom" interests are illustrative sample content to replace with your real coursework and reflections. The background card shows the built-in monogram portrait until you add a real photo. Update these in `data.js` before submitting or publishing.
 
 ---
 
@@ -27,17 +27,17 @@ Almost all content lives in **`data.js`** inside `window.PORTFOLIO_DATA`:
 
 | Section | What to edit |
 | --- | --- |
-| `profile` | Full name, `shortName` ("isz"), brand, role, availability, email, typing `roles`, social links, hero stats (`value`, `pad`, `suffix`, `label`). The `projects` stat updates automatically. |
+| `profile` | Full name, `shortName` ("isz"), brand, `portfolioTitle` ("Professional Development Portfolio" — used in the browser tab title), role, availability, email, typing `roles`, social links, hero stats (`value`, `pad`, `suffix`, `label`). The `projects` stat updates automatically. |
 | `hero` | Headline lines, accent word, intro lead, and the syntax-highlighted code card lines. |
-| `about` | Lead paragraph, body, quote, `background` card (kicker, title, accent, lead, body, photo, `photoAlt`, `photoCaption`, facts), proof facts, “Currently” card, focus list, Build/Break/Learn/Repeat steps, off-the-clock interests. |
-| `skills` | Core skill bars (`level` is 0–100), toolbox groups, coursework chips, “Learning now” items (`level` is 0–100). |
+| `about` | Lead paragraph, body, quote, `background` card (kicker, title, accent, lead, body, photo, `photoAlt`, `photoCaption`, facts), proof facts, "Currently" card, focus list, Explore/Design/Build/Reflect steps, "Beyond the classroom" interests. |
+| `skills` | Core skill bars (`level` is 0–100), toolbox groups, coursework chips, "Learning now" items (`level` is 0–100). |
 | `projects` | The built-in showcase projects. Each needs `id`, `title`, `category`, `year`, `cover`, `featured`, `tagline`, `short`, `overview`, `problem`, `built`, `learned`, `tags`, `github`, `demo`. |
-| `process` | The “How I build” section: kicker, title, accent word, intro, scroll hint, and the five steps (`no`, `title`, `kicker`, `tone`, `visual`, `text`, `tag`). Built-in visuals: `wonder`, `sketch`, `build`, `break`, `ship`. |
-| `manifesto` | Eyebrow label, scroll hint, the manifesto text (wrap words in `*asterisks*` for the italic accent phrase) and the signoff (full name + `@isz`). |
-| `journey` | Orbit card text, “On the desk” list and timeline milestones (`current: true` highlights the active one). |
-| `contact` | Eyebrow, title, accent phrase, paragraph, form note. The email address itself comes from `profile.email`. |
+| `process` | The "My development cycle" section: kicker, title, accent word, intro, scroll hint, and the five steps (`no`, `title`, `kicker`, `tone`, `visual`, `text`, `tag`). Built-in visuals: `wonder`, `sketch`, `build`, `break`, `ship`. |
+| `manifesto` | Eyebrow label ("Professional statement"), scroll hint, the statement text (wrap words in `*asterisks*` for the italic accent phrase) and the signoff (full name + `@isz`). |
+| `journey` | Orbit card text, "On the desk" list and timeline milestones (`current: true` highlights the active one). |
+| `contact` | Title, accent phrase, paragraph, form note. The email address itself comes from `profile.email`. |
 
-Built-in cover art options for `projects[].cover`: `planner`, `orbit`, `algo`, `library`, `campus`. Categories are `Web`, `Python`, `Java`, `C / C++` and `Other`. Set `github` or `demo` to a full `https://` URL to show its button; leave `""` to hide it.
+Built-in cover art options for `projects[].cover`: `planner`, `orbit`, `algo`, `library`, `campus` (the cover art labels are themed for the portfolio, phishing awareness, subnetting practice, secure notes and campus networking respectively). Custom project categories are `Web`, `Networking`, `Security`, `Systems` and `Other`. Set `github` or `demo` to a full `https://` URL to show its button; leave `""` to hide it.
 
 ### Adding your photo
 
@@ -71,13 +71,13 @@ The background card (`#background`) uses the built-in dark/lime monogram poster 
 ## What's included
 
 - **Dark-first lime theme** with a working light theme toggle. The choice is saved as `portfolio.theme` and applied before first paint; the browser `theme-color` meta follows the active theme.
-- **Background section** with a tilting portrait card, floating code/year/spark stickers, full name intro, quick facts and an “ID · ISZ-01” badge.
-- Animated preloader, scroll progress bar, custom cursor (fine pointers), magnetic buttons, spotlight cards, 3D-tilt hero code window, typed role switcher, animated particle-network canvas, and auto-rotating “approach” steps.
-- Scroll-reveal sections, animated counters and skill bars, marquee ticker, orbiting “year one” card and a scroll-linked journey timeline.
+- **Background section** with a tilting portrait card, floating code/year/spark stickers, full name intro, quick facts and an "ID · ISZ-01" badge.
+- Animated preloader, scroll progress bar, custom cursor (fine pointers), magnetic buttons, spotlight cards, 3D-tilt hero code window, typed role switcher, animated particle-network canvas, and auto-rotating "approach" steps.
+- Scroll-reveal sections, animated counters and skill bars, marquee ticker, orbiting "first year" card and a scroll-linked journey timeline.
 - **Fixed chapter rail** (wide screens, 1360px+) with live scroll percentage and jump-to-section dots.
-- **“How I build” process section**: a pinned horizontal track driven by vertical scroll on desktop (1024px+ wide, 640px+ tall), with progress bar, step HUD, clickable step dots and active-card highlighting. On tablets and phones it becomes a native swipe track with snap scrolling.
+- **"My development cycle" process section**: a pinned horizontal track driven by vertical scroll on desktop (1024px+ wide, 640px+ tall), with progress bar, step HUD, clickable step dots and active-card highlighting. On tablets and phones it becomes a native swipe track with snap scrolling.
 - **Scroll-reactive marquee** whose rows drift at different speeds and directions as you scroll.
-- **Scroll-linked manifesto** where words illuminate one by one as you scroll through the pinned panel, ending with the full-name signoff.
+- **Scroll-linked professional statement** where words illuminate one by one as you scroll through the pinned panel, ending with the full-name signoff.
 - Project Vault with live search (matches titles, descriptions, overviews, categories and tags), category filter pills with counts, friendly empty state, detail modals, and validated add/edit/delete flows.
 - Fully responsive layouts for desktop, tablet and phone, plus a mobile slide-down menu.
 - Accessible details: skip link, semantic headings, native `<dialog>` modals with focus handling, labelled icon buttons, inline form errors with `aria-invalid`, visible focus styles, and full `prefers-reduced-motion` support (pinned/scroll-jacked sections fall back to static layouts, the rail is hidden, and all content shows immediately).
@@ -109,5 +109,6 @@ README.md           This guide
 ## Notes
 
 - The contact form validates input and then opens the visitor's default mail client; it does not send email by itself. The email is set to `zulkarnain07@graduate.utm.my`, and the GitHub and LinkedIn links point to your profiles.
+- Content is framed around the Bachelor of Computer Science (Computer Networks and Security) with Honours and SECP1513 Technology and Information System; review every claim, skill level and project description so it accurately reflects your own work.
 - Analytics, comments, blog posts and a real backend are intentionally not included — this is a static site you can host anywhere for free.
 - Tested in current Chromium-based browsers; uses widely supported APIs (`<dialog>`, `IntersectionObserver`, CSS custom properties, `overflow: clip`).

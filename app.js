@@ -32,7 +32,7 @@
   };
   const PROJECT_THEMES = ['lime', 'violet', 'coral', 'sky', 'amber', 'rose'];
   const BUILT_IN_COVERS = ['planner', 'orbit', 'algo', 'library', 'campus'];
-  const CATEGORY_ORDER = ['Web', 'Python', 'Java', 'C / C++', 'Other'];
+  const CATEGORY_ORDER = ['Web', 'Networking', 'Security', 'Systems', 'Other'];
   const CURRENT_YEAR = new Date().getFullYear();
 
   const storage = {
@@ -187,7 +187,7 @@
     });
 
     const displayName = PROFILE.shortName ? `${PROFILE.name} (${PROFILE.shortName})` : PROFILE.name;
-    const titleParts = [displayName, PROFILE.role ? `${PROFILE.role} & Builder` : null].filter(Boolean);
+    const titleParts = [displayName, PROFILE.portfolioTitle || PROFILE.role || null].filter(Boolean);
     if (titleParts.length) {
       const nextTitle = titleParts.join(' - ');
       document.title = nextTitle;
@@ -538,7 +538,7 @@
     return `<article class="process-card process-card--cta" data-tone="lime">
         <span class="process-card-no" aria-hidden="true">✦</span>
         <div class="process-card-top">
-          <span class="process-card-kicker">Your turn</span>
+          <span class="process-card-kicker">Let's connect</span>
           <span class="process-card-dot" aria-hidden="true"></span>
         </div>
         <div class="process-cta-art" aria-hidden="true">
@@ -547,9 +547,9 @@
           <span class="process-cta-ring r3"></span>
           ${icon('spark')}
         </div>
-        <h3 class="process-card-title">Got an idea?</h3>
-        <p class="process-card-text">I'm always up for a challenge that teaches me something new. Bring the spark — let's see what we can ship.</p>
-        <a href="#contact" class="btn btn-primary btn-sm process-cta-btn"><span>Start a project</span>${icon('arrow-up-right')}</a>
+        <h3 class="process-card-title">Open to feedback</h3>
+        <p class="process-card-text">I'm always up for a conversation about networks, security or this portfolio — feedback, peer learning and student collaborations are welcome.</p>
+        <a href="#contact" class="btn btn-primary btn-sm process-cta-btn"><span>Get in touch</span>${icon('arrow-up-right')}</a>
       </article>`;
   }
 
@@ -879,15 +879,15 @@
   function coverArtPlanner() {
     return `<div class="cover-art art-planner">
       <div class="mini-window">
-        <div class="mini-bar"><span class="mini-dots"><i></i><i></i><i></i></span><span class="mini-title">studyflow / today</span></div>
+        <div class="mini-bar"><span class="mini-dots"><i></i><i></i><i></i></span><span class="mini-title">portfolio / secp1513</span></div>
         <div class="mini-body">
-          <div class="mini-heading"><span>Today's plan</span><span class="mini-pill">3 of 4 done</span></div>
-          <div class="mini-task done"><span class="mini-check">✓</span><span>Review pointers</span><em>25m</em></div>
-          <div class="mini-task done"><span class="mini-check">✓</span><span>DSA problem set 4</span><em>40m</em></div>
-          <div class="mini-task active"><span class="mini-check"></span><span>Discrete maths revision</span><em>now</em></div>
+          <div class="mini-heading"><span>Portfolio build</span><span class="mini-pill">live</span></div>
+          <div class="mini-task done"><span class="mini-check">✓</span><span>Research SECP1513 topics</span><em>2h</em></div>
+          <div class="mini-task done"><span class="mini-check">✓</span><span>Build Project Vault</span><em>3h</em></div>
+          <div class="mini-task active"><span class="mini-check"></span><span>Keep adding projects</span><em>now</em></div>
         </div>
       </div>
-      <div class="mini-ring" aria-hidden="true"><span>78%</span></div>
+      <div class="mini-ring" aria-hidden="true"><span>92%</span></div>
     </div>`;
   }
 
@@ -895,13 +895,13 @@
     return `<div class="cover-art art-orbit">
       <div class="orbit-wrap" aria-hidden="true">
         <span class="o-ring o-r1"></span><span class="o-ring o-r2"></span><span class="o-ring o-r3"></span>
-        <div class="o-core"><small>SPENT</small><strong>$420</strong></div>
-        <span class="o-planet o-p1">$</span><span class="o-planet o-p2">%</span><span class="o-planet o-p3">€</span>
+        <div class="o-core"><small>Red flags</small><strong>4</strong></div>
+        <span class="o-planet o-p1">!</span><span class="o-planet o-p2">?</span><span class="o-planet o-p3">@</span>
       </div>
       <div class="orbit-stats" aria-hidden="true">
-        <div class="orbit-stat"><small>Food</small><i style="--w:84%"></i></div>
-        <div class="orbit-stat"><small>Transport</small><i style="--w:56%"></i></div>
-        <div class="orbit-stat"><small>Books</small><i style="--w:38%"></i></div>
+        <div class="orbit-stat"><small>Sender</small><i style="--w:84%"></i></div>
+        <div class="orbit-stat"><small>Link</small><i style="--w:56%"></i></div>
+        <div class="orbit-stat"><small>Urgency</small><i style="--w:38%"></i></div>
       </div>
     </div>`;
   }
@@ -916,9 +916,9 @@
     }).join('');
     return `<div class="cover-art art-algo">
       <div class="algo-window">
-        <div class="algo-head"><span><i class="algo-dot"></i>sort-lab</span><code>merge sort</code></div>
+        <div class="algo-head"><span><i class="algo-dot"></i>subnet-lab</span><code>IPv4 /26</code></div>
         <div class="algo-bars" aria-hidden="true">${bars}</div>
-        <div class="algo-foot" aria-hidden="true"><span><b></b>compare</span><span><b></b>sorted</span><span class="algo-count">18 swaps</span></div>
+        <div class="algo-foot" aria-hidden="true"><span><b></b>network</span><span><b></b>host</span><span class="algo-count">62 usable hosts</span></div>
       </div>
     </div>`;
   }
@@ -928,13 +928,13 @@
       <div class="book-stack" aria-hidden="true">
         <span class="book b1"></span><span class="book b2"></span><span class="book b3"></span>
         <span class="book b4"></span><span class="book b5"></span>
-        <span class="book-label">12 titles · 3 out</span>
+        <span class="book-label">notes · locked</span>
       </div>
       <div class="art-terminal" aria-hidden="true">
-        <span class="term-line"><b>&gt;</b>shelf list</span>
-        <span class="term-line dim">Clean Code · on loan</span>
-        <span class="term-line dim">Dune · shelf A3</span>
-        <span class="term-line ok">✓ 3 loans active</span>
+        <span class="term-line"><b>&gt;</b>vault list</span>
+        <span class="term-line dim">note-01 · locked</span>
+        <span class="term-line dim">note-02 · hashed</span>
+        <span class="term-line ok">✓ 3 notes locked</span>
       </div>
     </div>`;
   }
@@ -953,10 +953,10 @@
         <circle class="map-node" cx="46" cy="134" r="5"/>
         <circle class="map-node-end" cx="274" cy="38" r="6"/>
         <circle class="map-pulse" cx="274" cy="38" r="7"/>
-        <text class="map-label" x="18" y="160">Student union</text>
-        <text class="map-label" x="238" y="68">Hall C</text>
+        <text class="map-label" x="18" y="160">Core router</text>
+        <text class="map-label" x="230" y="68">Student VLAN</text>
       </svg>
-      <span class="campus-chip"><b></b>6 min · 420 m</span>
+      <span class="campus-chip"><b></b>3 VLANs · 4 subnets</span>
     </div>`;
   }
 
@@ -1204,7 +1204,7 @@
         <div class="pm-meta">
           <span>${escapeHTML(project.category)}</span><span class="dot"></span>
           <span>${escapeHTML(project.year)}</span><span class="dot"></span>
-          <span>${project.custom ? 'Added by you' : 'First-year project'}</span>
+          <span>${project.custom ? 'Added by you' : (project.featured ? 'SECP1513 portfolio' : 'Learning project')}</span>
           ${project.custom ? '<span class="owned">In your vault</span>' : ''}
         </div>
         <h2 class="pm-title" id="project-modal-title">${title}</h2>

@@ -1,7 +1,9 @@
 /* ==========================================================================
-   PORTFOLIO CONTENT — edit this file to make the site yours.
+   PROFESSIONAL DEVELOPMENT PORTFOLIO CONTENT
    Owner: Muhammad Iskandar Zulkarnain ("isz").
-   Demo projects, stats, timeline and links are editable sample content.
+   Programme: Bachelor of Computer Science (Computer Networks and Security) with Honours.
+   Subject: SECP1513 Technology and Information System.
+   Demo projects, stats and timeline are editable sample content.
    ========================================================================== */
 
 window.PORTFOLIO_DATA = {
@@ -9,95 +11,96 @@ window.PORTFOLIO_DATA = {
     name: "Muhammad Iskandar Zulkarnain",
     shortName: "isz",
     brand: "isz.dev",
-    role: "First-Year Computer Science Student",
-    availability: "Open to internships & collaborations",
+    portfolioTitle: "Professional Development Portfolio",
+    role: "Computer Networks & Security Student",
+    availability: "Professional Development Portfolio · SECP1513",
     email: "zulkarnain07@graduate.utm.my",
     roles: [
-      "First-year CS student.",
-      "Builder of useful things.",
-      "Curious about everything.",
-      "Future software engineer."
+      "Professional Development Portfolio",
+      "BCS · Computer Networks & Security",
+      "SECP1513 e-Portfolio",
+      "Networks, security & systems."
     ],
-    // Social links - update with your own profile URLs.
+    // Social links — update with your own profile URLs.
     socials: [
       { label: "GitHub", icon: "github", url: "https://github.com/isszzz1" },
       { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/iskandarzulkarnain1" }
     ],
     stats: [
       { key: "projects", value: 5, pad: 2, suffix: "", label: "Projects built" },
-      { value: 5, pad: 2, suffix: "", label: "Languages explored" },
-      { value: 250, pad: 0, suffix: "+", label: "Hours of coding" },
-      { value: 2, pad: 2, suffix: "", label: "Hackathons joined" }
+      { value: 5, pad: 2, suffix: "", label: "Core skills" },
+      { value: 250, pad: 0, suffix: "+", label: "Hours of practice" },
+      { value: 13, pad: 2, suffix: "", label: "SECP1513 topics" }
     ]
   },
 
   hero: {
-    titleLine1: "First-year",
-    titleLine2: "student.",
-    titleLine3: "Full-time",
-    titleAccent: "builder.",
-    lead: "Hi, I'm {shortName} — a computer science freshman who learns best by building. Welcome to my corner of the internet, where I keep the projects, experiments and lessons from year one.",
+    titleLine1: "Computer",
+    titleLine2: "networks &",
+    titleLine3: "security",
+    titleAccent: "student.",
+    lead: "Hi, I'm {shortName} — a first-year Computer Networks and Security student. This is my professional development portfolio for SECP1513 Technology and Information System, documenting my growth, skills and projects.",
     code: [
       { html: '<span class="tok-kw">const</span> <span class="tok-var">isz</span> <span class="tok-punc">=</span> <span class="tok-punc">{</span>' },
       { html: '  <span class="tok-prop">year</span><span class="tok-punc">:</span> <span class="tok-str">"first"</span><span class="tok-punc">,</span>' },
-      { html: '  <span class="tok-prop">major</span><span class="tok-punc">:</span> <span class="tok-str">"Computer Science"</span><span class="tok-punc">,</span>' },
-      { html: '  <span class="tok-prop">loves</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"clean UI"</span><span class="tok-punc">,</span> <span class="tok-str">"algorithms"</span><span class="tok-punc">,</span> <span class="tok-str">"hackathons"</span><span class="tok-punc">],</span>' },
-      { html: '  <span class="tok-prop">learning</span><span class="tok-punc">:</span> <span class="tok-punc">()</span> <span class="tok-kw">=&gt;</span> <span class="tok-str">"something new every day"</span><span class="tok-punc">,</span>' },
+      { html: '  <span class="tok-prop">course</span><span class="tok-punc">:</span> <span class="tok-str">"Computer Networks &amp; Security"</span><span class="tok-punc">,</span>' },
+      { html: '  <span class="tok-prop">subject</span><span class="tok-punc">:</span> <span class="tok-str">"SECP1513"</span><span class="tok-punc">,</span>' },
+      { html: '  <span class="tok-prop">focus</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str">"networking"</span><span class="tok-punc">,</span> <span class="tok-str">"security"</span><span class="tok-punc">,</span> <span class="tok-str">"systems"</span><span class="tok-punc">],</span>' },
+      { html: '  <span class="tok-prop">learning</span><span class="tok-punc">:</span> <span class="tok-punc">()</span> <span class="tok-kw">=&gt;</span> <span class="tok-str">"one layer at a time"</span><span class="tok-punc">,</span>' },
       { html: '  <span class="tok-prop">build</span><span class="tok-punc">:</span> <span class="tok-punc">(</span><span class="tok-var">idea</span><span class="tok-punc">)</span> <span class="tok-kw">=&gt;</span> <span class="tok-var">idea</span> <span class="tok-punc">+</span> <span class="tok-str">" ✦ shipped"</span><span class="tok-punc">,</span>' },
       { html: '<span class="tok-punc">};</span>' },
-      { html: '' },
-      { html: '<span class="tok-fn">isz</span><span class="tok-punc">.</span><span class="tok-fn">build</span><span class="tok-punc">(</span><span class="tok-str">"StudyFlow"</span><span class="tok-punc">);</span>' },
-      { html: '<span class="tok-comment">// → "StudyFlow ✦ shipped"</span>' }
+      { html: '<span class="tok-fn">isz</span><span class="tok-punc">.</span><span class="tok-fn">build</span><span class="tok-punc">(</span><span class="tok-str">"SECP1513 portfolio"</span><span class="tok-punc">);</span>' },
+      { html: '<span class="tok-comment">// → "SECP1513 portfolio ✦ shipped"</span>' }
     ]
   },
 
   about: {
-    lead: "I'm isz — a first-year computer science student who would rather learn by building than wait until I feel ready.",
-    body: "I'm learning the fundamentals properly while shipping things on the side. Whether it's a study planner, a sorting visualiser or a console app, I care about writing code that is clear, useful and a little bit delightful.",
-    quote: "I learn best when the thing I'm making is real — with real users, real bugs and real lessons.",
+    lead: "I'm isz — a first-year student in the Bachelor of Computer Science (Computer Networks and Security) with Honours programme, learning how technology and information systems shape the world around us.",
+    body: "Through SECP1513 Technology and Information System, I'm exploring how hardware, software, networks, data and people work together. This portfolio is where I bring that learning together — documenting my skills, coursework and projects as I grow toward a career in networking and cybersecurity.",
+    quote: "Professional growth starts with curiosity — and gets stronger every time I turn what I learn into something real.",
     background: {
-      kicker: "A little background",
+      kicker: "Professional profile",
       title: "Curious by default.",
-      accent: "Building by habit.",
-      lead: "I'm Muhammad Iskandar Zulkarnain — most people call me isz. My path into tech started with one simple question: “how does this actually work?”",
-      body: "That curiosity turned into late-night tutorials, small prototypes and a growing list of projects I'm proud to keep here. I'm still at the very beginning of the story — sharpening my fundamentals in Python, Java, C and the web, one build at a time, and always up for a challenge that teaches me something new.",
+      accent: "Learning with purpose.",
+      lead: "I'm Muhammad Iskandar Zulkarnain — most people call me isz. I'm a first-year Bachelor of Computer Science (Computer Networks and Security) with Honours student at Universiti Teknologi Malaysia.",
+      body: "This professional development portfolio is my learning space for SECP1513 Technology and Information System. It records my progress across hardware, software, networks, security, cloud computing and data — and shows how each topic connects to the kind of technology professional I want to become.",
       // PROFILE PHOTO: save your picture as assets/images/isz-portrait.jpg, then change
       // photo to "assets/images/isz-portrait.jpg" below. Leave "" to show the built-in monogram.
       photo: "",
       photoAlt: "Portrait of Muhammad Iskandar Zulkarnain (isz)",
       photoCaption: "Hello, I'm isz.",
       facts: [
-        { label: "Currently", value: "B.Sc. Computer Science · Year 1" },
-        { label: "Focus", value: "Web, Python & DSA" },
+        { label: "Currently", value: "BCS (Computer Networks & Security) · Year 1" },
+        { label: "Focus", value: "Networking, security & systems" },
         { label: "Fuel", value: "Curiosity & coffee" }
       ]
     },
     proof: [
-      { label: "Currently", value: "B.Sc. Computer Science · Year 1" },
-      { label: "Graduating class", value: "2030" },
-      { label: "Currently exploring", value: "DSA, full-stack & open source" }
+      { label: "Programme", value: "Bachelor of Computer Science (Computer Networks and Security) with Honours" },
+      { label: "Current subject", value: "SECP1513 Technology and Information System" },
+      { label: "Focus", value: "Networking, cybersecurity & cloud fundamentals" }
     ],
     now: {
       label: "Currently",
-      title: "First-year CS student",
-      text: "Building strong fundamentals in Python, Java, C and the web — one project at a time.",
-      badge: "Learning in public"
+      title: "BCS (Hons) student",
+      text: "Building a strong foundation through SECP1513 — from PC hardware and productivity tools to networks, security and cloud basics.",
+      badge: "SECP1513 · In progress"
     },
     focus: [
-      { no: "01", title: "Web development", note: "interfaces that feel alive" },
-      { no: "02", title: "Data structures & algorithms", note: "thinking in trade-offs" },
-      { no: "03", title: "Object-oriented programming", note: "designing clean systems" },
-      { no: "04", title: "Databases & SQL", note: "making data make sense" }
+      { no: "01", title: "Network fundamentals", note: "OSI, TCP/IP, addressing & routing" },
+      { no: "02", title: "Cybersecurity basics", note: "privacy, ethics & safer systems" },
+      { no: "03", title: "Systems & cloud", note: "hardware, software & virtual labs" },
+      { no: "04", title: "Data & databases", note: "organising information for insight" }
     ],
     approach: [
-      { step: "Build", detail: "Start before you feel ready." },
-      { step: "Break", detail: "Find the edges. Learn from the bugs." },
-      { step: "Learn", detail: "Fill the gap the project exposed." },
-      { step: "Repeat", detail: "Ship a better version." }
+      { step: "Explore", detail: "Start with curiosity and questions." },
+      { step: "Design", detail: "Plan the structure before building." },
+      { step: "Build", detail: "Turn the idea into something real." },
+      { step: "Reflect", detail: "Review, improve and document." }
     ],
     beyond: {
-      title: "Beyond the keyboard",
-      text: "When I'm not in a lecture or debugging something, you'll probably find me sketching interface ideas, playing chess or explaining recursion to whoever is nearby.",
+      title: "Beyond the classroom",
+      text: "When I'm not in a lecture or working on a lab, you'll find me reading about emerging tech, sketching interface ideas, playing chess or exploring open-source tools.",
       interests: [
         { icon: "crown", label: "Chess" },
         { icon: "pen", label: "UI sketching" },
@@ -108,157 +111,161 @@ window.PORTFOLIO_DATA = {
   },
 
   skills: {
-    intro: "A snapshot of what I'm comfortable with today — and what I'm actively levelling up next.",
+    intro: "A snapshot of the technical and professional skills I'm developing through my degree and SECP1513 — and what I'm actively learning next.",
     core: [
-      { name: "Python", level: 80, note: "Confident" },
-      { name: "JavaScript", level: 74, note: "Comfortable" },
-      { name: "Java", level: 66, note: "Comfortable" },
-      { name: "C", level: 60, note: "Getting stronger" },
-      { name: "SQL", level: 52, note: "Learning" }
+      { name: "Python", level: 78, note: "Confident" },
+      { name: "Networking fundamentals", level: 72, note: "Building" },
+      { name: "Linux & command line", level: 64, note: "Developing" },
+      { name: "SQL & databases", level: 58, note: "Learning" },
+      { name: "Cybersecurity basics", level: 60, note: "Developing" }
     ],
     toolbox: [
-      { title: "Languages & data", items: ["Python", "Java", "C", "JavaScript", "SQL"] },
-      { title: "Web", items: ["HTML5", "CSS3", "Tailwind CSS", "React basics"] },
-      { title: "Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ IDEA", "Linux basics", "Figma"] },
-      { title: "Foundations", items: ["OOP", "Data structures", "Algorithms", "Debugging", "Responsive design", "REST APIs"] }
+      { title: "Programming & data", items: ["Python", "Java", "C", "JavaScript", "SQL"] },
+      { title: "Networking & security", items: ["OSI & TCP/IP", "IPv4 subnetting", "Packet Tracer basics", "Wireshark basics", "Security awareness"] },
+      { title: "Systems & cloud", items: ["PC hardware & assembly", "Windows & Linux basics", "Virtual machines", "Cloud fundamentals", "Productivity suites"] },
+      { title: "Tools & practices", items: ["Git & GitHub", "VS Code", "IntelliJ IDEA", "Figma", "Systems analysis & design"] }
     ],
     coursework: [
-      "Programming Fundamentals",
-      "Object-Oriented Programming",
-      "Discrete Mathematics",
-      "Data Structures & Algorithms"
+      "SECP1513 Technology and Information System",
+      "Programming Technique I",
+      "Digital Logic",
+      "Discrete Structure"
     ],
     learningNow: [
-      { title: "Data structures & algorithms", status: "In progress", level: 68 },
-      { title: "Full-stack fundamentals", status: "Exploring", level: 45 },
-      { title: "Open-source collaboration", status: "First PR soon", level: 30 }
+      { title: "Networking fundamentals", status: "In progress", level: 70 },
+      { title: "Linux & security basics", status: "Building", level: 58 },
+      { title: "Cloud computing fundamentals", status: "Exploring", level: 45 }
     ]
   },
 
   projects: [
     {
-      id: "studyflow",
-      title: "StudyFlow",
+      id: "secp1513-portfolio",
+      title: "SECP1513 e-Portfolio",
       category: "Web",
       year: "2026",
       cover: "planner",
       featured: true,
-      tagline: "A calm study planner that turns a messy syllabus into daily wins.",
-      short: "A distraction-free study planner that breaks syllabi into bite-sized daily sessions and tracks progress.",
-      overview: "StudyFlow is a browser-based planner I built to fix my own revision chaos. You add topics, estimate how long each needs, and it lays out a realistic daily plan with a satisfying progress ring. Everything is saved locally, so it opens instantly and works offline.",
-      problem: "As a first-year student juggling four courses, I kept making long to-do lists and finishing none of them. I wanted a tool that made studying feel less overwhelming and more like a series of small, completable wins.",
+      tagline: "A professional development portfolio built from scratch for SECP1513.",
+      short: "A responsive, interactive e-portfolio documenting my learning, skills and projects for SECP1513 Technology and Information System.",
+      overview: "This portfolio is my main artefact for SECP1513 Technology and Information System. Built with semantic HTML, modern CSS and vanilla JavaScript, it brings together my academic background, developing skills, course projects and reflections in one polished, accessible space. The Project Vault lets me keep adding work as I grow.",
+      problem: "I wanted a professional space to present my development beyond a written report — something that could grow with me throughout my degree and make my learning visible to lecturers, peers and future employers.",
       built: [
-        "A weekly planner with drag-free, keyboard-friendly task controls",
-        "Automatic splitting of large topics into 25–45 minute sessions",
-        "A live progress ring and streak counter saved with localStorage",
-        "A responsive, distraction-free interface built without any framework"
+        "A fully responsive layout with dark and light themes",
+        "An interactive Project Vault with search, filters and add, edit and delete controls",
+        "Scroll-linked sections, subtle animations and reduced-motion support",
+        "A contact form that prepares an email with a pre-filled subject and body"
       ],
       learned: [
-        "How to structure a vanilla JavaScript app with clean state and rendering",
-        "Designing calm interfaces by removing options instead of adding them",
-        "Shipping a small MVP, then improving it from real feedback"
+        "How HTML, CSS and JavaScript work together to deliver an information system",
+        "Applying user-centred design, accessibility and responsive layout principles",
+        "Presenting my learning clearly as a professional development portfolio"
       ],
-      tags: ["JavaScript", "HTML", "CSS", "LocalStorage"],
-      github: "",
-      demo: ""
+      tags: ["HTML", "CSS", "JavaScript", "UI Design", "SECP1513"],
+      github: "https://github.com/isszzz1/isszzz1.github.io",
+      demo: "https://isszzz1.github.io/"
     },
     {
-      id: "expense-orbit",
-      title: "Expense Orbit",
-      category: "Python",
-      year: "2026",
-      cover: "orbit",
-      tagline: "A tiny finance tracker that shows where your money really orbits.",
-      short: "A Python command-line tool that logs expenses, sorts them into categories and prints monthly spending insights.",
-      overview: "Expense Orbit is a Python CLI that makes student budgeting painless. It reads and writes CSV files, categorises spending automatically from simple keyword rules, and prints a clean monthly summary with your biggest categories and week-by-week trend.",
-      problem: "I wanted to know where my monthly allowance was actually going without handing my data to another app. A spreadsheet felt clunky; a small script felt just right.",
-      built: [
-        "An add / list / summarise command set with friendly prompts",
-        "CSV storage so the data stays readable and portable",
-        "Keyword-based category detection for common student expenses",
-        "Monthly brief with totals, category split and simple ASCII bars"
-      ],
-      learned: [
-        "Working with files, dictionaries and dates in Python",
-        "Turning messy real-world input into clean, testable functions",
-        "Why clear prompts and error messages are part of the UX"
-      ],
-      tags: ["Python", "CSV", "CLI", "Data"],
-      github: "",
-      demo: ""
-    },
-    {
-      id: "sort-lab",
-      title: "Sort Lab",
-      category: "Web",
-      year: "2026",
-      cover: "algo",
-      tagline: "Sorting algorithms, made visible — one comparison at a time.",
-      short: "An interactive visualiser for classic sorting algorithms with adjustable speed, step-by-step playback and live stats.",
-      overview: "Sort Lab turns abstract algorithms into something you can watch and feel. Pick an array size, choose bubble, insertion, selection or merge sort, and see every comparison and swap animate in real time. A live counter shows why O(n²) starts to hurt while O(n log n) stays smooth.",
-      problem: "Sorting clicked for me only after I could see it happening. I built the tool I wished I'd had during my first algorithms lectures.",
-      built: [
-        "Animated visualisations for four classic sorting algorithms",
-        "Play, pause, shuffle and speed controls with adjustable array sizes",
-        "Live comparison and swap counters for each algorithm",
-        "Colour-coded bars that highlight the active partition and sorted region"
-      ],
-      learned: [
-        "Translating recursive algorithms into visible, step-by-step state",
-        "Using requestAnimationFrame for smooth, cancellable animations",
-        "Explaining complexity through experience, not just notation"
-      ],
-      tags: ["JavaScript", "Algorithms", "CSS", "UI"],
-      github: "",
-      demo: ""
-    },
-    {
-      id: "shelfwise",
-      title: "Shelfwise",
-      category: "Java",
-      year: "2026",
-      cover: "library",
-      tagline: "A library manager built to learn object-oriented thinking hands-on.",
-      short: "A Java library management system for books, members and loans — built with classes, collections and file I/O.",
-      overview: "Shelfwise is a console-based library manager written in Java. It models books, members and loans as separate classes, enforces simple borrowing rules, and saves everything to disk between runs. Building it was my first proper exercise in thinking in objects.",
-      problem: "Our campus society was tracking borrowed books in a shared spreadsheet. I used it as an excuse to practise Java and replace spreadsheet chaos with clear rules.",
-      built: [
-        "A class model for Book, Member, Loan and Library with clear responsibilities",
-        "Borrow, return and search flows with validation and helpful messages",
-        "File-based persistence so the library survives a restart",
-        "A summary view of overdue loans and popular titles"
-      ],
-      learned: [
-        "Designing classes around responsibilities instead of just data holders",
-        "Using ArrayList, HashMap and streams appropriately",
-        "Handling exceptions and invalid input gracefully"
-      ],
-      tags: ["Java", "OOP", "File I/O", "Collections"],
-      github: "",
-      demo: ""
-    },
-    {
-      id: "campus-compass",
-      title: "Campus Compass",
-      category: "C / C++",
+      id: "campusnet-blueprint",
+      title: "CampusNet Blueprint",
+      category: "Networking",
       year: "2026",
       cover: "campus",
-      tagline: "Finding the shortest path across campus — one BFS at a time.",
-      short: "A C++ console app that maps campus landmarks and walkways, then finds the shortest route between any two points.",
-      overview: "Campus Compass is my first graph project. I mapped my campus as a graph — landmarks are nodes, walkways are edges — and implemented breadth-first search to find the route with the fewest stops. It was also my first real brush with manual memory management and Makefiles.",
-      problem: "During my first week I walked in circles looking for the right lecture hall. Once I learned graphs, I knew exactly what to build with them.",
+      featured: false,
+      tagline: "Mapping a campus network from access points to core — one subnet at a time.",
+      short: "A network design blueprint for a mini campus, covering topology, VLANs, IPv4 subnetting, routing and basic security rules.",
+      overview: "CampusNet Blueprint is a networking design artefact created to support my Computer Networks and Security foundation. It models a small campus across three buildings, segments devices into VLANs, assigns an IPv4 subnet plan, and routes traffic between departments. The blueprint includes a topology diagram, device addressing table and basic access-control rules, with notes explaining each design choice.",
+      problem: "Campus networks are easy to use but surprisingly complex underneath. I wanted to practise turning a real-world requirement — separate staff, student and lab traffic — into a clear, documented network design.",
       built: [
-        "An adjacency-list graph loaded from a simple text map file",
-        "Breadth-first search that prints the shortest route step by step",
-        "Case-insensitive landmark search with typo-tolerant suggestions",
-        "A clean terminal UI with numbered turns and estimated walking time"
+        "A three-building topology with core, distribution and access layers",
+        "A VLAN and IPv4 subnet plan covering staff, students, labs and guest Wi-Fi",
+        "Routing between VLANs with basic ACLs to isolate sensitive lab devices",
+        "A structured addressing table and verification checklist"
       ],
       learned: [
-        "How BFS guarantees the shortest path in an unweighted graph",
-        "Managing pointers, references and memory in C++",
-        "Compiling and debugging across multiple source files"
+        "How subnetting and VLANs segment a network while keeping it manageable",
+        "Why redundancy planning matters at the core and distribution layers",
+        "Documenting a technical design clearly enough for someone else to build it"
       ],
-      tags: ["C++", "Graphs", "BFS", "CLI"],
+      tags: ["Networking", "VLAN", "Subnetting", "Packet Tracer", "TCP/IP"],
+      github: "",
+      demo: ""
+    },
+    {
+      id: "subnetlab",
+      title: "SubnetLab",
+      category: "Networking",
+      year: "2026",
+      cover: "algo",
+      featured: false,
+      tagline: "Subnetting made visual — from prefix length to usable hosts.",
+      short: "An interactive IPv4 subnetting trainer that visualises network ranges, binary masks and practice questions step by step.",
+      overview: "SubnetLab is a browser-based practice tool for IPv4 subnetting. Enter an address and prefix length, and it visualises the network address, broadcast address, usable host range and binary mask. A practice mode generates random subnetting questions with worked explanations, so I can prepare for networking labs without memorising shortcuts.",
+      problem: "Subnetting clicked for me only when I could see the bit boundaries. I wanted a tool that showed the maths and gave instant practice questions with explanations.",
+      built: [
+        "A subnet calculator that shows network, broadcast and usable host ranges",
+        "A binary view that highlights network bits versus host bits",
+        "A quiz mode with randomised IPv4 subnetting questions",
+        "Step-by-step worked solutions for each practice question"
+      ],
+      learned: [
+        "How CIDR notation maps to subnet masks and usable host counts",
+        "Designing interactive learning tools that explain rather than just answer",
+        "Turning networking rules into clear, testable JavaScript logic"
+      ],
+      tags: ["Networking", "IPv4", "Subnetting", "JavaScript", "Education"],
+      github: "",
+      demo: ""
+    },
+    {
+      id: "phishguard",
+      title: "PhishGuard",
+      category: "Security",
+      year: "2026",
+      cover: "orbit",
+      featured: false,
+      tagline: "A security awareness toolkit that helps students spot phishing before they click.",
+      short: "A web-based phishing awareness quiz and checklist with realistic email examples and plain-English explanations.",
+      overview: "PhishGuard is a cybersecurity awareness project aimed at first-year students. It presents realistic phishing email scenarios, asks the user to spot the red flags, and explains each clue — from mismatched sender domains to urgent language and suspicious links. A printable checklist summarises the four-step “pause, inspect, verify, report” habit.",
+      problem: "Most security breaches start with a convincing message, not a sophisticated hack. I wanted to make phishing awareness feel practical and less like a boring compliance slide.",
+      built: [
+        "A quiz of realistic phishing and legitimate message examples",
+        "Explanations that highlight sender, link, tone and attachment red flags",
+        "A simple scoring summary with a personal awareness checklist",
+        "A responsive, accessible interface with keyboard-friendly controls"
+      ],
+      learned: [
+        "How phishing attacks exploit trust, urgency and poor link inspection",
+        "Communicating security advice in clear, non-technical language",
+        "Designing a short learning flow around practice and immediate feedback"
+      ],
+      tags: ["Security", "Phishing", "Awareness", "JavaScript", "UI"],
+      github: "",
+      demo: ""
+    },
+    {
+      id: "ciphershelf",
+      title: "CipherShelf",
+      category: "Security",
+      year: "2026",
+      cover: "library",
+      featured: false,
+      tagline: "A Java CLI for locking down study notes — and learning security by building.",
+      short: "A Java console app that stores notes, demonstrates hashing and classical ciphers, and checks password strength.",
+      overview: "CipherShelf is a Java command-line application built to explore secure coding fundamentals. Users can create notes, protect them with a password-derived hash, and experiment with classical ciphers in a safe sandbox. The app demonstrates object-oriented design, file I/O, input validation and the difference between encoding, hashing and encryption.",
+      problem: "I wanted to understand what actually happens when an app stores a password or protects a note — without trusting a library I didn't understand.",
+      built: [
+        "A menu-driven CLI for creating, listing and locking notes",
+        "SHA-256 hashing for password verification and Caesar and ROT13 cipher demos",
+        "A password-strength checker with helpful, specific feedback",
+        "File-based storage so notes persist between sessions"
+      ],
+      learned: [
+        "Why hashing is one-way and why plain-text password storage is unsafe",
+        "The difference between encoding, hashing and encryption",
+        "Structuring a small Java project with clear classes and error handling"
+      ],
+      tags: ["Java", "Security", "Hashing", "OOP", "CLI"],
       github: "",
       demo: ""
     }
@@ -267,42 +274,42 @@ window.PORTFOLIO_DATA = {
   journey: {
     asideTitle: "First year,",
     asideAccent: "still unfolding.",
-    asideText: "Every project here started with not knowing how. I'm keeping this timeline honest — the wins, the bugs and everything in between.",
-    onDesk: ["DSA practice", "Improving StudyFlow", "Building in public"],
+    asideText: "Every project here started with a question and a lab. I'm keeping this timeline honest — the wins, the bugs and everything in between.",
+    onDesk: ["SECP1513 portfolio", "Subnetting practice", "Linux & security labs"],
     milestones: [
       {
         period: "Aug 2026",
         tag: "The beginning",
         title: "Hello, world.",
-        text: "Started my B.Sc. in Computer Science and wrote my first Python program. I remember being weirdly obsessed with making the computer print my name — and I haven't stopped asking “what if?” since.",
+        text: "Started my Bachelor of Computer Science (Computer Networks and Security) with Honours and wrote my first programs. Everything felt new — and that was the point.",
         icon: "spark"
       },
       {
         period: "Sep 2026",
-        tag: "First builds",
-        title: "From syntax to side projects.",
-        text: "Built a number-guessing game, a CLI to-do list and a tip calculator. Learned the most important lesson so far: the fastest way to understand something is to build a tiny version of it.",
-        icon: "code"
+        tag: "Computing foundations",
+        title: "How computers really work.",
+        text: "Explored hardware, software and system units in SECP1513, including a hands-on PC assembly activity that made the textbook diagrams finally click.",
+        icon: "layers"
       },
       {
         period: "Oct 2026",
-        tag: "Hackathon #1",
-        title: "24 hours, one idea.",
-        text: "Joined my first campus hackathon. Our team pitched a student-focused web app, split up the work, and broke Git in ways I didn't know were possible. We didn't win — but we shipped a working demo before the clock ran out.",
+        tag: "Networks & security",
+        title: "From packets to privacy.",
+        text: "Dived into communications, networks, privacy and security. Learned how data moves across layers — and why every layer needs protecting.",
         icon: "branch"
       },
       {
         period: "Nov 2026",
-        tag: "OOP + the web",
-        title: "Thinking in objects.",
-        text: "Dove into Java and object-oriented design by building Shelfwise, then brought interfaces to life with HTML, CSS and JavaScript. This was the month the pieces started connecting.",
-        icon: "layers"
+        tag: "Design & build",
+        title: "From idea to artefact.",
+        text: "Applied design thinking to real problems, built my first prototypes and started shaping this portfolio as a professional development artefact.",
+        icon: "code"
       },
       {
         period: "Dec 2026",
         tag: "Now",
-        title: "Sharper fundamentals.",
-        text: "Currently practising data structures and algorithms, rebuilding old projects better, and sharing my progress in public. Next stop: a first open-source contribution and an internship where I can learn from people smarter than me.",
+        title: "Making learning visible.",
+        text: "Brought everything together in this SECP1513 portfolio, sharpened my networking and security fundamentals, and set my sights on the next semester.",
         icon: "target",
         current: true
       }
@@ -310,29 +317,29 @@ window.PORTFOLIO_DATA = {
   },
 
   process: {
-    kicker: "How I build",
-    title: "From a spark to",
-    accent: "shipped.",
-    intro: "Keep scrolling — the track slides sideways. Five small steps turn every “what if?” into something real.",
+    kicker: "My development cycle",
+    title: "From curiosity to",
+    accent: "capability.",
+    intro: "Keep scrolling — the track slides sideways. Five habits that turn every SECP1513 topic into a practical skill.",
     hint: "Keep scrolling to move the track",
     steps: [
       {
         no: "01",
-        title: "Wonder",
-        kicker: "The spark",
+        title: "Explore",
+        kicker: "Stay curious",
         tone: "violet",
         visual: "wonder",
-        text: "It always starts with a question I can't leave alone: “How does that work?” or “Could I build that?”",
-        tag: "Stay curious"
+        text: "Every topic starts with a question: how does this system actually work, and where could it fail?",
+        tag: "Ask better questions"
       },
       {
         no: "02",
-        title: "Sketch",
-        kicker: "Paper first",
+        title: "Plan",
+        kicker: "Design thinking",
         tone: "lime",
         visual: "sketch",
-        text: "Messy boxes, arrows and notes. I sketch the flow before writing a line of code so the idea has a shape.",
-        tag: "Think on paper"
+        text: "I map the problem, sketch the flow and plan the smallest version that solves it properly.",
+        tag: "Think before building"
       },
       {
         no: "03",
@@ -340,43 +347,43 @@ window.PORTFOLIO_DATA = {
         kicker: "Make it real",
         tone: "sky",
         visual: "build",
-        text: "Small steps, constant commits. I build the simplest version that works, then make it a little better.",
-        tag: "Code in small loops"
+        text: "I turn the plan into a working artefact — documenting decisions and committing small steps along the way.",
+        tag: "Learn by doing"
       },
       {
         no: "04",
-        title: "Break",
-        kicker: "Find the edges",
+        title: "Test",
+        kicker: "Break to improve",
         tone: "coral",
         visual: "break",
-        text: "I poke at it, feed it weird input and follow the bugs. Every crash teaches me something the docs couldn't.",
-        tag: "Debug fearlessly"
+        text: "I try to break my own work with edge cases, feedback and a security mindset, then fix what surfaces.",
+        tag: "Check every layer"
       },
       {
         no: "05",
-        title: "Ship",
-        kicker: "Let it fly",
+        title: "Reflect",
+        kicker: "Make it stick",
         tone: "amber",
         visual: "ship",
-        text: "Polish the details, write down what I learned, then share it. A project isn't finished until someone can use it.",
-        tag: "Share the work"
+        text: "I write down what worked, what didn't and what's next, then share the result in this portfolio.",
+        tag: "Document the growth"
       }
     ]
   },
 
   manifesto: {
-    label: "A short manifesto",
+    label: "Professional statement",
     // Wrap words in *asterisks* to style them as the italic accent phrase.
-    text: "I'm isz — a first-year CS student turning *curiosity into code,* one small, stubborn, slightly ambitious project at a time.",
+    text: "I'm isz — a first-year Computer Networks and Security student turning *curiosity into capability* as I learn to design, protect and connect the systems people rely on.",
     signoff: "Muhammad Iskandar Zulkarnain",
     handle: "isz",
     hint: "Scroll to read"
   },
 
   contact: {
-    title: "Have an idea?",
-    accent: "Let's build it.",
-    text: "I'm always up for a good conversation about code, project ideas, internships or which algorithm finally made things click for you. Drop me a line — I reply fast.",
+    title: "Let's connect.",
+    accent: "Grow together.",
+    text: "I'm always open to conversations about networking, cybersecurity, internships, student collaborations or feedback on this portfolio. Whether you're a lecturer, a peer or a future colleague, drop me a line — I reply as soon as I can.",
     formNote: "This opens your email app with the message ready to send."
   }
 };
