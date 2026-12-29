@@ -2932,6 +2932,27 @@
   }
 
   /* ==========================================================================
+     MOTION PREFERENCE CHANGES
+     ========================================================================== */
+  function initMotionPreference() {
+    if (typeof motionQuery.addEventListener !== 'function') return;
+    motionQuery.addEventListener('change', () => {
+      const reduced = prefersReduced();
+      if (reduced) {
+        revealAll();
+        if (document.body.classList.contains('menu-open')) setMobileMenu(false);
+      }
+      setupProcessPin();
+      setupManifesto();
+      if (marqueeController) {
+        if (reduced) marqueeController.stop();
+        else marqueeController.start();
+      }
+      requestScrollTick();
+    });
+  }
+
+  /* ==========================================================================
      BOOT
      ========================================================================== */
   function init() {
@@ -2964,6 +2985,7 @@
     initApproachCycle();
     initCanvas();
     initShortcuts();
+    initMotionPreference();
     initPreloader();
     requestScrollTick();
 

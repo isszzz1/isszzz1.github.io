@@ -4167,3 +4167,46 @@ html[data-theme="light"] .process .kicker--light .kicker-line { background: var(
   color: var(--accent);
 }
 
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .preloader { display: none !important; }
+  .cursor-dot, .cursor-ring, .hero-canvas { display: none !important; }
+  .js [data-reveal], .js .hero-anim, .js .hero-title .line > span { opacity: 1 !important; transform: none !important; }
+  .code-line { opacity: 1 !important; transform: none !important; }
+  .ticker-track { animation: none; }
+  .skill-bar span { transform: scaleX(1) !important; }
+  .learning-item .learning-bar span { transform: scaleX(var(--level, 0.5)) !important; }
+  .project-card { animation: none; }
+  .timeline-progress { transition: none; }
+
+  /* New scroll components: calm fallbacks */
+  .chapter-rail { display: none !important; }
+  .scroll-marquee-inner { transform: none !important; }
+  .process-progress-fill { transition: none; }
+  .process.is-pinned .process-card:not(.is-active),
+  .process-card:not(.is-active) { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .process .pv-caret::after,
+  .pv-core, .pv-plane, .pv-warn, .pv-q, .pv-conf, .process-cta-art > .icon { animation: none !important; }
+  .surprise-btn.is-shuffling .icon { animation: none !important; }
+  .manifesto.is-scrolly { height: auto; }
+  .manifesto.is-scrolly .manifesto-decor { position: absolute; inset: 0; height: auto; }
+  .manifesto.is-scrolly .manifesto-watermark { top: 50%; }
+  .manifesto.is-scrolly .manifesto-glow { top: 22%; }
+  .manifesto.is-scrolly .manifesto-sticky {
+    position: relative;
+    height: auto;
+    padding: clamp(72px, 9vw, 110px) 0;
+  }
+  .manifesto .mw { opacity: 1 !important; }
+  .manifesto.is-scrolly .manifesto-sign { opacity: 1; transform: none; }
+  .manifesto-hint { display: none; }
+}
