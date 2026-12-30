@@ -27,7 +27,7 @@ window.PORTFOLIO_DATA = {
       { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/iskandarzulkarnain1" }
     ],
     stats: [
-      { key: "projects", value: 5, pad: 2, suffix: "", label: "Projects built" },
+      { key: "projects", value: 6, pad: 2, suffix: "", label: "Projects built" },
       { value: 5, pad: 2, suffix: "", label: "Core skills" },
       { value: 250, pad: 0, suffix: "+", label: "Hours of practice" },
       { value: 13, pad: 2, suffix: "", label: "SECP1513 topics" }
@@ -166,6 +166,41 @@ window.PORTFOLIO_DATA = {
       demo: "https://isszzz1.github.io/"
     },
     {
+      id: "assignment-2-industry-talk-1",
+      title: "Assignment 2 · Industry Talk 1",
+      category: "Other",
+      year: "2026",
+      cover: "poster",
+      featured: false,
+      badge: "Coursework",
+      meta: "SECP1513 · Group of 5",
+      tagline: "From developer to CEO — the perfect blend of technology and business.",
+      short: "A group infographic based on Industry Talk 1 by Assoc. Prof. Dr. Hj. Mohamad Hafis Izran bin Ishak, CEO of AR Mechatronics PLT — how technology and business create useful, sustainable ICT solutions.",
+      overview: "Completed as part of SECP1513 Technology and Information System at Universiti Teknologi Malaysia (UTM), this group infographic summarises the Industry Talk 1 session delivered by Assoc. Prof. Dr. Hj. Mohamad Hafis Izran bin Ishak, CEO of AR Mechatronics PLT, on 26 October 2026. Through the real-world example of MyREDS, a residential management system, it explores how technology and business work together — from understanding different users' needs and connecting technical solutions to business requirements, to continuous maintenance, AI responsibility, leadership and operational costs.",
+      builtTitle: "What the infographic covers",
+      built: [
+        "One visitor, five handoffs — Resident → Visitor → Guard → Gate operation → Management",
+        "The user and the buyer may differ: adoption, first-time experience, training and renewal",
+        "From go-live to continuous improvement: scope, pricing, rollout, support and updates",
+        "AI assistance vs human control: AI augments the workflow, but the human has the final say",
+        "The job grows beyond your own code: ownership, priorities, people and cash discipline",
+        "Technical fit + user needs + reliable support + cash discipline = useful service"
+      ],
+      learnedTitle: "What I learned",
+      learned: [
+        "A successful ICT product goes beyond functional code — it needs real-world problem understanding, user satisfaction, system security and business sustainability",
+        "Launching an application is not the finish line; it is the start of ongoing operational responsibility",
+        "Connecting technical solutions with users' needs and business requirements is what makes a service genuinely useful",
+        "Creating the infographic strengthened my teamwork, critical thinking, communication and information visualisation skills"
+      ],
+      tags: ["SECP1513", "Infographic", "Industry Talk", "MyREDS", "ICT Leadership", "Teamwork"],
+      image: "assets/images/assignment-2-infographic.jpg",
+      imageAlt: "Assignment 2 infographic — From Developer to CEO: The Perfect Blend of Technology and Business",
+      imageCaption: "Assignment 2 infographic · SECP1513 Industry Talk 1 · 26 October 2026 · Group of 5",
+      github: "https://github.com/isszzz1/Assignment-2",
+      demo: ""
+    },
+    {
       id: "campusnet-blueprint",
       title: "CampusNet Blueprint",
       category: "Networking",
@@ -275,7 +310,7 @@ window.PORTFOLIO_DATA = {
     asideTitle: "First year,",
     asideAccent: "still unfolding.",
     asideText: "Every project here started with a question and a lab. I'm keeping this timeline honest — the wins, the bugs and everything in between.",
-    onDesk: ["SECP1513 portfolio", "Subnetting practice", "Linux & security labs"],
+    onDesk: ["SECP1513 portfolio", "Assignment 2 infographic", "Linux & security labs"],
     milestones: [
       {
         period: "Aug 2026",
@@ -297,6 +332,14 @@ window.PORTFOLIO_DATA = {
         title: "From packets to privacy.",
         text: "Dived into communications, networks, privacy and security. Learned how data moves across layers — and why every layer needs protecting.",
         icon: "branch"
+      },
+      {
+        period: "Oct 2026",
+        tag: "Industry Talk 1",
+        title: "From developer to CEO.",
+        text: "Attended the SECP1513 industry talk by Assoc. Prof. Dr. Hj. Mohamad Hafis Izran bin Ishak, CEO of AR Mechatronics PLT, and turned it into a group infographic on user needs, continuous improvement, AI responsibility and business sustainability.",
+        icon: "crown",
+        link: { label: "View the infographic project", projectId: "assignment-2-industry-talk-1" }
       },
       {
         period: "Nov 2026",

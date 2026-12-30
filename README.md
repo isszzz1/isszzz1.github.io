@@ -2,7 +2,7 @@
 
 A polished, responsive, animation-rich **Professional Development Portfolio** for **Muhammad Iskandar Zulkarnain** ("isz") — a first-year Bachelor of Computer Science (Computer Networks and Security) with Honours student at Universiti Teknologi Malaysia. It is built for **SECP1513 Technology and Information System** with plain HTML, CSS and JavaScript: no build step, no frameworks, no external requests. It ships with the original **dark-first lime** look (plus a light theme toggle) and includes a **Project Vault** where you can add, edit and delete your own projects right in the browser.
 
-> **Editable sample content:** the first built-in project is this live portfolio itself; the other four built-in projects (CampusNet Blueprint, SubnetLab, PhishGuard and CipherShelf), the skill percentages, the practice-hours and topic stats, the timeline milestones and the "Beyond the classroom" interests are illustrative sample content to replace with your real coursework and reflections. The background card shows the built-in monogram portrait until you add a real photo. Update these in `data.js` before submitting or publishing.
+> **Editable sample content:** the first two built-in projects are real coursework — this live portfolio itself and Assignment 2 (an infographic based on SECP1513 Industry Talk 1 with AR Mechatronics PLT). The other four built-in projects (CampusNet Blueprint, SubnetLab, PhishGuard and CipherShelf), the skill percentages, the practice-hours and topic stats, the timeline milestones and the "Beyond the classroom" interests are illustrative sample content to replace with your real coursework and reflections. The background card shows the built-in monogram portrait until you add a real photo. Update these in `data.js` before submitting or publishing.
 
 ---
 
@@ -31,13 +31,13 @@ Almost all content lives in **`data.js`** inside `window.PORTFOLIO_DATA`:
 | `hero` | Headline lines, accent word, intro lead, and the syntax-highlighted code card lines. |
 | `about` | Lead paragraph, body, quote, `background` card (kicker, title, accent, lead, body, photo, `photoAlt`, `photoCaption`, facts), proof facts, "Currently" card, focus list, Explore/Design/Build/Reflect steps, "Beyond the classroom" interests. |
 | `skills` | Core skill bars (`level` is 0–100), toolbox groups, coursework chips, "Learning now" items (`level` is 0–100). |
-| `projects` | The built-in showcase projects. Each needs `id`, `title`, `category`, `year`, `cover`, `featured`, `tagline`, `short`, `overview`, `problem`, `built`, `learned`, `tags`, `github`, `demo`. |
+| `projects` | The built-in showcase projects. Each needs `id`, `title`, `category`, `year`, `cover`, `featured`, `tagline`, `short`, `overview`, `problem`, `built`, `learned`, `tags`, `github`, `demo`. Optional extras: `badge` (cover label override), `meta` (modal context line), `builtTitle` / `learnedTitle` (section headings), and `image`, `imageAlt`, `imageCaption` to showcase a deliverable — the image is used for the `poster` cover art and shown in the case-study modal with an "Open full size" link. |
 | `process` | The "My development cycle" section: kicker, title, accent word, intro, scroll hint, and the five steps (`no`, `title`, `kicker`, `tone`, `visual`, `text`, `tag`). Built-in visuals: `wonder`, `sketch`, `build`, `break`, `ship`. |
 | `manifesto` | Eyebrow label ("Professional statement"), scroll hint, the statement text (wrap words in `*asterisks*` for the italic accent phrase) and the signoff (full name + `@isz`). |
 | `journey` | Orbit card text, "On the desk" list and timeline milestones (`current: true` highlights the active one). |
 | `contact` | Title, accent phrase, paragraph, form note. The email address itself comes from `profile.email`. |
 
-Built-in cover art options for `projects[].cover`: `planner`, `orbit`, `algo`, `library`, `campus` (the cover art labels are themed for the portfolio, phishing awareness, subnetting practice, secure notes and campus networking respectively). Custom project categories are `Web`, `Networking`, `Security`, `Systems` and `Other`. Set `github` or `demo` to a full `https://` URL to show its button; leave `""` to hide it.
+Built-in cover art options for `projects[].cover`: `planner`, `orbit`, `algo`, `library`, `campus`, `poster` (the cover art labels are themed for the portfolio, phishing awareness, subnetting practice, secure notes, campus networking and the Assignment 2 infographic poster respectively). Custom project categories are `Web`, `Networking`, `Security`, `Systems` and `Other`. Set `github` or `demo` to a full `https://` URL to show its button; leave `""` to hide it. Timeline milestones accept an optional `link: { label, projectId }` that opens that project's case-study modal.
 
 ### Adding your photo
 
@@ -102,7 +102,7 @@ data.js             All editable portfolio content (profile, sections, built-in 
 app.js              Rendering, vault, forms, modals, theme, motion and interaction logic
 favicon.svg         Site icon
 assets/fonts/       Locally hosted variable fonts (Syne, DM Sans, JetBrains Mono, Instrument Serif)
-assets/images/      Background portrait (isz-portrait.svg, the built-in monogram poster)
+assets/images/      Background portrait (isz-portrait.svg, the built-in monogram poster) and the Assignment 2 infographic (assignment-2-infographic.jpg)
 README.md           This guide
 ```
 

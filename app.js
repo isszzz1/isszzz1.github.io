@@ -31,7 +31,7 @@
     preloader: 'portfolio.preloader.seen'
   };
   const PROJECT_THEMES = ['lime', 'violet', 'coral', 'sky', 'amber', 'rose'];
-  const BUILT_IN_COVERS = ['planner', 'orbit', 'algo', 'library', 'campus'];
+  const BUILT_IN_COVERS = ['planner', 'orbit', 'algo', 'library', 'campus', 'poster'];
   const CATEGORY_ORDER = ['Web', 'Networking', 'Security', 'Systems', 'Other'];
   const CURRENT_YEAR = new Date().getFullYear();
 
@@ -89,6 +89,15 @@
       if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
     } catch (error) { /* not a valid absolute URL */ }
     return '';
+  };
+
+  const safeImage = (value) => {
+    const raw = String(value || '').trim();
+    if (!raw) return '';
+    if (/^(https?:)?\/\//i.test(raw)) return safeUrl(raw);
+    if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) return '';
+    if (raw.startsWith('/') || raw.startsWith('..')) return '';
+    return raw;
   };
 
   /* ==========================================================================
@@ -422,13 +431,19 @@
         timeline.innerHTML = milestones.map((item) => {
           const isCurrent = Boolean(item && item.current);
           const iconName = String(item && item.icon || 'spark').replace(/[^a-z0-9-]/gi, '');
+          const link = item && item.link && typeof item.link === 'object' ? item.link : null;
+          const linkLabel = link ? String(link.label || '').trim() : '';
+          const linkProjectId = link ? String(link.projectId || '').trim() : '';
+          const linkHTML = linkLabel && linkProjectId
+            ? `<button class="timeline-link" type="button" data-action="open" data-id="${escapeHTML(linkProjectId)}"><span>${escapeHTML(linkLabel)}</span>${icon('arrow-up-right')}</button>`
+            : '';
           return `<article class="timeline-item${isCurrent ? ' is-current' : ''}">` +
             `<div class="timeline-dot" aria-hidden="true"></div>` +
             `<div class="timeline-card">` +
             `<div class="timeline-meta"><span class="timeline-period">${escapeHTML(item && item.period || '')}</span>` +
             `<span class="timeline-tag">${escapeHTML(item && item.tag || '')}</span></div>` +
             `<h3>${icon(iconName)}${escapeHTML(item && item.title || '')}</h3>` +
-            `<p>${escapeHTML(item && item.text || '')}</p></div></article>`;
+            `<p>${escapeHTML(item && item.text || '')}</p>${linkHTML}</div></article>`;
         }).join('');
       }
     }
@@ -755,14 +770,21 @@
       cover: BUILT_IN_COVERS.includes(raw.cover) ? raw.cover : (BUILT_IN_COVERS[index] || 'planner'),
       theme: '',
       featured: Boolean(raw.featured),
+      badge: String(raw.badge || '').trim(),
+      meta: String(raw.meta || '').trim(),
       custom: false,
       tagline: String(raw.tagline || '').trim(),
       short: short || 'A project from my first year.',
       overview: String(raw.overview || short || '').trim(),
       problem: String(raw.problem || '').trim(),
+      builtTitle: String(raw.builtTitle || '').trim(),
       built: splitLines(raw.built).slice(0, 10),
+      learnedTitle: String(raw.learnedTitle || '').trim(),
       learned: splitLines(raw.learned).slice(0, 10),
       tags: splitTags(raw.tags).slice(0, 8),
+      image: safeImage(raw.image),
+      imageAlt: String(raw.imageAlt || '').trim(),
+      imageCaption: String(raw.imageCaption || '').trim(),
       github: safeUrl(raw.github),
       demo: safeUrl(raw.demo)
     };
@@ -960,6 +982,18 @@
     </div>`;
   }
 
+  function coverArtPoster(project) {
+    const image = safeImage(project.image);
+    return `<div class="cover-art art-poster">
+      <div class="poster-copy">
+        <span class="poster-kicker"><i></i>SECP1513 · Talk 1</span>
+        <strong class="poster-headline">From developer<br>to <em>CEO.</em></strong>
+        <span class="poster-tag">Tech × Business</span>
+      </div>
+      ${image ? `<figure class="poster-sheet"><img src="${escapeHTML(image)}" alt="" decoding="async"></figure>` : ''}
+    </div>`;
+  }
+
   function coverArtCustom(project) {
     const initials = escapeHTML(getInitials(project.title));
     const note = `${project.year ? `${escapeHTML(String(project.year))} · ` : ''}added by you`;
@@ -977,6 +1011,7 @@
       case 'algo': return coverArtAlgo();
       case 'library': return coverArtLibrary();
       case 'campus': return coverArtCampus();
+      case 'poster': return coverArtPoster(project);
       case 'custom': return coverArtCustom(project);
       default: return coverArtPlanner();
     }
@@ -996,7 +1031,7 @@
     const safeId = escapeHTML(project.id);
     const github = safeUrl(project.github);
     const demo = safeUrl(project.demo);
-    const badge = project.featured ? 'Featured' : project.category;
+    const badge = project.badge || (project.featured ? 'Featured' : project.category);
     const tags = renderTags(project.tags, 4);
     const externalLinks = [
       github ? `<a class="icon-btn" href="${escapeHTML(github)}" target="_blank" rel="noopener noreferrer" aria-label="${title} on GitHub (opens in a new tab)" title="View on GitHub">${icon('github')}</a>` : '',
@@ -1167,15 +1202,28 @@
     const built = arr(project.built);
     const learned = arr(project.learned);
     const tags = arr(project.tags);
+    const image = safeImage(project.image);
+    const imageAlt = project.imageAlt || project.title || '';
+    const figureSection = image
+      ? `<figure class="pm-figure">
+          <a class="pm-figure-frame" href="${escapeHTML(image)}" target="_blank" rel="noopener noreferrer" aria-label="Open the full-resolution image in a new tab">
+            <img src="${escapeHTML(image)}" alt="${escapeHTML(imageAlt)}" decoding="async">
+          </a>
+          <figcaption class="pm-figure-caption">
+            <span>${escapeHTML(project.imageCaption || imageAlt)}</span>
+            <a href="${escapeHTML(image)}" target="_blank" rel="noopener noreferrer">Open full size${icon('arrow-up-right')}</a>
+          </figcaption>
+        </figure>`
+      : '';
 
     const problemSection = project.problem
       ? `<div class="pm-section pm-section--wide"><h3>The problem</h3><p>${escapeHTML(project.problem)}</p></div>`
       : '';
     const builtSection = built.length
-      ? `<div class="pm-section"><h3>What I built</h3><ul class="pm-list">${built.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}</ul></div>`
+      ? `<div class="pm-section"><h3>${escapeHTML(project.builtTitle || 'What I built')}</h3><ul class="pm-list">${built.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}</ul></div>`
       : '';
     const learnedSection = learned.length
-      ? `<div class="pm-section"><h3>What I learned</h3><ul class="pm-list">${learned.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}</ul></div>`
+      ? `<div class="pm-section"><h3>${escapeHTML(project.learnedTitle || 'What I learned')}</h3><ul class="pm-list">${learned.map((item) => `<li>${escapeHTML(item)}</li>`).join('')}</ul></div>`
       : '';
     const tagsSection = tags.length
       ? `<div class="pm-section pm-section--wide"><h3>Tech &amp; tags</h3><div class="project-tags">${renderTags(tags, 12)}</div></div>`
@@ -1195,8 +1243,11 @@
         </div>`
       : '';
 
+    const badge = project.badge || (project.custom ? 'Your project' : (project.featured ? 'Featured project' : project.category));
+    const metaContext = project.meta || (project.custom ? 'Added by you' : (project.featured ? 'SECP1513 portfolio' : 'Learning project'));
+
     return `<div class="pm-cover ${cover}">
-        <span class="cover-badge">${project.custom ? 'Your project' : (project.featured ? 'Featured project' : escapeHTML(project.category))}</span>
+        <span class="cover-badge">${escapeHTML(badge)}</span>
         <span class="cover-year">${escapeHTML(project.year)}</span>
         ${coverArtMarkup(project)}
       </div>
@@ -1204,12 +1255,13 @@
         <div class="pm-meta">
           <span>${escapeHTML(project.category)}</span><span class="dot"></span>
           <span>${escapeHTML(project.year)}</span><span class="dot"></span>
-          <span>${project.custom ? 'Added by you' : (project.featured ? 'SECP1513 portfolio' : 'Learning project')}</span>
+          <span>${escapeHTML(metaContext)}</span>
           ${project.custom ? '<span class="owned">In your vault</span>' : ''}
         </div>
         <h2 class="pm-title" id="project-modal-title">${title}</h2>
         ${project.tagline ? `<p class="pm-tagline">${escapeHTML(project.tagline)}</p>` : ''}
         <p class="pm-overview">${escapeHTML(project.overview || project.short)}</p>
+        ${figureSection}
         <div class="pm-grid">${problemSection}${builtSection}${learnedSection}${tagsSection}</div>
         <div class="pm-footer">
           <div class="pm-footer-left">${links || fallbackNote}</div>
@@ -1539,6 +1591,15 @@
           if (project && project.custom) openProjectForm(project);
         } else if (action === 'delete') openDeleteConfirm(id);
         else if (action === 'clear-filters') clearFilters(true);
+      });
+    }
+
+    const timelineItems = $('#timeline-items');
+    if (timelineItems) {
+      timelineItems.addEventListener('click', (event) => {
+        const trigger = event.target instanceof Element ? event.target.closest('[data-action="open"][data-id]') : null;
+        if (!trigger || !timelineItems.contains(trigger)) return;
+        openProjectModal(trigger.dataset.id);
       });
     }
 
