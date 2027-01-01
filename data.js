@@ -27,7 +27,7 @@ window.PORTFOLIO_DATA = {
       { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/iskandarzulkarnain1" }
     ],
     stats: [
-      { key: "projects", value: 6, pad: 2, suffix: "", label: "Projects built" },
+      { key: "projects", value: 7, pad: 2, suffix: "", label: "Projects built" },
       { value: 5, pad: 2, suffix: "", label: "Core skills" },
       { value: 250, pad: 0, suffix: "+", label: "Hours of practice" },
       { value: 13, pad: 2, suffix: "", label: "SECP1513 topics" }
@@ -201,6 +201,43 @@ window.PORTFOLIO_DATA = {
       demo: ""
     },
     {
+      id: "assignment-4-future-career-newsletter",
+      title: "Assignment 4 · Future Career Newsletter",
+      category: "Other",
+      year: "2026",
+      cover: "newsletter",
+      featured: false,
+      badge: "Coursework",
+      meta: "SECP1513 · Group of 5",
+      tagline: "Future careers for CS/IT graduates — skills, identity and opportunity in the age of AI.",
+      short: "A group newsletter based on the talk by Ts. Nor Faiz Bin Muhammad Noor, Managing Director of Bintara Solutions Sdn Bhd — how CS/IT students can prepare for the future of work.",
+      overview: "Completed as part of SECP1513 Technology and Information System at Universiti Teknologi Malaysia (UTM), this two-page newsletter summarises the talk “Future Career for CS/IT Graduates” delivered by Ts. Nor Faiz Bin Muhammad Noor, Managing Director of Bintara Solutions Sdn Bhd, on 9 December 2026. It explores how AI and automation are reshaping entry-level IT work, what employers expect from graduates, and how students can build their professional identity and prepare for careers as employees or founders.",
+      builtTitle: "What the newsletter covers",
+      built: [
+        "The changing IT job market: AI and automation are reshaping entry-level work — routine coding, simple bug fixes and manual testing are giving way to directing AI tools, reviewing outputs and explaining trade-offs",
+        "The reality check: employers expect graduates to be competent from day one and to keep stacking their skills well after graduation",
+        "Employers' expectations: proof of skill, AI collaboration, judgement, communication, consistency and initiative",
+        "Building a professional identity: a searchable LinkedIn profile, a GitHub portfolio of documented projects and a CV that shows real projects, tools and results",
+        "Two career paths: employee or founder — regular salary, structured learning and lower risk versus higher income potential, rapid broad learning and greater control",
+        "Entrepreneurship & startup: find a real problem, build an MVP, win first paying customers, register the business with SSM and plan the finances",
+        "Key takeaways: prove your abilities with projects, be findable through a consistent CV, LinkedIn and GitHub, and keep your options open"
+      ],
+      learnedTitle: "What I learned",
+      learned: [
+        "Learning programming and technical concepts at university is only the beginning — practical skills, communication and adaptability matter just as much",
+        "AI is transforming traditional IT jobs, so understanding how to use it responsibly is part of becoming a capable professional",
+        "I should start preparing for my career now — building projects, improving my professional presence and gaining experience — rather than waiting until graduation",
+        "Becoming a successful graduate takes not only knowledge but also consistency, initiative and a willingness to keep learning"
+      ],
+      tags: ["SECP1513", "Newsletter", "Industry Talk", "Career", "AI", "Professional Identity"],
+      image: "assets/images/assignment-4-newsletter.jpg",
+      imageAlt: "Assignment 4 newsletter — Future Career for CS/IT Graduates, pages 1 and 2",
+      imageCaption: "Assignment 4 newsletter · SECP1513 talk · 9 December 2026 · Group of 5",
+      github: "https://github.com/isszzz1/Assignment-4",
+      demo: "https://github.com/isszzz1/Assignment-4/blob/main/newsletter/assignment-4-newsletter.pdf",
+      demoLabel: "Read the newsletter (PDF)"
+    },
+    {
       id: "campusnet-blueprint",
       title: "CampusNet Blueprint",
       category: "Networking",
@@ -310,7 +347,7 @@ window.PORTFOLIO_DATA = {
     asideTitle: "First year,",
     asideAccent: "still unfolding.",
     asideText: "Every project here started with a question and a lab. I'm keeping this timeline honest — the wins, the bugs and everything in between.",
-    onDesk: ["SECP1513 portfolio", "Assignment 2 infographic", "Linux & security labs"],
+    onDesk: ["SECP1513 portfolio", "Assignment 4 newsletter", "Linux & security labs"],
     milestones: [
       {
         period: "Aug 2026",
@@ -347,6 +384,14 @@ window.PORTFOLIO_DATA = {
         title: "From idea to artefact.",
         text: "Applied design thinking to real problems, built my first prototypes and started shaping this portfolio as a professional development artefact.",
         icon: "code"
+      },
+      {
+        period: "Dec 2026",
+        tag: "Career talk",
+        title: "Future career for CS/IT graduates.",
+        text: "Attended the SECP1513 talk by Ts. Nor Faiz Bin Muhammad Noor, Managing Director of Bintara Solutions Sdn Bhd, and worked with my group on a newsletter about AI, career paths and building a professional identity.",
+        icon: "pen",
+        link: { label: "View the newsletter project", projectId: "assignment-4-future-career-newsletter" }
       },
       {
         period: "Dec 2026",

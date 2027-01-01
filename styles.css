@@ -2051,6 +2051,7 @@ html[data-theme="light"] .project-card:hover { box-shadow: 0 26px 55px rgba(45, 
 .cover-library { --cover-bg: linear-gradient(135deg, #f1b546 0%, #f8da8c 100%); --cover-ink: #1f1403; --cover-dot: rgba(31, 20, 3, 0.15); }
 .cover-campus { --cover-bg: linear-gradient(135deg, #573bdc 0%, #9b82ff 100%); --cover-ink: #f6f3ff; --cover-dot: rgba(246, 243, 255, 0.16); }
 .cover-poster { --cover-bg: linear-gradient(135deg, #0c2036 0%, #1b4366 100%); --cover-ink: #f2f7ff; --cover-dot: rgba(242, 247, 255, 0.12); }
+.cover-newsletter { --cover-bg: linear-gradient(135deg, #b9b9f4 0%, #dcdbff 58%, #f2f1ff 100%); --cover-ink: #17132f; --cover-dot: rgba(23, 19, 47, 0.12); }
 .theme-lime { --cover-bg: linear-gradient(135deg, #c9f75b 0%, #8fd43a 100%); --cover-ink: #0c1204; --cover-dot: rgba(12, 18, 4, 0.16); }
 .theme-violet { --cover-bg: linear-gradient(135deg, #573bdc 0%, #a78bfa 100%); --cover-ink: #f6f3ff; --cover-dot: rgba(246, 243, 255, 0.16); }
 .theme-coral { --cover-bg: linear-gradient(135deg, #ff7c57 0%, #ffb47e 100%); --cover-ink: #1c0c06; --cover-dot: rgba(28, 12, 6, 0.15); }
@@ -2328,6 +2329,92 @@ html[data-theme="light"] .project-card:hover { box-shadow: 0 26px 55px rgba(45, 
 .poster-sheet img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .project-card:hover .poster-sheet { transform: rotate(0deg) translateY(-2px) scale(1.025); }
 
+/* --- Art: Assignment 4 newsletter spread --- */
+.art-newsletter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3.4%, 20px);
+  padding: 40px 20px 16px 22px;
+}
+.art-newsletter::before {
+  content: "";
+  position: absolute;
+  right: 5%;
+  top: 54%;
+  width: 62%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 167, 86, 0.46), transparent 64%);
+  filter: blur(4px);
+  pointer-events: none;
+}
+.newsletter-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  flex: 0 1 auto;
+  max-width: 42%;
+  min-width: 0;
+  color: #17132f;
+}
+.newsletter-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.47rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #3d33b8;
+  white-space: nowrap;
+}
+.newsletter-kicker i { width: 6px; height: 6px; flex: none; border-radius: 50%; background: #e8590c; box-shadow: 0 0 0 3px rgba(232, 89, 12, 0.16); }
+.newsletter-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.98rem, 1.55vw, 1.36rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+.newsletter-headline em { font-family: var(--font-serif); font-style: italic; font-weight: 500; color: #3d33b8; letter-spacing: -0.01em; }
+.newsletter-tag {
+  margin-top: 2px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(23, 19, 47, 0.16);
+  background: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-mono);
+  font-size: 0.44rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(23, 19, 47, 0.78);
+  white-space: nowrap;
+}
+.newsletter-sheet {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 56%;
+  max-width: 250px;
+  margin: 0;
+  aspect-ratio: 2720 / 1766;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #ecebf7;
+  border: 2.5px solid #fbfaf6;
+  box-shadow: 0 18px 32px rgba(23, 19, 47, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.3);
+  transform: rotate(-2deg);
+  transition: transform 0.5s var(--ease);
+}
+.newsletter-sheet img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; }
+.project-card:hover .newsletter-sheet { transform: rotate(0deg) translateY(-2px) scale(1.025); }
+
 /* --- Art: Custom project --- */
 .art-custom { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
 .cover-art.art-custom { position: absolute; width: auto; height: auto; }
@@ -2560,6 +2647,7 @@ dialog.modal.is-closing .modal-card { animation: modalOut 0.2s ease-in both; }
 .pm-cover .art-terminal { width: 190px; font-size: 0.6rem; padding: 13px 14px; }
 .pm-cover .campus-map { width: 56%; margin-top: -14px; }
 .pm-cover .campus-chip { left: 28%; bottom: 20%; }
+.pm-cover .newsletter-sheet { width: auto; height: 100%; max-width: 58%; max-height: 230px; }
 .pm-cover .art-custom .cr1 { width: 240px; height: 240px; }
 .pm-cover .art-custom .cr2 { width: 170px; height: 170px; }
 
@@ -4687,6 +4775,10 @@ html[data-theme="light"] .process .kicker--light .kicker-line { background: var(
   .book-stack { width: 74px; }
   .algo-window { width: min(88%, 340px); }
   .mini-window { width: min(80%, 340px); }
+  .art-newsletter { gap: 8px; padding: 36px 12px 10px 14px; }
+  .newsletter-kicker { font-size: 0.42rem; letter-spacing: 0.06em; }
+  .newsletter-tag { font-size: 0.38rem; letter-spacing: 0.04em; padding: 3px 6px; }
+  .pm-cover .newsletter-sheet { width: 52%; height: auto; max-width: 190px; }
 
   .orbit-card { padding: 22px 18px; }
   .orbit-visual { width: 190px; height: 190px; margin-bottom: 20px; }

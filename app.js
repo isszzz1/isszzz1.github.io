@@ -31,7 +31,7 @@
     preloader: 'portfolio.preloader.seen'
   };
   const PROJECT_THEMES = ['lime', 'violet', 'coral', 'sky', 'amber', 'rose'];
-  const BUILT_IN_COVERS = ['planner', 'orbit', 'algo', 'library', 'campus', 'poster'];
+  const BUILT_IN_COVERS = ['planner', 'orbit', 'algo', 'library', 'campus', 'poster', 'newsletter'];
   const CATEGORY_ORDER = ['Web', 'Networking', 'Security', 'Systems', 'Other'];
   const CURRENT_YEAR = new Date().getFullYear();
 
@@ -786,7 +786,8 @@
       imageAlt: String(raw.imageAlt || '').trim(),
       imageCaption: String(raw.imageCaption || '').trim(),
       github: safeUrl(raw.github),
-      demo: safeUrl(raw.demo)
+      demo: safeUrl(raw.demo),
+      demoLabel: String(raw.demoLabel || '').trim()
     };
   }
 
@@ -994,6 +995,18 @@
     </div>`;
   }
 
+  function coverArtNewsletter(project) {
+    const image = safeImage(project.image);
+    return `<div class="cover-art art-newsletter">
+      <div class="newsletter-copy">
+        <span class="newsletter-kicker"><i></i>SECP1513 · 9 Dec 2026</span>
+        <strong class="newsletter-headline">Future career<br>for <em>CS/IT.</em></strong>
+        <span class="newsletter-tag">Newsletter · AI × Career</span>
+      </div>
+      ${image ? `<figure class="newsletter-sheet"><img src="${escapeHTML(image)}" alt="" decoding="async"></figure>` : ''}
+    </div>`;
+  }
+
   function coverArtCustom(project) {
     const initials = escapeHTML(getInitials(project.title));
     const note = `${project.year ? `${escapeHTML(String(project.year))} · ` : ''}added by you`;
@@ -1012,6 +1025,7 @@
       case 'library': return coverArtLibrary();
       case 'campus': return coverArtCampus();
       case 'poster': return coverArtPoster(project);
+      case 'newsletter': return coverArtNewsletter(project);
       case 'custom': return coverArtCustom(project);
       default: return coverArtPlanner();
     }
@@ -1031,11 +1045,13 @@
     const safeId = escapeHTML(project.id);
     const github = safeUrl(project.github);
     const demo = safeUrl(project.demo);
+    const demoLabel = project.demoLabel || 'Open live demo';
+    const demoAria = project.demoLabel ? `${demoLabel}: ${title}` : `Open live demo of ${title}`;
     const badge = project.badge || (project.featured ? 'Featured' : project.category);
     const tags = renderTags(project.tags, 4);
     const externalLinks = [
       github ? `<a class="icon-btn" href="${escapeHTML(github)}" target="_blank" rel="noopener noreferrer" aria-label="${title} on GitHub (opens in a new tab)" title="View on GitHub">${icon('github')}</a>` : '',
-      demo ? `<a class="icon-btn" href="${escapeHTML(demo)}" target="_blank" rel="noopener noreferrer" aria-label="Open live demo of ${title} (opens in a new tab)" title="Open live demo">${icon('external')}</a>` : ''
+      demo ? `<a class="icon-btn" href="${escapeHTML(demo)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHTML(demoAria)} (opens in a new tab)" title="${escapeHTML(demoLabel)}">${icon('external')}</a>` : ''
     ].join('');
     const ownerActions = project.custom
       ? `<button class="icon-btn" type="button" data-action="edit" data-id="${safeId}" aria-label="Edit ${title}" title="Edit project">${icon('edit')}</button>` +
@@ -1199,6 +1215,7 @@
     const safeId = escapeHTML(project.id);
     const github = safeUrl(project.github);
     const demo = safeUrl(project.demo);
+    const demoLabel = project.demoLabel || 'Open live demo';
     const built = arr(project.built);
     const learned = arr(project.learned);
     const tags = arr(project.tags);
@@ -1231,7 +1248,7 @@
 
     const links = [
       github ? `<a class="btn btn-primary btn-sm" href="${escapeHTML(github)}" target="_blank" rel="noopener noreferrer">${icon('github')}<span>View on GitHub</span>${icon('arrow-up-right')}</a>` : '',
-      demo ? `<a class="btn btn-ghost btn-sm" href="${escapeHTML(demo)}" target="_blank" rel="noopener noreferrer">${icon('external')}<span>Open live demo</span>${icon('arrow-up-right')}</a>` : ''
+      demo ? `<a class="btn btn-ghost btn-sm" href="${escapeHTML(demo)}" target="_blank" rel="noopener noreferrer">${icon('external')}<span>${escapeHTML(demoLabel)}</span>${icon('arrow-up-right')}</a>` : ''
     ].join('');
     const fallbackNote = project.custom
       ? '<span class="pm-note">No links yet — edit this project anytime to add a repo or live demo.</span>'
