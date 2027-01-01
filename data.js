@@ -27,7 +27,7 @@ window.PORTFOLIO_DATA = {
       { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/iskandarzulkarnain1" }
     ],
     stats: [
-      { key: "projects", value: 3, pad: 2, suffix: "", label: "Projects built" },
+      { key: "projects", value: 4, pad: 2, suffix: "", label: "Projects built" },
       { value: 5, pad: 2, suffix: "", label: "Core skills" },
       { value: 250, pad: 0, suffix: "+", label: "Hours of practice" },
       { value: 13, pad: 2, suffix: "", label: "SECP1513 topics" }
@@ -166,6 +166,42 @@ window.PORTFOLIO_DATA = {
       demo: "https://isszzz1.github.io/"
     },
     {
+      id: "assignment-1-nali-2026-video",
+      title: "Assignment 1 · NALI 2026 Video",
+      category: "Other",
+      year: "2026",
+      cover: "video",
+      featured: false,
+      badge: "Coursework",
+      meta: "SECP1513 · Group 7",
+      tagline: "The role of technology and innovation in education.",
+      short: "A group video assignment for New Academia Learning Innovation (NALI) 2026 — how innovative ideas and digital technologies can make education more interactive, accessible and engaging.",
+      overview: "Completed as part of SECP1513 Technology and Information System at Universiti Teknologi Malaysia (UTM), this group video assignment for New Academia Learning Innovation (NALI) 2026 highlights the role of technology and innovation in education. Through digital storytelling, we explored how innovative ideas and digital technologies can enhance teaching and learning experiences — making education more interactive, accessible and engaging.",
+      builtTitle: "Key learning outcomes",
+      built: [
+        "Understanding the application of technology in modern education",
+        "Exploring innovative approaches to solving educational challenges",
+        "Developing creativity through video production and digital storytelling",
+        "Strengthening teamwork, communication and time management skills",
+        "Recognising the importance of continuous innovation in the digital era"
+      ],
+      learnedTitle: "What I learned",
+      learned: [
+        "Activities at UTM NALI 2026 can spark students’ interest by connecting classroom knowledge with real-world problems",
+        "Sharing ideas, exploring different perspectives and developing my own questions through discussion with peers makes learning meaningful",
+        "The most exciting part was discovering an idea at the exhibition and imagining how I could apply it in my next assignment or future project",
+        "As a first-year Computer Science student, this experience encouraged me to remain curious, think creatively and explore the practical applications of technology beyond the classroom"
+      ],
+      tags: ["SECP1513", "NALI 2026", "Video", "Digital Storytelling", "Innovation", "Teamwork"],
+      thumb: "assets/images/assignment-1-video-thumb.jpg",
+      image: "assets/images/assignment-1-group-photo.jpg",
+      imageAlt: "Group 7 at Dewan Sultan Iskandar, Universiti Teknologi Malaysia",
+      imageCaption: "Group 7 at Dewan Sultan Iskandar, UTM · NALI 2026 · 28 October 2026",
+      github: "https://github.com/isszzz1/Assignment-1",
+      demo: "https://youtu.be/lYkbBzDo1V8",
+      demoLabel: "Watch on YouTube"
+    },
+    {
       id: "assignment-2-industry-talk-1",
       title: "Assignment 2 · Industry Talk 1",
       category: "Other",
@@ -243,7 +279,7 @@ window.PORTFOLIO_DATA = {
     asideTitle: "First year,",
     asideAccent: "still unfolding.",
     asideText: "Every project here started with a question and a lab. I'm keeping this timeline honest — the wins, the bugs and everything in between.",
-    onDesk: ["SECP1513 portfolio", "Assignment 4 newsletter", "Linux & security labs"],
+    onDesk: ["SECP1513 portfolio", "NALI 2026 video", "Assignment 4 newsletter", "Linux & security labs"],
     milestones: [
       {
         period: "Aug 2026",
@@ -273,6 +309,14 @@ window.PORTFOLIO_DATA = {
         text: "Attended the SECP1513 industry talk by Assoc. Prof. Dr. Hj. Mohamad Hafis Izran bin Ishak, CEO of AR Mechatronics PLT, and turned it into a group infographic on user needs, continuous improvement, AI responsibility and business sustainability.",
         icon: "crown",
         link: { label: "View the infographic project", projectId: "assignment-2-industry-talk-1" }
+      },
+      {
+        period: "Oct 2026",
+        tag: "NALI 2026",
+        title: "Human–AI synergy in pedagogy.",
+        text: "Visited the New Academia Learning Innovation (NALI) 2026 exhibition with Group 7 and produced a video assignment on how technology and innovation can make education more interactive, accessible and engaging.",
+        icon: "spark",
+        link: { label: "View the NALI 2026 video project", projectId: "assignment-1-nali-2026-video" }
       },
       {
         period: "Nov 2026",

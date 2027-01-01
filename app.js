@@ -31,7 +31,7 @@
     preloader: 'portfolio.preloader.seen'
   };
   const PROJECT_THEMES = ['lime', 'violet', 'coral', 'sky', 'amber', 'rose'];
-  const BUILT_IN_COVERS = ['planner', 'orbit', 'algo', 'library', 'campus', 'poster', 'newsletter'];
+  const BUILT_IN_COVERS = ['planner', 'orbit', 'algo', 'library', 'campus', 'poster', 'newsletter', 'video'];
   const CATEGORY_ORDER = ['Web', 'Networking', 'Security', 'Systems', 'Other'];
   const CURRENT_YEAR = new Date().getFullYear();
 
@@ -783,6 +783,7 @@
       learned: splitLines(raw.learned).slice(0, 10),
       tags: splitTags(raw.tags).slice(0, 8),
       image: safeImage(raw.image),
+      thumb: safeImage(raw.thumb),
       imageAlt: String(raw.imageAlt || '').trim(),
       imageCaption: String(raw.imageCaption || '').trim(),
       github: safeUrl(raw.github),
@@ -1007,6 +1008,22 @@
     </div>`;
   }
 
+  function coverArtVideo(project) {
+    const thumb = safeImage(project.thumb) || safeImage(project.image);
+    return `<div class="cover-art art-video">
+      <div class="video-copy">
+        <span class="video-kicker"><i></i>SECP1513 · NALI 2026</span>
+        <strong class="video-headline">Human–AI synergy in <em>pedagogy.</em></strong>
+        <span class="video-tag">Video · Group 7</span>
+      </div>
+      ${thumb ? `<figure class="video-frame">
+        <img src="${escapeHTML(thumb)}" alt="" decoding="async">
+        <span class="video-play" aria-hidden="true"><i></i></span>
+        <span class="video-bar" aria-hidden="true"><i></i></span>
+      </figure>` : ''}
+    </div>`;
+  }
+
   function coverArtCustom(project) {
     const initials = escapeHTML(getInitials(project.title));
     const note = `${project.year ? `${escapeHTML(String(project.year))} · ` : ''}added by you`;
@@ -1026,6 +1043,7 @@
       case 'campus': return coverArtCampus();
       case 'poster': return coverArtPoster(project);
       case 'newsletter': return coverArtNewsletter(project);
+      case 'video': return coverArtVideo(project);
       case 'custom': return coverArtCustom(project);
       default: return coverArtPlanner();
     }
