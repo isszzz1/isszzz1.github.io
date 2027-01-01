@@ -1957,6 +1957,8 @@ html[data-theme="light"] .skill-bar span { background: linear-gradient(90deg, #6
 .project-card:hover { transform: translateY(-6px); border-color: var(--line-strong); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.34); }
 html[data-theme="light"] .project-card:hover { box-shadow: 0 26px 55px rgba(45, 39, 22, 0.14); }
 .project-card--wide { grid-column: span 2; }
+/* When the wide featured card leaves an odd lone last card, centre it in the middle column */
+.projects-grid:not(.is-filtered):has(> .project-card--wide:first-child) > .project-card:last-child:nth-child(odd) { grid-column: 2; }
 .project-card--wide .project-body { padding: 24px 28px 24px; }
 .project-card--wide .project-title-btn { font-size: clamp(1.45rem, 2.1vw, 1.88rem); }
 .project-card--wide .project-desc { font-size: 0.95rem; max-width: 68ch; }
@@ -4621,6 +4623,7 @@ html[data-theme="light"] .process .kicker--light .kicker-line { background: var(
   .vault-meta { flex-direction: column; gap: 5px; margin-bottom: 18px; }
   .projects-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .project-card--wide { grid-column: auto; }
+  .projects-grid:not(.is-filtered):has(> .project-card--wide:first-child) > .project-card:last-child:nth-child(odd) { grid-column: auto; }
 
   /* keep wide-cover artwork composed for narrow covers on phones */
   .project-card--wide .project-cover { aspect-ratio: 16 / 10.4; }

@@ -3,7 +3,7 @@
    Owner: Muhammad Iskandar Zulkarnain ("isz").
    Programme: Bachelor of Computer Science (Computer Networks and Security) with Honours.
    Subject: SECP1513 Technology and Information System.
-   Demo projects, stats and timeline are editable sample content.
+   Stats and timeline are editable sample content.
    ========================================================================== */
 
 window.PORTFOLIO_DATA = {
@@ -27,7 +27,7 @@ window.PORTFOLIO_DATA = {
       { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/iskandarzulkarnain1" }
     ],
     stats: [
-      { key: "projects", value: 7, pad: 2, suffix: "", label: "Projects built" },
+      { key: "projects", value: 3, pad: 2, suffix: "", label: "Projects built" },
       { value: 5, pad: 2, suffix: "", label: "Core skills" },
       { value: 250, pad: 0, suffix: "+", label: "Hours of practice" },
       { value: 13, pad: 2, suffix: "", label: "SECP1513 topics" }
@@ -236,110 +236,6 @@ window.PORTFOLIO_DATA = {
       github: "https://github.com/isszzz1/Assignment-4",
       demo: "https://github.com/isszzz1/Assignment-4/blob/main/newsletter/assignment-4-newsletter.pdf",
       demoLabel: "Read the newsletter (PDF)"
-    },
-    {
-      id: "campusnet-blueprint",
-      title: "CampusNet Blueprint",
-      category: "Networking",
-      year: "2026",
-      cover: "campus",
-      featured: false,
-      tagline: "Mapping a campus network from access points to core — one subnet at a time.",
-      short: "A network design blueprint for a mini campus, covering topology, VLANs, IPv4 subnetting, routing and basic security rules.",
-      overview: "CampusNet Blueprint is a networking design artefact created to support my Computer Networks and Security foundation. It models a small campus across three buildings, segments devices into VLANs, assigns an IPv4 subnet plan, and routes traffic between departments. The blueprint includes a topology diagram, device addressing table and basic access-control rules, with notes explaining each design choice.",
-      problem: "Campus networks are easy to use but surprisingly complex underneath. I wanted to practise turning a real-world requirement — separate staff, student and lab traffic — into a clear, documented network design.",
-      built: [
-        "A three-building topology with core, distribution and access layers",
-        "A VLAN and IPv4 subnet plan covering staff, students, labs and guest Wi-Fi",
-        "Routing between VLANs with basic ACLs to isolate sensitive lab devices",
-        "A structured addressing table and verification checklist"
-      ],
-      learned: [
-        "How subnetting and VLANs segment a network while keeping it manageable",
-        "Why redundancy planning matters at the core and distribution layers",
-        "Documenting a technical design clearly enough for someone else to build it"
-      ],
-      tags: ["Networking", "VLAN", "Subnetting", "Packet Tracer", "TCP/IP"],
-      github: "",
-      demo: ""
-    },
-    {
-      id: "subnetlab",
-      title: "SubnetLab",
-      category: "Networking",
-      year: "2026",
-      cover: "algo",
-      featured: false,
-      tagline: "Subnetting made visual — from prefix length to usable hosts.",
-      short: "An interactive IPv4 subnetting trainer that visualises network ranges, binary masks and practice questions step by step.",
-      overview: "SubnetLab is a browser-based practice tool for IPv4 subnetting. Enter an address and prefix length, and it visualises the network address, broadcast address, usable host range and binary mask. A practice mode generates random subnetting questions with worked explanations, so I can prepare for networking labs without memorising shortcuts.",
-      problem: "Subnetting clicked for me only when I could see the bit boundaries. I wanted a tool that showed the maths and gave instant practice questions with explanations.",
-      built: [
-        "A subnet calculator that shows network, broadcast and usable host ranges",
-        "A binary view that highlights network bits versus host bits",
-        "A quiz mode with randomised IPv4 subnetting questions",
-        "Step-by-step worked solutions for each practice question"
-      ],
-      learned: [
-        "How CIDR notation maps to subnet masks and usable host counts",
-        "Designing interactive learning tools that explain rather than just answer",
-        "Turning networking rules into clear, testable JavaScript logic"
-      ],
-      tags: ["Networking", "IPv4", "Subnetting", "JavaScript", "Education"],
-      github: "",
-      demo: ""
-    },
-    {
-      id: "phishguard",
-      title: "PhishGuard",
-      category: "Security",
-      year: "2026",
-      cover: "orbit",
-      featured: false,
-      tagline: "A security awareness toolkit that helps students spot phishing before they click.",
-      short: "A web-based phishing awareness quiz and checklist with realistic email examples and plain-English explanations.",
-      overview: "PhishGuard is a cybersecurity awareness project aimed at first-year students. It presents realistic phishing email scenarios, asks the user to spot the red flags, and explains each clue — from mismatched sender domains to urgent language and suspicious links. A printable checklist summarises the four-step “pause, inspect, verify, report” habit.",
-      problem: "Most security breaches start with a convincing message, not a sophisticated hack. I wanted to make phishing awareness feel practical and less like a boring compliance slide.",
-      built: [
-        "A quiz of realistic phishing and legitimate message examples",
-        "Explanations that highlight sender, link, tone and attachment red flags",
-        "A simple scoring summary with a personal awareness checklist",
-        "A responsive, accessible interface with keyboard-friendly controls"
-      ],
-      learned: [
-        "How phishing attacks exploit trust, urgency and poor link inspection",
-        "Communicating security advice in clear, non-technical language",
-        "Designing a short learning flow around practice and immediate feedback"
-      ],
-      tags: ["Security", "Phishing", "Awareness", "JavaScript", "UI"],
-      github: "",
-      demo: ""
-    },
-    {
-      id: "ciphershelf",
-      title: "CipherShelf",
-      category: "Security",
-      year: "2026",
-      cover: "library",
-      featured: false,
-      tagline: "A Java CLI for locking down study notes — and learning security by building.",
-      short: "A Java console app that stores notes, demonstrates hashing and classical ciphers, and checks password strength.",
-      overview: "CipherShelf is a Java command-line application built to explore secure coding fundamentals. Users can create notes, protect them with a password-derived hash, and experiment with classical ciphers in a safe sandbox. The app demonstrates object-oriented design, file I/O, input validation and the difference between encoding, hashing and encryption.",
-      problem: "I wanted to understand what actually happens when an app stores a password or protects a note — without trusting a library I didn't understand.",
-      built: [
-        "A menu-driven CLI for creating, listing and locking notes",
-        "SHA-256 hashing for password verification and Caesar and ROT13 cipher demos",
-        "A password-strength checker with helpful, specific feedback",
-        "File-based storage so notes persist between sessions"
-      ],
-      learned: [
-        "Why hashing is one-way and why plain-text password storage is unsafe",
-        "The difference between encoding, hashing and encryption",
-        "Structuring a small Java project with clear classes and error handling"
-      ],
-      tags: ["Java", "Security", "Hashing", "OOP", "CLI"],
-      github: "",
-      demo: ""
     }
   ],
 
