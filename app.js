@@ -31,7 +31,7 @@
     preloader: 'portfolio.preloader.seen'
   };
   const PROJECT_THEMES = ['lime', 'violet', 'coral', 'sky', 'amber', 'rose'];
-  const BUILT_IN_COVERS = ['planner', 'orbit', 'algo', 'library', 'campus', 'poster', 'newsletter', 'video'];
+  const BUILT_IN_COVERS = ['planner', 'orbit', 'algo', 'library', 'campus', 'poster', 'newsletter', 'video', 'iot'];
   const CATEGORY_ORDER = ['Web', 'Networking', 'Security', 'Systems', 'Other'];
   const CURRENT_YEAR = new Date().getFullYear();
 
@@ -784,6 +784,7 @@
       tags: splitTags(raw.tags).slice(0, 8),
       image: safeImage(raw.image),
       thumb: safeImage(raw.thumb),
+      coverImage: safeImage(raw.coverImage),
       imageAlt: String(raw.imageAlt || '').trim(),
       imageCaption: String(raw.imageCaption || '').trim(),
       github: safeUrl(raw.github),
@@ -1008,6 +1009,18 @@
     </div>`;
   }
 
+  function coverArtIot(project) {
+    const image = safeImage(project.coverImage) || safeImage(project.image);
+    return `<div class="cover-art art-iot">
+      <div class="iot-copy">
+        <span class="iot-kicker"><i></i>SECP1513 · Talk 3.0</span>
+        <strong class="iot-headline">IoT in<br><em>action.</em></strong>
+        <span class="iot-tag">Report · IoT · AeroPod</span>
+      </div>
+      ${image ? `<figure class="iot-sheet"><img src="${escapeHTML(image)}" alt="" decoding="async"></figure>` : ''}
+    </div>`;
+  }
+
   function coverArtVideo(project) {
     const thumb = safeImage(project.thumb) || safeImage(project.image);
     return `<div class="cover-art art-video">
@@ -1043,6 +1056,7 @@
       case 'campus': return coverArtCampus();
       case 'poster': return coverArtPoster(project);
       case 'newsletter': return coverArtNewsletter(project);
+      case 'iot': return coverArtIot(project);
       case 'video': return coverArtVideo(project);
       case 'custom': return coverArtCustom(project);
       default: return coverArtPlanner();

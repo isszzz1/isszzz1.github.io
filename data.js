@@ -27,7 +27,7 @@ window.PORTFOLIO_DATA = {
       { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/iskandarzulkarnain1" }
     ],
     stats: [
-      { key: "projects", value: 4, pad: 2, suffix: "", label: "Projects built" },
+      { key: "projects", value: 5, pad: 2, suffix: "", label: "Projects built" },
       { value: 5, pad: 2, suffix: "", label: "Core skills" },
       { value: 250, pad: 0, suffix: "+", label: "Hours of practice" },
       { value: 13, pad: 2, suffix: "", label: "SECP1513 topics" }
@@ -237,6 +237,42 @@ window.PORTFOLIO_DATA = {
       demo: ""
     },
     {
+      id: "assignment-3-industry-talk-3",
+      title: "Assignment 3 · Industry Talk 3.0",
+      category: "Other",
+      year: "2026",
+      cover: "iot",
+      coverImage: "assets/images/assignment-3-report-cover.jpg",
+      featured: false,
+      badge: "Coursework",
+      meta: "SECP1513 · Group of 5",
+      tagline: "IoT in Action: Connecting Technology to Real-World Solutions.",
+      short: "A group academic report based on TIS Webinar – Industry Talk 3.0 by Mr. Eric Low, Director of AeroGreen Asia Sdn. Bhd. — exploring IoT through AeroPod, a compact indoor hydroponic system that integrates IoT and AI.",
+      overview: "Completed as part of SECP1513 Technology and Information System at Universiti Teknologi Malaysia (UTM), this academic report is based on TIS Webinar – Industry Talk 3.0, “IoT in Action: Connecting Technology to Real-World Solutions”, delivered by Mr. Eric Low, Director of AeroGreen Asia Sdn. Bhd., on 16 December 2026. Through the real-world case study of AeroPod, a compact indoor hydroponic system integrating IoT and AI, the report explores the core components and cyclic workflow of IoT systems, how IoT is applied across industries, the skills demanded by the IoT industry and the foundations Computer Science graduates need to build a successful career.",
+      builtTitle: "What the report covers",
+      built: [
+        "IoT fundamentals: sensors, ESP32 microcontrollers, connectivity, backend servers and applications — and the monitor → analyse → decide → automate loop",
+        "Real-world IoT applications across manufacturing, healthcare, logistics, agriculture and smart cities",
+        "AeroPod case study: an indoor hydroponic system that combines sensors, Wi-Fi, a Laravel and PostgreSQL backend, an AI engine and a native SwiftUI iOS app",
+        "Collaboration across backend development, mobile applications, education and security to build a complete product",
+        "Essential Computer Science foundations: coding, communication and continuous learning",
+        "Industry-demanded IoT skills: embedded systems programming, Real-Time Operating Systems (RTOS) and networking protocols such as MQTT, CoAP, TCP/IP and Wi-Fi"
+      ],
+      learnedTitle: "What I learned",
+      learned: [
+        "Building a real-world IoT solution goes far beyond hardware and sensors — it requires seamlessly connecting devices, networks, secure backend communication and user applications to solve everyday problems",
+        "Seeing how a complete system like AeroPod is developed from the ground up showed me the critical role of cybersecurity, teamwork and continuous learning in protecting and maintaining connected systems",
+        "As a first-year Computer Networks and Security student, these lessons will guide me over the next four years as I strengthen my foundation in systems programming, secure coding and hands-on projects"
+      ],
+      tags: ["SECP1513", "IoT", "AeroPod", "ESP32", "MQTT", "Academic Report", "Teamwork"],
+      image: "assets/images/assignment-3-report-preview.jpg",
+      imageAlt: "Assignment 3 academic report — IoT in Action: Connecting Technology to Real-World Solutions (three-page preview)",
+      imageCaption: "Assignment 3 academic report · SECP1513 Industry Talk 3.0 · 16 December 2026 · Group of 5",
+      github: "https://github.com/isszzz1/Assignment-3",
+      demo: "https://github.com/isszzz1/Assignment-3/blob/main/report/assignment-3-report.pdf",
+      demoLabel: "Read the report (PDF)"
+    },
+    {
       id: "assignment-4-future-career-newsletter",
       title: "Assignment 4 · Future Career Newsletter",
       category: "Other",
@@ -279,7 +315,7 @@ window.PORTFOLIO_DATA = {
     asideTitle: "First year,",
     asideAccent: "still unfolding.",
     asideText: "Every project here started with a question and a lab. I'm keeping this timeline honest — the wins, the bugs and everything in between.",
-    onDesk: ["SECP1513 portfolio", "NALI 2026 video", "Assignment 4 newsletter", "Linux & security labs"],
+    onDesk: ["Assignment 3 IoT report", "SECP1513 portfolio", "Assignment 4 newsletter", "Linux & security labs"],
     milestones: [
       {
         period: "Aug 2026",
@@ -332,6 +368,14 @@ window.PORTFOLIO_DATA = {
         text: "Attended the SECP1513 talk by Ts. Nor Faiz Bin Muhammad Noor, Managing Director of Bintara Solutions Sdn Bhd, and worked with my group on a newsletter about AI, career paths and building a professional identity.",
         icon: "pen",
         link: { label: "View the newsletter project", projectId: "assignment-4-future-career-newsletter" }
+      },
+      {
+        period: "Dec 2026",
+        tag: "Industry Talk 3.0",
+        title: "IoT in action.",
+        text: "Attended TIS Webinar – Industry Talk 3.0 by Mr. Eric Low, Director of AeroGreen Asia Sdn. Bhd., and worked with my group on an academic report exploring IoT through AeroPod, a compact indoor hydroponic system that integrates IoT and AI.",
+        icon: "layers",
+        link: { label: "View the Industry Talk 3.0 report", projectId: "assignment-3-industry-talk-3" }
       },
       {
         period: "Dec 2026",
