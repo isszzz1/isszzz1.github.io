@@ -31,7 +31,7 @@
     preloader: 'portfolio.preloader.seen'
   };
   const PROJECT_THEMES = ['lime', 'violet', 'coral', 'sky', 'amber', 'rose'];
-  const BUILT_IN_COVERS = ['planner', 'orbit', 'algo', 'library', 'campus', 'poster', 'newsletter', 'video', 'iot'];
+  const BUILT_IN_COVERS = ['planner', 'orbit', 'algo', 'library', 'campus', 'poster', 'newsletter', 'video', 'iot', 'hardware'];
   const CATEGORY_ORDER = ['Web', 'Networking', 'Security', 'Systems', 'Other'];
   const CURRENT_YEAR = new Date().getFullYear();
 
@@ -787,6 +787,15 @@
       coverImage: safeImage(raw.coverImage),
       imageAlt: String(raw.imageAlt || '').trim(),
       imageCaption: String(raw.imageCaption || '').trim(),
+      galleryTitle: String(raw.galleryTitle || '').trim(),
+      gallery: arr(raw.gallery).map((item) => {
+        if (!item || typeof item !== 'object') return null;
+        const src = safeImage(item.src || item.image);
+        if (!src) return null;
+        const alt = String(item.alt || '').trim().slice(0, 180);
+        const caption = String(item.caption || alt).trim().slice(0, 180);
+        return { src, alt, caption };
+      }).filter(Boolean).slice(0, 12),
       github: safeUrl(raw.github),
       demo: safeUrl(raw.demo),
       demoLabel: String(raw.demoLabel || '').trim()
@@ -1021,6 +1030,21 @@
     </div>`;
   }
 
+  function coverArtHardware(project) {
+    const image = safeImage(project.coverImage) || safeImage(project.image);
+    return `<div class="cover-art art-hardware">
+      <div class="hardware-copy">
+        <span class="hardware-kicker"><i></i>SECP1513 · Workshop</span>
+        <strong class="hardware-headline">Hands-on<br><em>hardware.</em></strong>
+        <span class="hardware-tag">PC Assembly · 3 Nov 2026</span>
+      </div>
+      ${image ? `<figure class="hardware-frame">
+        <img src="${escapeHTML(image)}" alt="" decoding="async">
+        <span class="hardware-status">BIOS ✓</span>
+      </figure>` : ''}
+    </div>`;
+  }
+
   function coverArtVideo(project) {
     const thumb = safeImage(project.thumb) || safeImage(project.image);
     return `<div class="cover-art art-video">
@@ -1057,6 +1081,7 @@
       case 'poster': return coverArtPoster(project);
       case 'newsletter': return coverArtNewsletter(project);
       case 'iot': return coverArtIot(project);
+      case 'hardware': return coverArtHardware(project);
       case 'video': return coverArtVideo(project);
       case 'custom': return coverArtCustom(project);
       default: return coverArtPlanner();
@@ -1253,7 +1278,22 @@
     const tags = arr(project.tags);
     const image = safeImage(project.image);
     const imageAlt = project.imageAlt || project.title || '';
-    const figureSection = image
+    const gallery = arr(project.gallery).filter((item) => item && item.src);
+    const gallerySection = gallery.length > 1
+      ? `<figure class="pm-gallery">
+          <div class="pm-gallery-grid">
+            ${gallery.map((item) => `<a class="pm-gallery-item" href="${escapeHTML(item.src)}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size photo: ${escapeHTML(item.caption || item.alt || project.title)}">
+              <span class="pm-gallery-thumb"><img src="${escapeHTML(item.src)}" alt="${escapeHTML(item.alt || item.caption || project.title)}" decoding="async"></span>
+              <span class="pm-gallery-copy"><span>${escapeHTML(item.caption || item.alt || 'Workshop photo')}</span>${icon('arrow-up-right')}</span>
+            </a>`).join('')}
+          </div>
+          <figcaption class="pm-gallery-cap">
+            <span>${escapeHTML(project.galleryTitle || 'Photo gallery')} · ${gallery.length} photos</span>
+            <span>Select a photo to open full size</span>
+          </figcaption>
+        </figure>`
+      : '';
+    const imageFigure = image
       ? `<figure class="pm-figure">
           <a class="pm-figure-frame" href="${escapeHTML(image)}" target="_blank" rel="noopener noreferrer" aria-label="Open the full-resolution image in a new tab">
             <img src="${escapeHTML(image)}" alt="${escapeHTML(imageAlt)}" decoding="async">
@@ -1264,6 +1304,7 @@
           </figcaption>
         </figure>`
       : '';
+    const figureSection = gallerySection || imageFigure;
 
     const problemSection = project.problem
       ? `<div class="pm-section pm-section--wide"><h3>The problem</h3><p>${escapeHTML(project.problem)}</p></div>`

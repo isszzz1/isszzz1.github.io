@@ -27,7 +27,7 @@ window.PORTFOLIO_DATA = {
       { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/iskandarzulkarnain1" }
     ],
     stats: [
-      { key: "projects", value: 5, pad: 2, suffix: "", label: "Projects built" },
+      { key: "projects", value: 6, pad: 2, suffix: "", label: "Projects built" },
       { value: 5, pad: 2, suffix: "", label: "Core skills" },
       { value: 250, pad: 0, suffix: "+", label: "Hours of practice" },
       { value: 13, pad: 2, suffix: "", label: "SECP1513 topics" }
@@ -237,6 +237,69 @@ window.PORTFOLIO_DATA = {
       demo: ""
     },
     {
+      id: "pc-assembly-workshop",
+      title: "PC Assembly Workshop",
+      category: "Systems",
+      year: "2026",
+      cover: "hardware",
+      featured: false,
+      badge: "Workshop",
+      meta: "SECP1513 · 3 November 2026",
+      tagline: "Hands-on with the hardware behind every computer.",
+      short: "A hands-on PC assembly workshop exploring the CPU cooling fan, HDD, RAM, motherboard and power supply — then assembling and boot-testing the complete system.",
+      overview: "On 3 November 2026, I joined a PC assembly workshop. Joining it was an eye-opening and hands-on learning experience that deepened my understanding of how computer hardware works together as a complete system. Being able to explore each component up close and then assemble them step by step gave me both practical skills and a stronger appreciation for the engineering behind modern computers.",
+      builtTitle: "Core components explored",
+      built: [
+        "CPU cooling fan",
+        "Hard disk drive (HDD)",
+        "RAM (random-access memory)",
+        "Motherboard",
+        "Power supply unit (PSU)"
+      ],
+      learnedTitle: "Key takeaways & lessons I learned",
+      learned: [
+        "I gained a clearer picture of the roles played by the CPU, motherboard, RAM, GPU, storage drives, power supply and cooling systems. Seeing how each part connects physically and functionally helped me understand how performance is shaped at the hardware level.",
+        "A humbling lesson the workshop taught me is how to identify common issues such as loose connections, incorrect RAM placement or BIOS configuration problems. Running initial boot tests and verifying component recognition gave me confidence in diagnosing basic hardware problems."
+      ],
+      tags: ["SECP1513", "PC Assembly", "Hardware", "Troubleshooting", "Workshop"],
+      coverImage: "assets/images/pc-assembly-group.jpg",
+      galleryTitle: "Workshop gallery",
+      gallery: [
+        {
+          src: "assets/images/pc-assembly-group.jpg",
+          alt: "The workshop group beside the assembled PC during the BIOS boot test",
+          caption: "Boot test — checking component recognition in BIOS"
+        },
+        {
+          src: "assets/images/pc-assembly-build.jpg",
+          alt: "Hands-on work inside the PC case during the assembly workshop",
+          caption: "Hands-on — working through the assembly step by step"
+        },
+        {
+          src: "assets/images/pc-assembly-inside.jpg",
+          alt: "Inside the PC case showing the power supply, CPU cooling fan, motherboard, RAM and drive bays",
+          caption: "Inside the case — PSU, CPU cooling fan, motherboard and drive bays"
+        },
+        {
+          src: "assets/images/pc-assembly-motherboard.jpg",
+          alt: "Close-up of the motherboard showing the CPU socket, RAM slots and expansion slots",
+          caption: "Motherboard — CPU socket, RAM slots and expansion slots"
+        },
+        {
+          src: "assets/images/pc-assembly-hdd.jpg",
+          alt: "A Seagate Barracuda 7200.10 hard disk drive held up during the workshop",
+          caption: "Hard disk drive — Seagate Barracuda 7200.10"
+        },
+        {
+          src: "assets/images/pc-assembly-hdd-pcb.jpg",
+          alt: "The underside of the hard disk drive showing its green controller circuit board",
+          caption: "HDD underside — controller board and SATA interface"
+        }
+      ],
+      github: "https://github.com/isszzz1/PC-Assembly",
+      demo: ""
+    },
+    {
       id: "assignment-3-industry-talk-3",
       title: "Assignment 3 · Industry Talk 3.0",
       category: "Other",
@@ -328,7 +391,7 @@ window.PORTFOLIO_DATA = {
         period: "Sep 2026",
         tag: "Computing foundations",
         title: "How computers really work.",
-        text: "Explored hardware, software and system units in SECP1513, including a hands-on PC assembly activity that made the textbook diagrams finally click.",
+        text: "Explored hardware, software and system units in SECP1513 — how the CPU, memory, storage and input/output devices work together as one system.",
         icon: "layers"
       },
       {
@@ -353,6 +416,14 @@ window.PORTFOLIO_DATA = {
         text: "Visited the New Academia Learning Innovation (NALI) 2026 exhibition with Group 7 and produced a video assignment on how technology and innovation can make education more interactive, accessible and engaging.",
         icon: "spark",
         link: { label: "View the NALI 2026 video project", projectId: "assignment-1-nali-2026-video" }
+      },
+      {
+        period: "3 Nov 2026",
+        tag: "PC assembly workshop",
+        title: "Hands-on with hardware.",
+        text: "Joined a PC assembly workshop and explored the CPU cooling fan, HDD, RAM, motherboard and power supply up close — then assembled the system and verified component recognition during the initial boot test.",
+        icon: "layers",
+        link: { label: "View the PC Assembly Workshop project", projectId: "pc-assembly-workshop" }
       },
       {
         period: "Nov 2026",
